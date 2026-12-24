@@ -22,6 +22,13 @@ The owner is young. Use short, simple sentences and explain new words. Say what 
 6. Test it on a phone size and a computer size, check that progress survives a reload, and check that the other games still open.
 7. Commit with a short message and push to `main`.
 
+## Every game has
+
+- **English and Spanish.** `play.js` (the same file in every folder) translates the page, the canvas and the voice. The texts are in `<game>/lang.js`, one per line: `English¦Spanish`, with `§` for anything that changes. Put `<div data-langs></div>` in the menu for the two buttons. The choice is saved in `albertgames-lang` for the whole website.
+- **Sound on iPhone.** `play.js` wakes the sound after a touch and plays it with the silent switch on. Load `play.js` and `lang.js` first in `<head>`, before the game.
+- **iPhone screens.** Test 375 x 553, 390 x 664, 390 x 844 and 750 x 342 (sideways, with the notch). Nothing may be covered or cut off.
+- **The same changes in Claude.** When a game changes here, update its artifact in Claude too, and the other way round.
+
 ## Safety
 
 - No real names, photos, ages, schools or addresses of anybody. Nicknames only.

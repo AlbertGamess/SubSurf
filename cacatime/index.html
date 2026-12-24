@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Caca Time</title>
+<script src="play.js"></script>
+<script src="lang.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Caca Time: a free silly game where you are a poo. Slide down ten crazy pipes, rescue baby poos, beat King Toilet and pop up in the neighbour's loo. Plays in your browser, no account needed.">
 <meta property="og:title" content="Caca Time"><meta property="og:description" content="You are a poo. Slide down the pipes and pop up in the neighbour's loo!"><meta property="og:image" content="https://albertgames.com/cacatime/cover.jpg">
@@ -23,10 +25,13 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #ov[hidden]{display:none}#ov p{white-space:pre-line;margin:0;max-width:21em;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 16px}
 #bt{display:flex;justify-content:center;gap:10px;margin-top:auto;margin-bottom:24px}#bt button{pointer-events:auto;padding:8px 16px;white-space:nowrap}#loco{background:#ff4f8b;color:#fff}
 #snd{position:fixed;right:12px;top:12px;min-height:44px;font-size:15px;padding:4px 12px;box-shadow:none}
+#lg{background:#fff;border:3px solid var(--ink);border-radius:16px}
+@media(max-height:700px){#ov{gap:7px;padding-top:52px}#ov p{padding:5px 12px;font-size:15px}#lg button{min-height:34px}#bt{margin-bottom:14px}}
+@media(orientation:landscape) and (max-height:480px){#ov{align-items:flex-start;text-align:left;padding:62px 20px 14px}h1{font-size:34px;-webkit-text-stroke-width:8px}#ov p{max-width:33vw}#lg{align-self:flex-start}#bt{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <canvas id="c" aria-label="Caca Time game"></canvas>
-<div id="ov"><a id="home" href="../">All games</a><h1 id="ti">Caca Time</h1><p id="tx">You are a poo with baby poos. Beat 10 levels and Mega King Toilet to unlock the party.</p><div id="bt"><button id="loco" hidden>Crazier!</button><button id="go">Let's poo!</button></div></div>
+<div id="ov"><a id="home" href="../">All games</a><h1 id="ti">Caca Time</h1><p id="tx">You are a poo with baby poos. Beat 10 levels and Mega King Toilet to unlock the party.</p><div data-langs id="lg"></div><div id="bt"><button id="loco" hidden>Crazier!</button><button id="go">Let's poo!</button></div></div>
 <button id="snd" aria-pressed="true">Sound: on</button>
 <script>
 {
@@ -278,9 +283,10 @@ const guarda=()=>{best=Math.max(best,pts);try{localStorage.setItem('cacatime-bes
 const LETRA=['I am doing a big poo-poo','Ow, ow, hear my tummy groan!','I am doing a big poo-poo','and it sounds like a trombone!','Poo-poo, poo-poo, poo-poo, BOOM!','Poo-poo, poo-poo, poo-poo, PLOP!','I am doing a big poo-poo','and the neighbour shouts out: OH!'];
 const L1=[330,330,392,330,440,392,523,392],MEL=[L1,[392,392,349,349,330,294,330,0],L1,[392,440,392,349,294,330,262,0],[523,392,523,392,440,440,392,0],[440,349,440,349,392,392,330,0],L1,[392,440,392,349,330,294,262,0]].flat();
 let c0=0,voz=null,vozBuf=null,pide=false;
-function cargaVoz(){if(pide||!ac)return;pide=true;cargaClips();fetch('song.mp3').then(q=>q.arrayBuffer()).then(q=>ac.decodeAudioData(q)).then(q=>vozBuf=q).catch(()=>{})}
+const ES=window.gameLang==='es',DI={hola:'¡Hola, vecino!',uy:'¡Uy!',fiesta:'¡A bailar, caquitas!'};
+function cargaVoz(){if(pide||!ac)return;pide=true;cargaClips();if(ES)return;fetch('song.mp3').then(q=>q.arrayBuffer()).then(q=>ac.decodeAudioData(q)).then(q=>vozBuf=q).catch(()=>{})}
 const clip={};function cargaClips(){for(const n of['risa','hola','uy','fiesta'])fetch(n+'.mp3').then(q=>q.arrayBuffer()).then(q=>ac.decodeAudioData(q)).then(q=>clip[n]=q).catch(()=>{})}
-function dice(n,v=1){if(!snd||!ac||!clip[n])return;const o=ac.createBufferSource(),k=ac.createGain();o.buffer=clip[n];k.gain.value=v;o.connect(k).connect(ac.destination);o.start()}
+function dice(n,v=1){if(ES&&DI[n]){if(snd)try{const u=new SpeechSynthesisUtterance(DI[n]);u.lang='es-ES';u.pitch=1.5;speechSynthesis.speak(u)}catch(e){}return}if(!snd||!ac||!clip[n])return;const o=ac.createBufferSource(),k=ac.createGain();o.buffer=clip[n];k.gain.value=v;o.connect(k).connect(ac.destination);o.start()}
 function calla(){if(voz){voz.onended=null;try{voz.stop()}catch(e){}voz=null}}
 function canta(){if(ph==='menu'||ph==='over'){calla();beat=0;return}
  if(!ac||ac.state!=='running')return;if(!beat)c0=ac.currentTime;const q=(ac.currentTime-c0)/.25;if(q<beat)return;if(q-beat>2){calla();beat=Math.ceil(q);return}
@@ -333,7 +339,7 @@ function draw(){const p=VEC[lvl],X=W/2-10;
    if(ph==='drop'){const q=Math.min(1,pt/.42),z=Math.max(0,1-Math.max(0,pt-1)/.5);if(z>0)caca(X-8,y+24+q*q*56+(1-z)*60,Math.max(1,23*z),'ok',pt>1?pt*12:0);for(let i=0;i<nb;i++){const u=pt-.5-i*.12;if(u>0){const f=Math.min(1,u/.35),e=Math.max(0,1-Math.max(0,pt-1.25-i*.05)/.4);if(e>0)bebe(X-8+(i%2?16:-16)*e,y+16+f*f*50+(1-e)*70,Math.max(1,12*e),pt*5)}}}});
   sitter(X,F,ph==='drop'?0:k);
   if(men){caca(W-36,F+34,24);bebe(26,F+36,13,Math.sin(t*5)*.2);bebe(56,F+40,13,Math.sin(t*5+2)*.2)};
-  if(ph==='push'){txt('Tap fast!',W/2,130,34);rr(W/2-110,H-70,220,30,12,'#fff');if(push>.06)rr(W/2-110,H-70,220*push,30,12,'#8a4b22');txt('Push power',W/2,H-82,18);if(beat&&vozBuf)txt(LETRA[(beat-1>>3)%8],W/2,168,19,'#ffd23f')}
+  if(ph==='push'){txt('Tap fast!',W/2,130,34);rr(W/2-110,H-70,220,30,12,'#fff');if(push>.06)rr(W/2-110,H-70,220*push,30,12,'#8a4b22');txt('Push power',W/2,H-82,18);if(beat&&(vozBuf||ES))txt(LETRA[(beat-1>>3)%8],W/2,168,19,'#ffd23f')}
   if(ph==='drop')txt(pt<.42?'Prrrt!':'PLOP!',W/2,140,46,'#ffd23f')}
  for(const q of parts)el(q.x,q.y,6,6,q.c,2);
  if(ph!=='menu'&&ph!=='over'&&ph!=='done'&&ph!=='party')hud();

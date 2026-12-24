@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Bad Kitty</title>
+<script src="play.js"></script>
+<script src="lang.js"></script>
 <meta name="description" content="Bad Kitty: a free game where you are the naughty cat. Smash the house, the city, Japan and Mars, and don't get caught! Plays in your browser, no account needed.">
 <meta property="og:title" content="Bad Kitty"><meta property="og:description" content="You are the naughty cat. Smash everything and don't get caught!"><meta property="og:image" content="https://albertgames.com/badkitty/cover.jpg">
 <meta name="theme-color" content="#f4b532"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
@@ -47,12 +49,16 @@ h1{font:400 clamp(54px,9vw,96px)/.9 'Lilita One',Impact,sans-serif;margin:0 0 12
 .art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 0 #0002)}
 .best{margin-top:16px;font-size:15px}
 @media(max-width:720px){.card>div:first-child{text-align:center}.card{grid-template-columns:1fr}.art{order:-1;max-width:330px;margin:0 auto;width:100%}h1,.lead,.ask,.best{text-align:center;margin-inline:auto}.pick{margin:0 auto}}
+.links{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.links .home{margin:0}
+@media(max-width:720px){.links{justify-content:center}}
+@media(max-width:720px) and (max-height:900px){.art{max-width:min(250px,30vh)}.card{gap:10px}h1{font-size:50px;margin-bottom:6px}.lead{margin-bottom:12px}.ask{margin-bottom:8px}.pick button{min-height:104px;padding:10px 8px}.best{margin:10px 0 0;font-size:14px}.links{margin-top:10px}#menu{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+@media(orientation:landscape) and (max-height:480px){#menu{padding:10px max(18px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}.card{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.card>div:first-child,h1,.lead,.ask,.best{text-align:left;margin-inline:0}.art{order:0;max-width:300px}h1{font-size:42px;margin-bottom:4px}.lead{font-size:15px;margin-bottom:8px;max-width:none}.ask{font-size:19px;margin-bottom:6px}.pick{margin:0}.pick button{min-height:0;padding:8px;font-size:15px}.pick svg{height:26px}.best{display:none}.links{margin-top:12px;justify-content:flex-start}}
 </style>
 <div id="menu">
   <div class="card">
     <div>
       <h1>Bad Kitty</h1>
-      <p class="lead">You are the cat. Your owner is home, and already grumpy. Wreck the house, then the whole city, then fly to Japan, then blast off to Mars. Smash shop windows, cars, lucky cats, a temple bell, a UFO and everything else. People on the street are harmless, but if a shopkeeper, the mayor or the police see or hear you break their stuff, they chase you. Get caught and it's over.</p>
+      <p class="lead">You are the cat. Wreck the house, the city, Japan and Mars, and don't get caught!</p>
       <p class="ask">Where are you playing?</p>
       <div class="pick">
         <button id="pickMobile">
@@ -65,7 +71,7 @@ h1{font:400 clamp(54px,9vw,96px)/.9 'Lilita One',Impact,sans-serif;margin:0 0 12
         </button>
       </div>
       <p class="best" id="bestTxt"></p>
-      <a class="home" href="../">All games</a>
+      <div class="links"><a class="home" href="../">All games</a><div data-langs></div></div>
     </div>
     <div class="art">
       <svg viewBox="0 0 400 340" role="img" aria-label="A ginger cat on a shelf swatting a glass bottle off the edge">
@@ -166,7 +172,9 @@ h1{font:400 clamp(54px,9vw,96px)/.9 'Lilita One',Impact,sans-serif;margin:0 0 12
 .keys{font-size:14px;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 18px}
 kbd{background:var(--ink);color:var(--cream);border-radius:6px;padding:1px 7px;font:800 13px Nunito,sans-serif;white-space:nowrap}
 #toast{position:fixed;z-index:6;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#2b1d14ee;color:var(--cream);border-radius:14px;padding:10px 16px;font-size:14px;max-width:min(92vw,520px);text-align:center;pointer-events:none;transition:opacity .5s}
-#toast.mob{bottom:auto;top:calc(env(safe-area-inset-top) + 150px)}
+@media(max-width:720px) and (max-height:600px){.best{display:none}.pick button{min-height:92px}.links .home{padding:8px 12px}}
+#toast.mob{width:max-content;bottom:auto;top:calc(env(safe-area-inset-top) + 200px)}
+@media(orientation:landscape) and (max-height:480px){#toast.mob{top:62px;max-width:42vw;font-size:13px}.panel{padding:14px 20px}.panel h2{font-size:32px}.stats{grid-template-columns:repeat(4,1fr);margin:6px 0 10px}.stats b{font-size:21px}.panel{width:min(620px,100%)}.btns{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}#mini{width:100px;height:70px}#swatBtn{width:86px;height:86px;bottom:20px}#dashBtn{bottom:18px;right:calc(env(safe-area-inset-right) + 118px)}}
 </style>
 <div class="ov hide" id="pauseOv">
   <div class="panel">

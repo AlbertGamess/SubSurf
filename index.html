@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Albert Games</title>
+<script src="play.js"></script>
+<script src="lang.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Free games you can play right in your browser. No account, nothing to install.">
 <meta property="og:title" content="Albert Games">
@@ -19,14 +21,16 @@ if (/[?&]party=/.test(location.search)) location.replace('subsurf/' + location.s
 @font-face{font-family:"Bowlby One";src:url(fonts/bowlby.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Rubik;font-weight:500;src:url(fonts/rubik-500.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Rubik;font-weight:800;src:url(fonts/rubik-800.woff2) format("woff2");font-display:swap}
-:root{--sky:#1d4dff;--name:#ffd23c;--ink:#0a1640;--side:clamp(18px,3.4vw,52px)}
+:root{--sky:#1d4dff;--name:#ffd23c;--ink:#0a1640;--side:max(clamp(18px,3.4vw,52px),env(safe-area-inset-left),env(safe-area-inset-right));--top:env(safe-area-inset-top,0px)}
+#lg button{min-height:34px;padding:0 10px;font-size:13px}
+#lg{position:fixed;z-index:4;right:var(--side);top:max(12px,calc(var(--top) + 6px))}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--sky);color:#fff;font:500 18px/1.4 Rubik,system-ui,sans-serif;overflow:hidden;transition:background-color .7s}
 header{position:fixed;z-index:4;left:var(--side);top:max(20px,env(safe-area-inset-top))}
 h1{font:400 clamp(20px,2vw,28px)/1 "Bowlby One",Impact,sans-serif;margin:0}
 /* The name sits behind the 3D canvas, the text and button sit in front of it */
-.world h2{position:fixed;z-index:1;inset:max(9vh,56px) 0 auto;margin:0;text-align:center;white-space:nowrap;pointer-events:none;color:var(--name);
+.world h2{position:fixed;z-index:1;inset:calc(max(9vh,60px) + var(--top)) 0 auto;margin:0;text-align:center;white-space:nowrap;pointer-events:none;color:var(--name);
  font:400 calc(128vw/var(--letters))/.82 "Bowlby One",Impact,sans-serif;letter-spacing:-.02em;transition:transform .7s cubic-bezier(.2,.9,.25,1),opacity .4s}
 #stage{position:fixed;z-index:2;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #stage:active{cursor:grabbing}
@@ -47,15 +51,16 @@ nav button[aria-current=true]{background:#fff;color:var(--ink)}
 #dive{position:fixed;z-index:9;inset:0;background:#fff;clip-path:circle(0 at 50% 52%);pointer-events:none}
 .diving #dive{clip-path:circle(120% at 50% 52%);transition:clip-path .55s .3s cubic-bezier(.6,0,.9,.4)}
 @media (orientation:portrait){
- .world h2{inset:82px 0 auto;font-size:calc(142vw/var(--letters))}
+ .world h2{inset:calc(76px + var(--top)) 0 auto;font-size:calc(142vw/var(--letters))}
  .info{right:var(--side);width:auto;text-align:center;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 74px)}
  .info p{max-width:32ch;margin:0 auto 14px;font-size:17px}
  .play{display:block;max-width:420px;margin:auto;padding:19px}
  nav{left:var(--side);max-width:none;justify-content:safe center;gap:8px;bottom:max(12px,env(safe-area-inset-bottom))}
  nav button{padding:16px 13px;font-size:16px}
 }
+@media (orientation:portrait) and (max-height:700px){.world h2{inset:calc(62px + var(--top)) 0 auto}.info{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 62px)}.info p{font-size:16px;margin-bottom:10px}.play{padding:13px;font-size:25px}nav button{padding:13px 12px}nav{bottom:max(6px,env(safe-area-inset-bottom))}}
 @media (orientation:landscape) and (max-height:520px){
- .info p{font-size:15px;margin-bottom:12px}.info{bottom:18px;width:27vw}.play{font-size:22px;padding:14px 32px 16px}nav{bottom:12px}
+ .info p{font-size:15px;margin-bottom:12px}.info{bottom:18px;width:22vw}.play{font-size:22px;padding:14px 32px 16px}nav{bottom:12px;max-width:52vw}
 }
 /* Old devices without 3D get the pictures instead */
 .no3d{overflow:auto}
@@ -68,7 +73,8 @@ nav button[aria-current=true]{background:#fff;color:var(--ink)}
 </style>
 </head>
 <body>
-<header><h1>Albert Games</h1></header>
+<header><h1 data-same>Albert Games</h1></header>
+<div data-langs id="lg"></div>
 <main>
 <!-- One block like this for every game, in the order you want.
      data-sky: background colour. data-name: colour of the big name. data-planet: planet colour.
@@ -119,9 +125,9 @@ nav button[aria-current=true]{background:#fff;color:var(--ink)}
 (function(){
 'use strict';
 var cards=[].slice.call(document.querySelectorAll('.world')),nav=document.querySelector('nav'),stage=document.getElementById('stage');
-var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,now=0,shift=0,diving=0;
+var size=null,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,now=0,shift=0,diving=0;
 cards.forEach(function(c,i){
-  c.style.setProperty('--letters',c.dataset.letters||Math.max(6,c.dataset.label.length));
+  c.style.setProperty('--letters',c.dataset.letters||Math.max(6,tr(c.dataset.label).length));
   var b=document.createElement('button');b.type='button';b.textContent=c.dataset.label;b.onclick=function(){go(i)};nav.appendChild(b);
 });
 function go(i){
@@ -131,6 +137,7 @@ function go(i){
   s.setProperty('--sky',d.sky);s.setProperty('--name',d.name);
   document.querySelector('meta[name=theme-color]').content=d.sky;
   var b=nav.children[now];nav.scrollLeft=b.offsetLeft-nav.offsetLeft-(nav.clientWidth-b.offsetWidth)/2;
+  if(size)size();
   if(calm)shift=now;
 }
 go(0);
@@ -489,12 +496,14 @@ stage.addEventListener('pointerup',drop);stage.addEventListener('pointercancel',
 addEventListener('pageshow',function(){document.body.classList.remove('diving');diving=0});
 
 var dist=14,aim=0;
-function size(){
-  var W=innerWidth,H=innerHeight,tall=H>W;renderer.setSize(W,H,false);cam.aspect=W/H;
-  var half=Math.tan(cam.fov*Math.PI/360);
-  // tall screens: fit the planet to the width. Wide screens: fit it to the height.
-  dist=tall?Math.max(2.75/(half*cam.aspect),4.4/half):4.05/half;aim=tall?.2:.75;cam.updateProjectionMatrix()}
-addEventListener('resize',size);size();
+size=function(){
+  var W=innerWidth,H=innerHeight,tall=H>W,half=Math.tan(cam.fov*Math.PI/360);renderer.setSize(W,H,false);cam.aspect=W/H;
+  if(tall){ // fit the planet in the free space between the name and the words, so nothing is covered
+    var c=cards[now],h=c.querySelector('h2'),f=c.querySelector('.info'),T=h.offsetTop+h.offsetHeight*.86,B=f.offsetTop-4,u=Math.min((B-T)/6.7,W/5.3);u=Math.max(u,18);
+    dist=H/(2*half*u);aim=.78-(H/2-(T+B)/2)/u}
+  else{dist=4.05/half;aim=.75}
+  cam.updateProjectionMatrix()};
+addEventListener('resize',size);size();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);
 
 var last=0,time=0,slow=0,count=0,ratio=Math.min(devicePixelRatio||1,2);
 function frame(ms){

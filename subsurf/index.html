@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>SubSurf</title>
+<script src="play.js"></script>
+<script src="lang.js"></script>
 <meta name="description" content="SubSurf: a free 3D endless runner. Dodge trains, ride hoverboards, meet giant creatures and race your friends live. Plays in your browser, no account needed.">
 <meta property="og:title" content="SubSurf"><meta property="og:description" content="A free 3D runner game. Race your friends live!"><meta property="og:image" content="cover.jpg"><meta name="theme-color" content="#7fd8e8"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
@@ -24,6 +26,8 @@ svg.i{width:1.25em;height:1.25em;vertical-align:-.28em;flex:none}
 [hidden]{display:none!important}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html[lang=es] #tabs button{font-size:11px}#lg{background:#fff;color:var(--ink);border:0;margin:10px auto 0;display:flex;box-shadow:0 3px 0 #0b324633}#lg button{min-height:36px}
+@media(orientation:landscape) and (max-height:480px){#menu{flex-direction:row!important;align-items:flex-end;gap:14px}#logo{margin:0 0 6px!important;align-self:flex-end!important;flex:1}#logo h1{font-size:44px!important}#logo p{font-size:14px;padding:4px 12px!important}#dock{width:56%!important;align-self:flex-end!important;gap:7px!important}#play{min-height:52px!important;font-size:24px!important}#tabs button{padding:5px 0!important}.sheet{height:88%!important}#tabs svg{width:22px;height:22px}}
 </style></head><body>
 <canvas id="c" aria-label="SubSurf game view"></canvas>
 
@@ -54,7 +58,7 @@ svg.i{width:1.25em;height:1.25em;vertical-align:-.28em;flex:none}
 <div id="tl"><button id="pauseB" aria-label="Pause" hidden></button><button id="profB" aria-label="Your profile"></button><button id="sndB" aria-label="Sound"></button><button id="musB" aria-label="Music"></button></div>
 <div class="purse"><span class="pill"><svg class="i"><use href="#coin"/></svg><span id="coinsT">0</span></span><span class="pill" id="pearlP"><svg class="i"><use href="#pearl"/></svg><span id="pearlT">0</span></span></div>
 <main id="menu">
- <div id="logo"><h1>SubSurf</h1><p id="bestT">Loading…</p><button id="whoB" hidden></button></div>
+ <div id="logo"><h1>SubSurf</h1><p id="bestT">Loading…</p><button id="whoB" hidden></button><div data-langs id="lg"></div></div>
  <div id="dock"><div id="home2"><button id="lvB"><b id="lvN"></b><span class="bar"><i id="lvI"></i></span><small id="lvR"></small></button><button id="evB" hidden><b>Winter Fest</b><small id="evT"></small></button></div><div id="prow"><button id="modeB"><small>Mode</small><b id="modeN">Classic</b></button><button id="play" class="go" disabled>Play</button></div>
  <nav id="tabs"></nav></div>
 </main>
