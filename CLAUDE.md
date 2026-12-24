@@ -18,7 +18,7 @@ The owner is young. Use short, simple sentences and explain new words. Say what 
 2. Make it work without Claude. `window.claude` does not exist here, so replace saving with `localStorage`, and take out or replace anything that needs a Claude account, including texts that mention it.
 3. Put the libraries and fonts it needs inside its own folder instead of loading them from other sites.
 4. `localStorage` is shared by every game on this address, so start each key with the game's name.
-5. Add a `cover.jpg` (1200 x 630), a card on the home page, a title, a description and a link back to `../`.
+5. Add a `cover.jpg` (1200 x 630), the same picture as `small.jpg` (480 x 252, for the list with all games), an `icon.png`, a card on the home page, a title, a description and a link back to `../`.
 6. Test it on a phone size and a computer size, check that progress survives a reload, and check that the other games still open.
 7. Commit with a short message and push to `main`.
 
@@ -28,6 +28,10 @@ The owner is young. Use short, simple sentences and explain new words. Say what 
 - **Sound on iPhone.** `play.js` wakes the sound after a touch and plays it with the silent switch on. Load `play.js` and `lang.js` first in `<head>`, before the game.
 - **iPhone screens.** Test 375 x 553, 390 x 664, 390 x 844 and 750 x 342 (sideways, with the notch). Nothing may be covered or cut off.
 - **The same changes in Claude.** When a game changes here, update its artifact in Claude too, and the other way round.
+
+## Names
+
+Game names are in English, also when the page is in Spanish. Four games had a Spanish name before. The old folders (`chispatv`, `islabrasa`, `ultimamarea`, `vacas`) only send people to the new ones, and the games still save with the old key names: do not change them.
 
 ## Safety
 

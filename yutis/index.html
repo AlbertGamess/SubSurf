@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Yutis</title>
+<script src="play.js"></script>
+<script src="lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Yutis: a free game with a fluffy cloud that talks. Ask for jokes, riddles, stories and games. The answers are made by the game, and nothing you write leaves your device. Plays in your browser, no account needed.">
+<meta property="og:title" content="Yutis"><meta property="og:description" content="Your fluffiest friend tells jokes!"><meta property="og:image" content="https://albertgames.com/yutis/cover.jpg">
+<meta name="theme-color" content="#cfeaff"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:"Fredoka";font-weight:200 1000;src:url(fonts/fredoka.woff2) format("woff2");font-display:swap}
+</style>
+
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#5ab8f0,#0e2340);--sky2:light-dark(#8fd3ff,#173a63);--ink:light-dark(#0d2a47,#eaf5ff);--card:light-dark(#ffffff,#132f52);--soft:light-dark(#e9f6ff,#1b4170);--acc:#ff6fa5;--sun:#ffd23f;--line:light-dark(#cfe8fa,#25507f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 60%,var(--sky2) 100%);color:var(--ink);font:16px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:10px;padding:12px 16px 6px;color:#fff}
+header h1{margin:0;font-size:34px;line-height:1.05;font-weight:700;letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+header .tag{font-size:14px;opacity:.9;flex:1}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;display:grid;place-items:center}
+.ib svg{width:22px;height:22px}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 16px 10px;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;max-width:190px;height:40px;padding:0 14px;border-radius:20px;border:0;background:rgba(255,255,255,.3);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.tab[aria-selected=true]{background:#fff;color:#0d2a47}
+.tab.new{background:var(--sun);color:#0d2a47;font-weight:600}
+</style>
+<header>
+  <h1>Yutis</h1>
+  <span class="tag">your fluffiest friend</span>
+  <button class="ib" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+</header>
+<nav id="tabs" role="tablist" aria-label="Conversations"></nav><div class="ag"><a href="../">All games</a><div data-langs></div></div>
+
+<style>
+#stage{position:relative;display:grid;place-items:center;padding:4px 16px 0;min-height:36vh}
+#cloudBtn{position:relative;border:0;background:none;padding:0;width:min(78vw,340px);aspect-ratio:1.45;-webkit-tap-highlight-color:transparent}
+#cloud{width:100%;height:100%;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 14px 0 rgba(13,42,71,.12))}
+@keyframes float{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#mouth{transform-box:fill-box;transform-origin:center top;transition:transform .15s}
+.talk #mouth{animation:talk .22s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.35)}to{transform:scaleY(1.25)}}
+.think #cloud{animation:wob .6s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-6px)}}
+.ring{position:absolute;inset:8% 4%;border:4px solid #fff;border-radius:50%;opacity:0;pointer-events:none}
+.listen .ring{animation:ring 1.6s ease-out infinite}
+.listen .ring:nth-child(2){animation-delay:.8s}
+@keyframes ring{from{transform:scale(.8);opacity:.8}to{transform:scale(1.25);opacity:0}}
+.drops{position:absolute;left:30%;right:30%;bottom:-6%;display:flex;justify-content:space-around;opacity:0;transition:opacity .3s}
+.think .drops{opacity:1}
+.drops i{width:8px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#fff;animation:drop .9s linear infinite}
+.drops i:nth-child(2){animation-delay:.3s}.drops i:nth-child(3){animation-delay:.6s}
+@keyframes drop{from{transform:translateY(-6px);opacity:1}to{transform:translateY(26px);opacity:0}}
+#hint{margin:6px 0 0;color:#fff;font-weight:500;font-size:16px;text-align:center;min-height:24px}
+#bubble{position:relative;margin:10px auto 0;max-width:560px;width:100%;background:var(--card);border-radius:22px;padding:14px 18px;font-size:18px;line-height:1.4;box-shadow:0 6px 0 rgba(13,42,71,.1)}
+#bubble::before{content:"";position:absolute;top:-12px;left:50%;margin-left:-12px;border:12px solid transparent;border-top:0;border-bottom-color:var(--card)}
+#partial{color:var(--acc);font-style:italic}
+#cloudBody{transition:fill .6s}
+.w-storm #cloudBody{fill:#8e9bb1}
+.w-storm .eye{animation:none}
+#sun{position:absolute;top:2%;right:max(2%,calc(50% - 250px));width:min(26vw,120px);opacity:0;transform:scale(.3);transition:opacity .5s,transform .5s;pointer-events:none}
+.w-sun #sun{opacity:1;transform:scale(1);animation:sunf 3.5s ease-in-out infinite}
+#sun .rays{transform-origin:60px 60px;animation:spin 12s linear infinite}
+@keyframes sunf{50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#rain{position:absolute;left:50%;top:calc(4px + min(78vw,340px)/1.45*.72);width:min(60vw,250px);height:44vh;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity .4s;overflow:hidden}
+.w-rain #rain,.w-storm #rain{opacity:1}
+#rain i{position:absolute;top:-30px;width:7px;height:16px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#2f8fe6;animation:fall 1s linear infinite}
+.w-storm #rain i{animation-duration:.55s;background:#2a6fc0}
+@keyframes fall{to{transform:translateY(46vh)}}
+#bolts{position:absolute;left:50%;top:calc(4px + min(78vw,340px)/1.45*.75);width:min(60vw,250px);transform:translateX(-50%);pointer-events:none;display:none}
+.w-storm #bolts{display:block}
+#bolts i{position:absolute;width:46px;opacity:0;animation:zap 2.6s infinite}
+#bolts i:first-child{left:18%}
+#bolts i:last-child{left:62%;animation-delay:1.3s;width:38px}
+@keyframes zap{0%,8%,14%,100%{opacity:0}4%,11%{opacity:1}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+.w-storm #flash{animation:flash 2.6s infinite}
+@keyframes flash{0%,5%,13%,100%{opacity:0}4%,11%{opacity:.35}}
+</style>
+<section id="stage">
+  <button id="cloudBtn" aria-label="Tap Yutis to talk">
+    <span class="ring"></span><span class="ring"></span>
+    <svg id="cloud" viewBox="0 0 290 200" aria-hidden="true">
+      <g id="cloudBody" fill="#fff">
+        <circle cx="80" cy="120" r="55"/><circle cx="140" cy="80" r="62"/><circle cx="205" cy="105" r="52"/>
+        <circle cx="240" cy="140" r="40"/><circle cx="50" cy="150" r="38"/>
+        <rect x="50" y="120" width="195" height="68" rx="34"/>
+      </g>
+      <ellipse class="eye" cx="112" cy="112" rx="11" ry="15" fill="#0d2a47"/>
+      <ellipse class="eye" cx="178" cy="112" rx="11" ry="15" fill="#0d2a47"/>
+      <circle cx="116" cy="106" r="4" fill="#fff"/><circle cx="182" cy="106" r="4" fill="#fff"/>
+      <ellipse cx="90" cy="140" rx="13" ry="8" fill="#ff9cc2"/><ellipse cx="200" cy="140" rx="13" ry="8" fill="#ff9cc2"/>
+      <path id="mouth" d="M128 138 Q145 166 162 138 Z" fill="#ff6fa5" stroke="#0d2a47" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M140 22 q6 -14 18 -10" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span class="drops"><i></i><i></i><i></i></span>
+  </button>
+  <div id="sun"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="rays" stroke="#ffb800" stroke-width="7" stroke-linecap="round"><path d="M60 6v16M60 98v16M6 60h16M98 60h16M22 22l11 11M87 87l11 11M98 22 87 33M33 87 22 98"/></g><circle cx="60" cy="60" r="28" fill="#ffd23f" stroke="#ffb800" stroke-width="4"/><circle cx="51" cy="56" r="3.5" fill="#0d2a47"/><circle cx="69" cy="56" r="3.5" fill="#0d2a47"/><path d="M50 67q10 9 20 0" stroke="#0d2a47" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
+  <div id="rain" aria-hidden="true"></div>
+  <div id="bolts" aria-hidden="true"><i><svg viewBox="0 0 40 80"><path d="M24 0 L6 44 H20 L12 80 L36 30 H22 L30 0 Z" fill="#ffe14d" stroke="#f5a300" stroke-width="2" stroke-linejoin="round"/></svg></i><i><svg viewBox="0 0 40 80"><path d="M24 0 L6 44 H20 L12 80 L36 30 H22 L30 0 Z" fill="#ffe14d" stroke="#f5a300" stroke-width="2" stroke-linejoin="round"/></svg></i></div>
+  <div id="flash" aria-hidden="true"></div>
+  <p id="hint">Tap me to say hi!</p>
+  <div id="bubble" aria-live="polite"><span id="say">Hi! I'm Yutis, a cloud with opinions and zero umbrella. Tap me, or ask me for a joke, a riddle, a story or a game!</span> <span id="partial"></span></div>
+</section>
+
+<style>
+#log{flex:1;width:100%;max-width:640px;margin:14px auto 0;padding:0 16px 8px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:6px}
+.m.a{align-self:flex-start;background:var(--card);border-bottom-left-radius:6px}
+.m.a button{margin-left:6px;border:0;background:var(--soft);border-radius:12px;font-size:13px;padding:2px 10px;min-height:28px}
+#empty{color:#fff;opacity:.85;text-align:center;font-size:15px}
+form{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));max-width:640px;width:100%;margin:0 auto}
+#txt{flex:1;height:50px;border-radius:25px;border:0;padding:0 18px;font-size:16px;background:var(--card);box-shadow:0 4px 0 rgba(13,42,71,.1)}
+.go{width:50px;height:50px;border-radius:50%;border:0;background:var(--sun);color:#0d2a47;display:grid;place-items:center;flex:none}
+.go svg{width:22px;height:22px}
+#mic.on{background:var(--acc);color:#fff}
+</style>
+<main id="log" aria-live="polite"></main>
+<style>
+#prev{display:none;max-width:640px;width:100%;margin:0 auto;padding:0 16px}
+#prev.on{display:flex;align-items:center;gap:10px}
+#prev img{width:72px;height:72px;object-fit:cover;border-radius:14px;border:3px solid #fff}
+#prev span{color:#fff;flex:1;font-size:15px}
+#prev button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.3);color:#fff;font-size:22px}
+.m img{display:block;max-width:220px;width:100%;border-radius:12px;margin-bottom:6px}
+#f .go{width:46px;height:46px}
+</style>
+<div id="prev"><img id="prevImg" alt="Picture to send"><span>Picture ready! Add a question or just press send.</span><button type="button" id="prevX" aria-label="Remove picture">×</button></div>
+<form id="f">
+  <button type="button" class="go" id="cam" aria-label="Camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+  <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+  <button type="button" class="go" id="mic" aria-label="Microphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+  <input id="txt" placeholder="Type to Yutis…" autocomplete="off" aria-label="Message">
+  <button class="go" id="sendBtn" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</form>
+
+<style>
+#sheet{position:fixed;inset:0;background:rgba(5,20,40,.45);display:none;align-items:flex-end;justify-content:center;z-index:5}
+#sheet.open{display:flex}
+#panel{background:var(--card);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+#panel h2{margin:0 0 8px;font-size:26px;line-height:1.1}
+label{display:block;margin:12px 0 4px;font-weight:600}
+#panel select{width:100%;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--soft);padding:0 12px;font-size:16px}
+#panel p{font-size:14px;opacity:.8;margin:6px 0}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{flex:1;height:48px;border-radius:24px;border:0;background:var(--soft);font-weight:600;padding:0 16px}
+.btn.p{background:var(--sun);color:#0d2a47}
+.btn.d{color:#d3245f}
+</style>
+<style>
+#micSheet{position:fixed;inset:0;background:rgba(5,20,40,.45);display:none;align-items:center;justify-content:center;z-index:6;padding:16px}
+#micSheet.open{display:flex}
+#micCard{background:var(--card);border-radius:24px;padding:22px;max-width:380px;width:100%;text-align:center}
+#micCard .big{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}
+#micCard .big svg{width:42px;height:42px}
+#micCard h2{margin:0 0 6px;font-size:26px;line-height:1.1}
+#micCard p{margin:0 0 14px;font-size:15px;opacity:.85}
+#mic{position:relative}
+#mic.on::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--acc);animation:ring 1.4s ease-out infinite}
+#mic.fix{opacity:.6}
+.go.ready{background:var(--acc);color:#fff}
+</style>
+<div id="micSheet"><div id="micCard" role="dialog" aria-label="Enable microphone">
+  <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+  <h2 id="micTitle">Enable microphone</h2>
+  <p id="micText">Let Yutis hear you. Press the mic to start talking, press it again to finish, then check your words and press send.</p>
+  <div class="row"><button class="btn" id="micNo">Not now</button><button class="btn p" id="micYes">Enable microphone</button></div>
+</div></div>
+
+<div id="sheet"><div id="panel" role="dialog" aria-label="Settings">
+  <h2>Yutis settings</h2>
+  <label for="name">Your name</label>
+  <input id="name" autocomplete="given-name" placeholder="Tell Yutis your name" style="width:100%;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--soft);padding:0 12px;font-size:16px">
+  <p>Or just say “My name is …” and he’ll remember.</p>
+  <div class="off"><label for="city">Your city (for the weather)</label>
+  <input id="city" autocomplete="address-level2" placeholder="e.g. Madrid" style="width:100%;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--soft);padding:0 12px;font-size:16px">
+  
+  <label for="lang">Language</label>
+  <select id="lang"></select>
+  
+  <label for="acc">Accent &amp; style</label>
+  <select id="acc"></select>
+  </div><div class="off"><label for="voice">Voice</label>
+  <select id="voice"><option value="rounded">Rounded (clearest)</option><option value="glassy">Glassy</option><option value="buttery">Buttery</option><option value="airy">Airy</option><option value="">My default voice</option></select>
+  </div><label for="rate">Talking speed</label>
+  <select id="rate"><option value="0.85">Slow &amp; extra clear</option><option value="0.95">Normal (clear)</option><option value="1">Quick</option><option value="1.2">Fast</option><option value="1.4">Zoomy</option></select>
+  <label for="mute">Talk out loud</label>
+  <select id="mute"><option value="on">Yes</option><option value="off">No, text only</option></select>
+  <div class="row"><button class="btn d" id="del">Delete this chat</button><button class="btn p" id="close">Done</button></div>
+</div></div>
+
+<script>window.agName=1</script>
+<script src="brain.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const LANGS=[["auto","Auto (match me)"],["en","English"],["es","Spanish"],["ca","Catalan"],["eu","Basque"],["gl","Galician"],["fr","French"],["de","German"],["it","Italian"],["pt","Portuguese"],["pt-BR","Portuguese (Brazil)"],["nl","Dutch"],["pl","Polish"],["ru","Russian"],["uk","Ukrainian"],["tr","Turkish"],["ar","Arabic"],["he","Hebrew"],["fa","Persian"],["hi","Hindi"],["ur","Urdu"],["bn","Bengali"],["ta","Tamil"],["zh","Chinese"],["ja","Japanese"],["ko","Korean"],["vi","Vietnamese"],["th","Thai"],["id","Indonesian"],["ms","Malay"],["fil","Filipino"],["sw","Swahili"],["am","Amharic"],["yo","Yoruba"],["el","Greek"],["sv","Swedish"],["no","Norwegian"],["da","Danish"],["fi","Finnish"],["is","Icelandic"],["cs","Czech"],["ro","Romanian"],["hu","Hungarian"],["bg","Bulgarian"],["sr","Serbian"],["hr","Croatian"],["lt","Lithuanian"],["ga","Irish"],["cy","Welsh"],["la","Latin"]];
+const ACC=[["normal","Normal Yutis"],["british","Posh British"],["cockney","London Cockney"],["scottish","Scottish"],["irish","Irish"],["australian","Australian"],["texan","Texan cowboy"],["newyork","New York"],["southern","US Southern"],["surfer","California surfer"],["jamaican","Jamaican"],["indian","Indian English"],["french","French"],["italian","Italian"],["spanish","Spanish"],["german","German"],["russian","Russian"],["pirate","Pirate"],["shakespeare","Shakespearean"],["robot","Robot"]];
+$('#lang').innerHTML=LANGS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');
+$('#acc').innerHTML=ACC.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('');
+
+let prefs={name:"",city:"",lang:"auto",acc:"normal",voice:"rounded",rate:"0.95",mute:"on"};
+try{Object.assign(prefs,JSON.parse(localStorage.getItem("yutis-prefs")||"{}"))}catch(e){}
+for(const k in prefs){const el=$('#'+k);if(el)el.value=prefs[k]}
+const savePrefs=()=>{const old=prefs.name;for(const k in prefs){prefs[k]=$('#'+k).value.trim()}try{localStorage.setItem("yutis-prefs",JSON.stringify(prefs))}catch(e){}if(prefs.name!==old)saveProfile()};
+function saveProfile(){if(db&&uid)db.doc(`data/users/${uid}/profile`).set({name:prefs.name,updated:Date.now()}).catch(()=>{})}
+function setName(n){n=n.replace(/[^\p{L}\p{M} '\-]/gu,'').trim().slice(0,30);if(!n)return;prefs.name=n;$('#name').value=n;try{localStorage.setItem("yutis-prefs",JSON.stringify(prefs))}catch(e){}saveProfile()}
+
+let chats=[],cur=null,sample=null,dict=null,tts=null,db=null,uid=null;
+let greeted=false,listening=false,speaking=false,heard="",sentThis=false;
+const btn=$('#cloudBtn'),hint=$('#hint'),say=$('#say'),partial=$('#partial'),log=$('#log');
+const uidGen=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+function newChat(){const c={id:uidGen(),title:"New chat",topic:"",messages:[],updated:Date.now()};chats.unshift(c);cur=c;render();return c}
+function curChat(){return cur||newChat()}
+
+function renderTabs(){
+  const t=$('#tabs');
+  t.innerHTML='<button class="tab new" id="plus">+ New chat</button>'+chats.map(c=>`<button class="tab" role="tab" data-id="${c.id}" aria-selected="${cur&&c.id===cur.id}"></button>`).join('');
+  t.querySelectorAll('.tab[data-id]').forEach(b=>{const c=chats.find(x=>x.id===b.dataset.id);b.textContent=c.title;b.onclick=()=>{cur=c;render()}});
+  $('#plus').onclick=()=>{if(cur&&!cur.messages.length)return;newChat();greeted=false;say.textContent="Fresh new chat! Tap me and tell me anything.";};
+}
+function renderLog(){
+  log.innerHTML='';
+  const c=cur;
+  if(!c||!c.messages.length){const p=document.createElement('p');p.id='empty';p.textContent='Your conversation with Yutis shows up here.';log.append(p);return}
+  for(const m of c.messages){
+    const d=document.createElement('div');d.className='m '+(m.role==='user'?'u':'a');if(m.img&&/^data:image\/jpeg;base64,/.test(m.img)){const im=document.createElement('img');im.src=m.img;im.alt='Your picture';d.append(im)}d.append(document.createTextNode(m.content));
+    if(m.role!=='user'&&tts){const b=document.createElement('button');b.textContent='Replay';b.onclick=()=>speak(m.content);d.append(b)}
+    log.append(d);
+  }
+  log.lastChild.scrollIntoView({block:'end',behavior:'smooth'});
+}
+function setWeather(w){const st=document.body;st.classList.remove('w-rain','w-sun','w-storm');if(w&&w!=='cloud')st.classList.add('w-'+w)}
+{const r=document.getElementById('rain');let h='';for(let i=0;i<18;i++)h+=`<i style="left:${(i*5.6+Math.random()*4).toFixed(1)}%;animation-delay:${(Math.random()*1.2).toFixed(2)}s"></i>`;r.innerHTML=h}
+function render(){renderTabs();renderLog();setWeather(cur&&cur.weather)}
+
+/* ---------- storage ---------- */
+const wq={};
+function persist(c){
+  c.updated=Date.now();
+  if(db&&uid){wq[c.id]=(wq[c.id]||Promise.resolve()).then(()=>db.doc(`data/users/${uid}/lists/chats/${c.id}`).set(JSON.parse(JSON.stringify(c)))).catch(()=>{})}
+  try{localStorage.setItem("yutis-chats",JSON.stringify(chats.slice(0,40)))}catch(e){}
+}
+function removeChat(c){
+  chats=chats.filter(x=>x!==c);
+  if(db&&uid)db.doc(`data/users/${uid}/lists/chats/${c.id}`).delete().catch(()=>{});
+  try{localStorage.setItem("yutis-chats",JSON.stringify(chats.slice(0,40)))}catch(e){}
+  cur=chats[0]||null;if(!cur)newChat();else render();
+}
+try{chats=JSON.parse(localStorage.getItem("yutis-chats")||"[]")}catch(e){chats=[]}
+cur=chats[0]||null;if(!cur)newChat();else render();
+
+async function loadDb(){
+  try{
+    db=await agBrain.use("db");const user=await agBrain.use("user");
+    if(!db||!user)return;uid=await user.id();if(!uid)return;
+    try{const ps=await db.doc(`data/users/${uid}/profile`).get();const pd=ps.exists&&ps.data();if(pd&&pd.name&&!prefs.name){prefs.name=pd.name;$('#name').value=pd.name;try{localStorage.setItem("yutis-prefs",JSON.stringify(prefs))}catch(e){}}else if(prefs.name&&!(pd&&pd.name))saveProfile()}catch(e){}
+    const snap=await Promise.race([db.collection(`data/users/${uid}/lists/chats`).get(),new Promise((_,r)=>setTimeout(()=>r("t"),10000))]);
+    const remote=snap.docs.map(d=>d.data()).map(d=>JSON.parse(JSON.stringify(d)));
+    const map=new Map(remote.map(c=>[c.id,c]));
+    for(const c of chats){const r=map.get(c.id);if(!r||r.updated<c.updated){map.set(c.id,c);if(c.messages.length)persist(c)}}
+    const keep=cur;chats=[...map.values()].filter(c=>c.messages.length||c===keep).sort((a,b)=>b.updated-a.updated);
+    if(keep&&!chats.includes(keep))chats.unshift(keep);
+    cur=keep&&keep.messages.length?chats.find(c=>c.id===keep.id):(chats.find(c=>!c.messages.length)||chats[0]);
+    render();
+  }catch(e){}
+}
+
+/* ---------- capabilities ---------- */
+(async()=>{
+  try{sample=await agBrain.use("sample")}catch(e){}
+  try{tts=await agBrain.use("tts")}catch(e){}
+  try{dict=await agBrain.use("dictation")}catch(e){}
+  if(!dict){hint.textContent="Tap me to chat!"}
+  if(tts)tts.onState(({state})=>{speaking=state==="speaking";btn.classList.toggle('talk',speaking);if(!speaking&&!listening)hint.textContent=dict?"Tap me to talk!":"Use the mic on your keyboard to talk!"});
+  if(dict){
+    dict.onPartial(({text})=>{partial.textContent=text});
+    dict.onFinal(({text})=>{heard+=(heard?" ":"")+text;partial.textContent="";say.textContent="“"+heard+"”"});
+    dict.onState(({state})=>{
+      listening=state==="listening";btn.classList.toggle('listen',listening);$('#mic').classList.toggle('on',listening);
+      if(listening){hint.textContent="I'm listening… press the mic again when you're done";}
+      else{partial.textContent="";if(heard.trim()&&!sentThis){sentThis=true;fixUp(heard.trim())}else if(!heard.trim())hint.textContent="I didn't hear anything. Try the mic again!"}
+    });
+  }
+  render();loadDb();
+})();
+
+const wxOK=false,toolsOK=false,mcp=null,WXTOOLS=[];
+/* ---------- voice ---------- */
+const langCode=()=>prefs.lang==="auto"?undefined:prefs.lang;
+async function speak(text){
+  if(!tts||prefs.mute==="off")return;
+  const o={rate:+prefs.rate};if(prefs.voice)o.voice=prefs.voice;const l=langCode();if(l)o.language=l;
+  try{await tts.speak(text.slice(0,1990),o)}catch(e){}
+}
+let micOK=false;try{micOK=localStorage.getItem("yutis-mic")==="1"}catch(e){}
+function setMicOK(v){micOK=v;try{localStorage.setItem("yutis-mic",v?"1":"0")}catch(e){}}
+function listen(){
+  if(!dict){noMic();return Promise.resolve()}
+  heard="";sentThis=false;
+  return dict.start().catch(e=>{if(e&&e.code==="not_granted"){setMicOK(false);hint.textContent="The microphone was blocked. Press the mic to try again."}else hint.textContent="Press the mic to try again!"});
+}
+function openMic(){$('#micTitle').textContent="Enable microphone";$('#micText').textContent="Let Yutis hear you. Press the mic to start talking, press it again to finish, then check your words and press send.";$('#micYes').style.display='';$('#micNo').textContent="Not now";$('#micSheet').classList.add('open')}
+function noMic(){$('#micTitle').textContent="Microphone not available here";$('#micText').textContent="Tap the text box and use the mic on your keyboard.";$('#micYes').style.display='none';$('#micNo').textContent="OK";$('#micSheet').classList.add('open')}
+$('#micYes').onclick=()=>{$('#micSheet').classList.remove('open');setMicOK(true);if(speaking&&tts)tts.stop();listen()};
+$('#micNo').onclick=()=>$('#micSheet').classList.remove('open');
+$('#micSheet').onclick=e=>{if(e.target.id==='micSheet')$('#micSheet').classList.remove('open')};
+async function fixUp(raw){
+  const box=$('#txt');box.value=raw;$('#mic').classList.add('fix');hint.textContent="Autocorrecting your words…";
+  if(sample){
+    try{
+      const r=await sample(`Correct this speech-to-text transcript: fix spelling, punctuation and capitalization, and fix words that were obviously misheard. Keep the same language, meaning and wording otherwise. Do not answer it or add anything. Reply with only the corrected text.\n\nTranscript: ${raw}`,{modelTier:"quick",cache:false});
+      const t=(r.text||"").trim();if(t&&box.value===raw)box.value=t;
+    }catch(e){}
+  }
+  $('#mic').classList.remove('fix');
+  say.textContent="“"+box.value+"”";
+  hint.textContent="Check it, then press send!";
+  $('#sendBtn').classList.add('ready');box.focus();
+}
+$('#txt').oninput=()=>$('#sendBtn').classList.toggle('ready',!!$('#txt').value.trim());
+
+/* ---------- greeting ---------- */
+function lastTopicChat(){return chats.filter(c=>c.messages.length&&c.topic).sort((a,b)=>b.updated-a.updated)[0]}
+async function greeting(){
+  const c=cur&&cur.messages.length?cur:lastTopicChat();
+  let g;
+  if(c&&c.topic){
+    const n=prefs.name;
+    const opts=n?[`Hey ${n}! Wanna keep on talking about ${c.topic}?`,`Hello again, ${n}! Shall we keep chatting about ${c.topic}?`,`${n}! I missed you. Still curious about ${c.topic}?`]:[`Hey there! Wanna keep on talking about ${c.topic}?`,`Puff puff, I'm back! Shall we keep chatting about ${c.topic}?`,`Hello again, sunshine! Still curious about ${c.topic}? I've been floating on it.`];
+    g=opts[Math.floor(Math.random()*opts.length)];
+  }else{
+    const n=prefs.name;
+    const opts=n?[`Hello, ${n}! How are you?`,`Hey ${n}! Yutis here, fully fluffed and ready. How are you today?`,`Hello ${n}! How are you? I'm feeling a bit up in the air, as usual.`]:["Hello, how are you? I'm Yutis, your fluffiest friend! What's your name?","Hey hey! Yutis here. How are you? And what's your name?","Hello! How are you today? I'm Yutis. What should I call you?"];
+    g=opts[Math.floor(Math.random()*opts.length)];
+  }
+  if(sample&&(prefs.lang!=="auto"&&prefs.lang!=="en"||prefs.acc!=="normal")){
+    try{
+      btn.classList.add('think');
+      const r=await sample(`Rewrite this short greeting from Yutis, a funny cloud AI. ${prefs.lang!=="auto"&&prefs.lang!=="en"?"Translate it into "+LANGS.find(l=>l[0]===prefs.lang)[1]+". ":""}${prefs.acc!=="normal"?"Say it in the style of a "+ACC.find(a=>a[0]===prefs.acc)[1]+" accent, playful and respectful. ":""}Keep it one or two sentences. Reply with only the greeting.\n\nGreeting: ${g}`,{modelTier:"quick",cache:false});
+      if(r&&r.text.trim())g=r.text.trim();
+    }catch(e){}
+    btn.classList.remove('think');
+  }
+  return g;
+}
+
+btn.onclick=async()=>{
+  if(listening){dict.stop().catch(()=>{});return}
+  if(speaking&&tts){tts.stop();if(dict)listen();return}
+  if(!greeted){
+    greeted=true;
+    hint.textContent="…";
+    const g=await greeting();
+    say.textContent=g;partial.textContent="";
+    await speak(g);
+    hint.textContent="Your turn! Press the mic to talk, or type.";
+    return;
+  }
+  micPress();
+};
+function micPress(){if(!dict){noMic();return}if(listening){dict.stop().catch(()=>{});return}if(!micOK){openMic();return}if(speaking&&tts)tts.stop();listen()}
+$('#mic').onclick=micPress;
+
+/* ---------- chat ---------- */
+function system(){return''}
+let pic=null,picThumb="";
+function shrink(file,max,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);res(cv)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+$('#cam').onclick=()=>{$('#camIn').value='';$('#camIn').click()};
+$('#camIn').onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{
+    const big=await shrink(f,1280);pic=await new Promise(r=>big.toBlob(r,'image/jpeg',.85));
+    const sm=await shrink(f,320);picThumb=sm.toDataURL('image/jpeg',.6);
+    $('#prevImg').src=picThumb;$('#prev').classList.add('on');$('#sendBtn').classList.add('ready');
+    say.textContent="Ooh, a picture! What do you want to know about it?";hint.textContent="Add a question, or just press send";
+  }catch(err){say.textContent="Hmm, I couldn't open that picture. Try another one?"}
+};
+$('#prevX').onclick=()=>{pic=null;picThumb="";$('#prev').classList.remove('on');$('#sendBtn').classList.toggle('ready',!!$('#txt').value.trim())};
+async function send(text){
+  const img=pic,thumb=picThumb;
+  if(!text&&img)text="What do you see in this picture?";
+  if(!text)return;
+  pic=null;picThumb="";$('#prev').classList.remove('on');
+  const c=curChat();
+  c.messages.push(thumb?{role:"user",content:text,img:thumb}:{role:"user",content:text});
+  if(c.title==="New chat")c.title=text.slice(0,28)+(text.length>28?"…":"");
+  render();persist(c);
+  say.textContent="Hmm, let me think… *cloud noises*";hint.textContent="Thinking…";btn.classList.add('think');
+  if(!sample){say.textContent="I am asleep. Open the game again!";btn.classList.remove('think');return}
+  const hist=c.messages.slice(-20).map(m=>({role:m.role,content:m.content}));
+  if(hist[0].role!=="user")hist.shift();
+  hist[hist.length-1]={role:"user",content:system()+(img?" The user attached a photo they just took: look at it carefully and answer about it.":"")+"\n\nThe user says: "+text};
+  let reply="";
+  const so=wxOK&&toolsOK&&mcp?{tools:WXTOOLS}:{cache:false};
+  if(img){try{const lim=sample.limits?await sample.limits():null;if(lim&&lim.images)so.images=[img];else{say.textContent="I can't see pictures here, sorry! Try describing it to me.";btn.classList.remove('think');return}}catch(e){}}
+  try{
+    const r=await sample(hist,{...so,onText:({text:t})=>{if(t&&t!=="Thinking...")say.textContent=t.replace(/\[\[[^\]]*(\]\]?)?/g,'').replace(/\[$/,'').trim()}});
+    reply=(r.text||"").trim();
+    const nm=reply.match(/\[\[NAME:([^\]]+)\]\]/);if(nm)setName(nm[1]);
+    const cm=reply.match(/\[\[CITY:([^\]]+)\]\]/);if(cm){const v=cm[1].replace(/[<>"]/g,'').trim().slice(0,60);if(v){prefs.city=v;$('#city').value=v;try{localStorage.setItem("yutis-prefs",JSON.stringify(prefs))}catch(e){}}}
+    const wm=reply.match(/\[\[WEATHER:(rain|sun|cloud|storm)\]\]/i);if(wm){c.weather=wm[1].toLowerCase();setWeather(c.weather)}
+    reply=reply.replace(/\[\[[A-Z]+:[^\]]*\]\]/g,'').trim();
+  }catch(e){
+    btn.classList.remove('think');
+    say.textContent=e&&e.code==="rate_limited"?"Whoa, too many questions at once — give me a few seconds to rain down!":e&&e.code==="not_granted"?"I need permission to think. Tap me and allow it, please!":"Oops, I got a bit foggy. Try again?";
+    hint.textContent="Tap me to talk!";return;
+  }
+  btn.classList.remove('think');
+  if(!reply)reply="I went completely blank. Very cloud of me. Try again?";
+  say.textContent=reply;
+  c.messages.push({role:"assistant",content:reply});render();persist(c);
+  if(!c.topic&&c.messages.length>=2)makeTopic(c);
+  await speak(reply);
+}
+async function makeTopic(c){
+  try{
+    const convo=c.messages.slice(0,4).map(m=>(m.role==="user"?"User: ":"Yutis: ")+m.content).join("\n");
+    const r=await sample(`Read this chat and reply with two lines and nothing else.\nLine 1: a short English phrase (3 to 8 words, lowercase start, no final punctuation) that fits the sentence "Wanna keep on talking about ___?", for example "what you can buy in this shop".\nLine 2: a 2 to 4 word tab title in the language of the chat.\n\n${convo}`,{modelTier:"quick",cache:false});
+    const [topic,title]=(r.text||"").trim().split("\n").map(s=>s.trim().replace(/^line \d:\s*/i,""));
+    if(topic){c.topic=topic.replace(/[?.!]+$/,"")}
+    if(title){c.title=title.slice(0,32)}
+    render();persist(c);
+  }catch(e){}
+}
+$('#f').onsubmit=e=>{e.preventDefault();const v=$('#txt').value.trim();if(!v&&!pic)return;$('#txt').value='';$('#sendBtn').classList.remove('ready');greeted=true;if(speaking&&tts)tts.stop();send(v)};
+
+/* ---------- settings ---------- */
+$('#setBtn').onclick=()=>$('#sheet').classList.add('open');
+$('#close').onclick=()=>{savePrefs();$('#sheet').classList.remove('open')};
+$('#sheet').onclick=e=>{if(e.target.id==='sheet'){savePrefs();$('#sheet').classList.remove('open')}};
+['name','city','lang','acc','voice','rate','mute'].forEach(k=>$('#'+k).onchange=()=>{savePrefs();greeted=false});
+$('#del').onclick=()=>{if(cur){removeChat(cur);say.textContent="Poof! That chat evaporated.";}$('#sheet').classList.remove('open')};
+}
+</script>
+<style>
+.ag{display:flex;gap:8px 10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ag[hidden]{display:none!important}
+.ag a{display:grid;place-items:center;min-height:42px;padding:0 13px;border:2px solid currentColor;border-radius:12px;color:inherit;background:none;text-decoration:none;font:800 14px/1 system-ui,sans-serif;touch-action:manipulation}
+.ag a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ag [data-langs] button{min-height:38px!important;min-width:0!important;width:auto!important;height:auto!important;padding:0 11px!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;font:800 14px/1 system-ui,sans-serif!important;color:inherit!important}
+.ag [data-langs] button[aria-pressed=true]{background:rgba(10,22,64,.86)!important;color:#fff!important}
+body>.ag{margin:6px 0 0}#cam,#prev,.off{display:none!important}#tabs{flex:none}body>.ag{color:#0d2a47;flex:none}body>.ag a,body>.ag [data-langs]{background:#fff}#stage{flex:none}@media(max-height:620px){#cloudBtn{width:min(56vw,240px)}#stage{min-height:0}#tabs{padding-bottom:4px}}@media(orientation:landscape) and (max-height:480px){#tabs{position:absolute;left:150px;top:6px;right:70px;padding:6px 0}header .tag{visibility:hidden}body>.ag{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:62px;flex-direction:column;align-items:flex-start;z-index:3}#cloudBtn{width:125px}#stage{padding-top:0}header{padding-top:8px}#bubble{padding:8px 14px;font-size:15px}#hint{margin:0;font-size:14px}}@keyframes agw{0%,99%{pointer-events:none}}.ag a,.ag button{animation:agw .7s}@media(max-width:440px){.ag{gap:8px 6px}.ag a{padding:0 9px;font-size:13px}.ag [data-langs] button{padding:0 8px!important;font-size:13px!important}}
+</style>
+</body>
+</html>

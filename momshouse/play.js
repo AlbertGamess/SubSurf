@@ -34,9 +34,9 @@ document.addEventListener('visibilitychange',function(){if(quiet){if(document.hi
 /* ---------- language ---------- */
 var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
 var now=saved==='es'||saved==='en'?saved:/^es/i.test(navigator.language||'')?'es':'en';
-var on=false,dict={},pats=[],frag=null,cache=new Map(),miss=new Set();
+var src='',on=false,dict={},pats=[],frag=null,cache=new Map(),miss=new Set();
 var esc=function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')},L='A-Za-z0-9À-ÿ';
-W.LANG=function(from,text){
+W.LANG=function(from,text){src=from;
   if(from===now)return;on=true;
   var keys=[],i=from==='en'?0:1;
   text.split('\n').forEach(function(l){var p=l.split('¦');if(p.length<2)return;var a=p[i].replace(/\\n/g,'\n'),b=p[1-i].replace(/\\n/g,'\n');
@@ -70,7 +70,7 @@ function attrs(e){for(var i=0;i<4;i++){var v=e.getAttribute(ATT[i]);if(v&&e['__a
 if(W.CanvasRenderingContext2D){var C=CanvasRenderingContext2D.prototype;['fillText','strokeText','measureText'].forEach(function(k){var f=C[k];C[k]=function(s){if(on){arguments[0]=tr(String(s))}return f.apply(this,arguments)}})}
 // the talking voice
 var say0=W.speechSynthesis&&speechSynthesis.speak;
-if(say0){var Sp=Object.getPrototypeOf(speechSynthesis);try{speechSynthesis.speak=function(u){if(on&&u.text.trim()){u.text=tr(u.text);var vs=speechSynthesis.getVoices(),l=now;u.lang=l==='es'?'es-ES':'en-US';var v=vs.filter(function(v){return v.lang.replace('_','-')===u.lang})[0]||vs.filter(function(v){return v.lang.slice(0,2)===l})[0];if(v)u.voice=v;else try{u.voice=null}catch(e){}}return say0.call(speechSynthesis,u)}}catch(e){}}
+if(say0){var Sp=Object.getPrototypeOf(speechSynthesis);try{speechSynthesis.speak=function(u){if(on&&u.text.trim()&&(!u.lang||u.lang.slice(0,2)===src)){u.text=tr(u.text);var vs=speechSynthesis.getVoices(),l=now;u.lang=l==='es'?'es-ES':'en-US';var v=vs.filter(function(v){return v.lang.replace('_','-')===u.lang})[0]||vs.filter(function(v){return v.lang.slice(0,2)===l})[0];if(v)u.voice=v;else try{u.voice=null}catch(e){}}return say0.call(speechSynthesis,u)}}catch(e){}}
 // the buttons: put <div data-langs></div> where you want them
 function buttons(){[].forEach.call(document.querySelectorAll('[data-langs]'),function(d){if(d.firstChild)return;d.setAttribute('data-same','');d.setAttribute('role','group');d.setAttribute('aria-label','Language, idioma');
   [['en','English'],['es','Español']].forEach(function(l){var b=document.createElement('button');b.type='button';b.lang=l[0];b.textContent=l[1];b.setAttribute('aria-pressed',l[0]===now);

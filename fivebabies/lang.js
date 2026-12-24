@@ -6,7 +6,6 @@ Sound¦Sonido
 Pause¦Pausa
 Back to the room¦Volver a la habitación
 Calm¦Calma
-Five babies¦Cinco bebés
 Lucía, Amina, Mei, Vera and Noa are in your care from eight to eight. Tap whoever needs you, find out what’s wrong, and don’t let the crying spread.¦Cuidas de Lucía, Amina, Mei, Vera y Noa de ocho a ocho. Toca a la que te necesite, descubre qué le pasa y que no se contagie el llanto.
 Waking the babies…¦Despertando a los bebés…
 Waking §… § of 5¦Despertando a §… § de 5

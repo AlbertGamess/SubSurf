@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Talk to Lucy</title>
+<script src="play.js"></script>
+<script src="lang.js"></script>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Talk to Lucy: a free game with a cloud that talks. Ask her for jokes, riddles, stories and games. Her answers are made by the game, and nothing you write leaves your device. Plays in your browser, no account needed.">
+<meta property="og:title" content="Talk to Lucy"><meta property="og:description" content="A cloud that tells jokes and riddles!"><meta property="og:image" content="https://albertgames.com/talktolucy/cover.jpg">
+<meta name="theme-color" content="#7ec8f5"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:"Fredoka";font-weight:200 1000;src:url(fonts/fredoka.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";font-weight:200 1000;src:url(fonts/nunito.woff2) format("woff2");font-display:swap}
+</style>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#2a1024);--ink:light-dark(#3a1230,#ffeef2);--stage:light-dark(#5bb8f5,#1f3f78);--sun:light-dark(#ffc857,#f0c878);--me:light-dark(#0b7f83,#0f8a8c);--her:light-dark(#ffe3dc,#4b2140);--line:light-dark(#b98a94,#93637f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.45 Nunito,system-ui,sans-serif;overflow:hidden}
+#app{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.leer #app{grid-template-rows:minmax(150px,40%) minmax(0,1fr)}
+body:not(.leer) #log{display:none}
+#stage{background:var(--stage);position:relative;overflow:hidden;container-type:size}
+#stage>svg{position:absolute;inset:0;margin:auto;width:min(100cqw,133cqh);aspect-ratio:4/3;overflow:visible}
+#toca{position:absolute;inset:0;width:100%;height:100%;background:none;border-radius:0}
+#toca:focus-visible{outline-offset:-6px}
+#toca span{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:var(--sun);color:#3a1230;font:600 24px Fredoka,sans-serif;padding:14px 28px;border-radius:32px;white-space:nowrap}
+h1{position:absolute;left:max(5vw,16px,env(safe-area-inset-left,0px));top:14px;margin:0;font:600 clamp(32px,6vw,52px)/1.05 Fredoka,sans-serif;color:#3a1230}
+:root[data-theme=dark] h1{color:#fff}
+#estado{position:absolute;left:max(5vw,16px,env(safe-area-inset-left,0px));bottom:14px;margin:0;background:#3a1230;color:#fff;border-radius:20px;padding:5px 14px;font-weight:700;font-size:15px}
+#ops{position:absolute;right:max(5vw,16px,env(safe-area-inset-right,0px));top:14px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+#ops button{background:#3a1230;color:#fff}
+#talk{display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(5vw,16px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
+#log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-block:16px}
+#log p{margin:0;padding:10px 15px;border-radius:20px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+#log .l{background:var(--her);align-self:flex-start;border-bottom-left-radius:5px}
+#log .y{background:var(--me);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+#ideas{display:flex;gap:8px;overflow-x:auto;padding-block:6px;scrollbar-width:none}
+button{font:700 16px Nunito,system-ui,sans-serif;min-height:44px;border:0;border-radius:22px;padding:0 16px;cursor:pointer;color:var(--ink);background:var(--her);flex:none}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#aviso{margin:0;font-size:15px}
+form{display:flex;gap:8px;padding-top:6px}
+#texto{flex:1;font:500 17px Nunito,system-ui,sans-serif;height:52px;border-radius:26px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px}
+form button{height:52px;border-radius:26px}
+#enviar{background:var(--me);color:#fff}
+#mic{width:52px;padding:0;display:grid;place-items:center;background:var(--sun);color:#3a1230}
+#mic[aria-pressed=true]{background:#d3204f;color:#fff}
+#nube{animation:f 5s ease-in-out infinite alternate}
+@keyframes f{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
+#boca,#ojos{transform-box:fill-box;transform-origin:center}
+.habla #boca{animation:h .26s infinite alternate}
+#ojos{animation:p 4.5s infinite}
+.piensa #ojos{transform:translate(5px,-6px);animation:none}
+@keyframes h{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+@keyframes p{0%,95%,100%{transform:none}97%{transform:scaleY(.08)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(min-width:900px){#ideas{justify-content:safe center}.leer #app{grid-template:minmax(0,1fr)/45% minmax(0,1fr)}#log{padding-top:64px}}
+</style>
+<div id="app">
+<section id="stage">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Lucy, una nube blanca con cara y un lazo rosa">
+<circle cx="290" cy="100" r="72" fill="var(--sun)"/>
+<path d="M-400 285C-330 235-260 240-215 268C-160 215-60 225-20 270C40 236 100 244 140 276C200 236 290 232 340 272C400 226 500 226 550 268C620 236 720 240 800 280V1200H-400Z" fill="#fff" opacity=".3"/>
+<g id="nube">
+<path id="forma" d="M112 244C60 246 44 178 98 166C92 112 146 92 172 112C190 66 262 68 272 120C322 108 352 158 326 188C346 224 316 246 290 244Z" fill="#fff"/>
+<path d="M112 244C76 246 58 212 72 188C86 216 128 226 158 214C186 232 236 232 258 212C290 222 318 210 326 188C346 224 316 246 290 244Z" fill="#c3dcf5"/>
+<g fill="#ff5470"><path d="M254 84L280 62Q290 84 282 100Z"/><path d="M254 84L226 74Q224 94 240 104Z"/><circle cx="254" cy="85" r="8" fill="#d3204f"/></g>
+<g id="ojos"><ellipse cx="174" cy="154" rx="9" ry="12" fill="#3a1230"/><ellipse cx="226" cy="154" rx="9" ry="12" fill="#3a1230"/><circle cx="177" cy="149" r="3.5" fill="#fff"/><circle cx="229" cy="149" r="3.5" fill="#fff"/></g>
+<path d="M162 135Q173 128 184 134M216 134Q227 128 238 135" stroke="#4a7fb5" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="157" cy="178" r="11" fill="#ff7a66" opacity=".55"/><circle cx="243" cy="178" r="11" fill="#ff7a66" opacity=".55"/>
+<path id="boca" d="M178 184Q200 191 222 184Q219 211 200 211T178 184Z" fill="#8c1f3f"/>
+</g>
+</svg>
+<h1>Lucy</h1><button id="toca" aria-label="Tocar a Lucy para que hable"><span id="empieza">Tócame y hablo</span></button><div id="ops"><button id="voz" aria-pressed="true">Voz: sí</button><button id="leer" aria-pressed="false">Texto: no</button></div><div class="ag"><a href="../">Todos los juegos</a><div data-langs></div></div><p id="estado" role="status">Dime lo que quieras</p>
+</section>
+<main id="talk">
+<div id="log" aria-live="polite"></div>
+<p id="aviso" hidden></p>
+<div id="ideas"></div>
+<form id="f"><button type="button" id="mic" hidden aria-pressed="false" aria-label="Hablar con Lucy"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><input id="texto" autocomplete="off" maxlength="600" placeholder="Escribe a Lucy" aria-label="Mensaje para Lucy"><button id="enviar">Enviar</button></form>
+</main></div>
+<script src="brain.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app');
+const YO='';
+const HOLA='¡Hola! Soy Lucy, una nube parlante. Me sé chistes, adivinanzas, cuentos, juegos y cosas curiosas. ¿Qué quieres?';
+let msgs=[],busy=false,voz=true,sample,tts,dic,turn=0,timer,oyendo=false;
+const st=(t,c='')=>{$('estado').textContent=t;app.className=c};
+const aviso=t=>{$('aviso').textContent=t||'';$('aviso').hidden=!t};
+const add=(t,c)=>{const p=document.createElement('p');p.className=c;p.textContent=t;$('log').append(p);$('log').scrollTop=1e9;return p};
+let ultima=HOLA;
+const lee=si=>{document.body.classList.toggle('leer',si);$('leer').textContent='Texto: '+(si?'sí':'no');$('leer').setAttribute('aria-pressed',si);$('log').scrollTop=1e9};
+$('leer').onclick=()=>lee(!document.body.classList.contains('leer'));
+$('toca').onclick=()=>{if(busy||oyendo)return;aviso();if(!voz)$('voz').click();calla();di(ultima,++turn)};
+const calla=()=>{try{tts?.stop()}catch{}try{speechSynthesis.cancel()}catch{}};
+const navegador=t=>new Promise((ok,no)=>{
+  if(!window.speechSynthesis)return no();
+  const vs=speechSynthesis.getVoices(),u=new SpeechSynthesisUtterance(t),v=vs.find(v=>/^es.ES/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang));
+  if(v)u.voice=v;u.lang=v?.lang||'es-ES';u.pitch=1.15;
+  const k=setTimeout(()=>{speechSynthesis.cancel();no()},4000);
+  u.onstart=()=>clearTimeout(k);u.onend=()=>{clearTimeout(k);ok()};u.onerror=()=>{clearTimeout(k);no()};
+  speechSynthesis.speak(u)});
+async function di(t,n){
+  if(!voz)return st('Dime lo que quieras');
+  $('empieza').hidden=true;ultima=t;
+  st('Lucy está hablando','habla');
+  try{
+    if(tts){
+      for(let i=0;;i++)try{await tts.speak(t.slice(0,2000),{voice:'airy'});break}
+      catch(e){
+        if(e?.code==='stopped'||n!==turn)return;
+        if(e?.code==='busy'&&i<6){await new Promise(r=>setTimeout(r,500));if(n!==turn)return;continue}
+        if(e?.code==='not_granted')throw e;
+        await navegador(t);break}}
+    else await navegador(t);
+  }catch(e){if(n===turn&&voz){lee(true);aviso(e?.code==='not_granted'?'La voz está apagada en los permisos de este juego. Actívala para oír a Lucy.':'La voz no ha sonado. Sube el volumen y toca a Lucy para probar otra vez.')}}
+  finally{if(n===turn&&!busy&&!oyendo)st('Dime lo que quieras')}
+}
+async function manda(t){
+  t=t.trim();if(!t||busy)return;
+  const n=++turn;calla();aviso();$('empieza').hidden=true;add(t,'y');$('texto').value='';
+  if(!sample){aviso('Lucy está dormida. Vuelve a abrir el juego.');return}
+  msgs.push({role:'user',content:t});busy=true;$('enviar').disabled=true;st('Lucy está pensando','piensa');
+  const h=msgs.slice(-21);while(h[0].role!=='user')h.shift();
+  const env=h.map((m,i)=>i?m:{role:'user',content:YO+'\n\nEmpieza la conversación. Te dicen:\n'+m.content});
+  let p;
+  try{
+    const r=await sample(env,{cache:false,onText:({text})=>{p??=add('','l');p.textContent=text;$('log').scrollTop=1e9}});
+    const a=(r.text||'').trim();if(!a)throw{};
+    p??=add('','l');p.textContent=a;msgs.push({role:'assistant',content:a});
+    busy=false;$('enviar').disabled=false;di(a,n);
+  }catch(e){
+    msgs.pop();p?.remove();busy=false;$('enviar').disabled=false;st('Dime lo que quieras');$('texto').value=t;
+    aviso(e?.code==='not_granted'?'Lucy no te ha oído bien. Pulsa Enviar otra vez.':e?.code==='rate_limited'?'Lucy necesita un respiro. Prueba otra vez en un ratito.':'Lucy no te ha oído bien. Pulsa Enviar otra vez.');
+    const antes=ultima;di($('aviso').textContent,n);ultima=antes;
+  }
+}
+$('f').onsubmit=e=>{e.preventDefault();if(oyendo)return cierra();manda($('texto').value)};
+$('ideas').innerHTML=[['Chiste','Cuéntame un chiste'],['Adivinanza','Ponme una adivinanza'],['Cuento','Invéntate un cuento'],['Juego','Vamos a jugar a algo'],['Curiosidad','Dime algo curioso']].map(([x,d])=>`<button type="button" data-d="${d}">${x}</button>`).join('');
+$('ideas').onclick=e=>{const b=e.target.closest('button');if(b&&!oyendo)manda(b.dataset.d)};
+$('voz').onclick=()=>{voz=!voz;$('voz').textContent='Voz: '+(voz?'sí':'no');$('voz').setAttribute('aria-pressed',voz);if(!voz){lee(true);calla();if(!busy&&!oyendo)st('Dime lo que quieras')}};
+let oido='';
+async function cierra(){clearTimeout(timer);try{await dic.stop()}catch{}}
+function micro(){
+  $('mic').hidden=false;
+  const espera=()=>{clearTimeout(timer);timer=setTimeout(cierra,1800)};
+  dic.onPartial(({text})=>{if(text){$('texto').value=(oido+text).trimStart();clearTimeout(timer)}});
+  dic.onFinal(({text})=>{oido+=text;$('texto').value=oido.trimStart();espera()});
+  dic.onState(({state,reason})=>{
+    oyendo=state!=='idle';$('mic').setAttribute('aria-pressed',oyendo);
+    if(state==='listening')st('Te escucho');
+    if(state==='idle'){clearTimeout(timer);st('Dime lo que quieras');const t=oido;oido='';
+      if(reason==='unavailable')$('mic').hidden=true;
+      if(t.trim()&&(reason==='stopped'||reason==='viewer_stopped'))manda(t)}
+  });
+  $('mic').onclick=()=>{
+    if(oyendo)return cierra();if(busy)return;
+    turn++;calla();$('empieza').hidden=true;oido='';$('texto').value='';aviso();
+    dic.start({language:'es'}).catch(e=>{if(e?.code==='stopped')return;
+      aviso(e?.code==='not_granted'?'El micrófono no tiene permiso. Puedes escribirle a Lucy.':'El micrófono no está disponible ahora. Puedes escribirle a Lucy.')});
+  };
+}
+add(HOLA,'l');
+const listo={s:agBrain.use('sample'),t:agBrain.use('tts'),d:agBrain.use('dictation')};
+listo.t?.then(x=>tts=x);listo.d?.then(x=>{if(x){dic=x;micro()}});
+$('enviar').disabled=true;
+Promise.resolve(listo.s).then(x=>{sample=x;$('enviar').disabled=false;if(!x)aviso('Lucy está dormida. Vuelve a abrir el juego.')});
+}
+</script>
+
+<style>
+.ag{display:flex;gap:8px 10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ag[hidden]{display:none!important}
+.ag a{display:grid;place-items:center;min-height:42px;padding:0 13px;border:2px solid currentColor;border-radius:12px;color:inherit;background:none;text-decoration:none;font:800 14px/1 system-ui,sans-serif;touch-action:manipulation}
+.ag a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ag [data-langs] button{min-height:38px!important;min-width:0!important;width:auto!important;height:auto!important;padding:0 11px!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;font:800 14px/1 system-ui,sans-serif!important;color:inherit!important}
+.ag [data-langs] button[aria-pressed=true]{background:rgba(10,22,64,.86)!important;color:#fff!important}
+#stage>.ag{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 10px);margin:0;z-index:4}#stage>.ag a,#stage>.ag [data-langs]{background:#fff}#stage>.ag{top:calc(env(safe-area-inset-top,0px) + 66px)}#toca span{bottom:52px}#stage>svg{inset:64px 0 0}@media(max-width:480px){h1{font-size:30px}#ops button{padding:0 11px;font-size:14px}}@media(orientation:landscape) and (max-height:480px){#stage>.ag{left:max(5vw,16px,env(safe-area-inset-left,0px));right:auto;top:62px;flex-direction:column;align-items:flex-start}#stage>svg{inset:0}#talk{padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}form{padding-top:2px}#texto,form button{height:44px}#estado{left:auto;right:max(5vw,16px,env(safe-area-inset-right,0px))}#toca span{font-size:18px;padding:8px 18px;bottom:8px}}@keyframes agw{0%,99%{pointer-events:none}}.ag a,.ag button{animation:agw .7s}@media(max-width:440px){.ag{gap:8px 6px}.ag a{padding:0 9px;font-size:13px}.ag [data-langs] button{padding:0 8px!important;font-size:13px!important}}
+</style>
+</body></html>

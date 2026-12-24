@@ -5,7 +5,6 @@ Mute sound¦Quitar el sonido
 This game is a little scary.¦Este juego da un poco de miedo.
 Chapter §¦Capítulo §
 tap ▸¦toca ▸
-The Dare¦El reto
 2:00 AM. Your friends are bored. Across the street stands the old Hollow house. Nobody who goes in comes out the same way.¦2:00 de la noche. Tus amigos se aburren. Al otro lado de la calle está la vieja casa Hollow. Nadie que entra sale igual.
 Move: WASD or arrow keys. On a phone: drag anywhere.¦Moverse: WASD o flechas. En el móvil: arrastra el dedo.
 Collect coins, find the way out, go deeper.¦Junta monedas, encuentra la salida, baja más.

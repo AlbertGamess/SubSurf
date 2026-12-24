@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Day of a Life</title>
+<script src="play.js"></script>
+<script src="lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The Day of a Life: a free funny life game. Every day you wake up as somebody else and do their job, their family and their drama. Plays in your browser, no account needed.">
+<meta property="og:title" content="The Day of a Life"><meta property="og:description" content="Every day you wake up as somebody else!"><meta property="og:image" content="https://albertgames.com/dayofalife/cover.jpg">
+<meta name="theme-color" content="#2b2463"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:"Fredoka";font-weight:200 1000;src:url(fonts/fredoka.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";font-weight:200 1000;src:url(fonts/nunito.woff2) format("woff2");font-display:swap}
+</style>
+
+<style>
+/* VOICE: playful, cosy life-sim, like a handheld game
+   IDEA: a toy town seen from above; you walk a stranger through their day
+   PICTURE: the town map itself, with the sky clock tinting it from dawn to night
+   COLOUR/TYPE: grass green, asphalt grey, bright toy roofs, sunrise orange accent; Fredoka + Nunito
+   LAYOUT: clock band on top, ID card on the side, map + mission sheet in the middle */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#14122a);--card:light-dark(#fff,#1f1c3d);--ink:light-dark(#1d1a33,#f1eefc);--mute:light-dark(#5d5873,#aaa4c8);--line:light-dark(#e6dfd2,#34305a);--acc:#ff7a3d;--ok:#1fae7a;--bad:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:sticky;top:0;z-index:5;color:#fff;background:#2b2463;transition:background 1s}
+#top .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px max(3vw,12px)}
+#orb{width:40px;height:40px;flex:none}
+#clock{font:700 clamp(28px,7vw,42px)/1 Fredoka,sans-serif;white-space:nowrap}
+#clock small{font-size:.42em;margin-left:4px;opacity:.85}
+#meta{margin-left:auto;text-align:right;font-weight:800;font-size:14px;line-height:1.25}
+#meta b{display:block;font:600 19px Fredoka,sans-serif}
+#top{position:sticky;overflow:hidden}
+#top::before{content:"";position:absolute;inset:0;opacity:var(--night,0);transition:opacity 1s;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 30%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 48% 25%,#fff,transparent),radial-gradient(1px 1px at 63% 60%,#fff,transparent),radial-gradient(2px 2px at 78% 35%,#fff,transparent),radial-gradient(1px 1px at 90% 75%,#fff,transparent),radial-gradient(1px 1px at 22% 50%,#fff,transparent)}
+#top .in{position:relative}
+#orb{animation:spin 30s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+#mute{margin-left:auto;width:44px;height:44px;border-radius:50%;border:2px solid #fff6;background:#fff2;color:#fff;display:grid;place-items:center;flex:none}
+#mute+#meta{margin-left:6px}
+</style>
+<header id="top"><div class="in">
+  <svg id="orb" viewBox="0 0 46 46" aria-hidden="true"></svg>
+  <div id="clock">6:00<small>AM</small></div>
+  <button id="mute" aria-label="Sound on or off"></button>
+  <div id="meta"><span id="dayl">Day 1</span><b id="scorel">0 pts</b></div>
+</div></header>
+
+<style>
+#app{max-width:1240px;margin:auto;display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;padding:18px max(3vw,12px) 50px;align-items:start}
+#side{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;position:sticky;top:80px}
+.who{display:flex;gap:12px;align-items:center}
+.who svg{width:70px;height:70px;flex:none;border-radius:50%;background:light-dark(#ffe8d6,#3a3470)}
+.who h2{font-size:30px}
+.job{display:inline-block;margin-top:4px;font-weight:800;font-size:13px;color:#fff;background:var(--acc);padding:2px 10px;border-radius:99px}
+.bio{margin:12px 0;color:var(--mute);font-size:15px}
+.stats{display:grid;gap:7px}
+.st{display:grid;grid-template-columns:90px 1fr 22px;align-items:center;gap:8px;font-weight:800;font-size:13px}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;transition:width .6s cubic-bezier(.3,1.6,.5,1)}
+.st.up span:last-child{animation:pulseG 1s}.st.dn2 span:last-child{animation:pulseR 1s}
+.st.up .bar{box-shadow:0 0 0 2px #1fae7a66,0 0 12px #1fae7a}.st.dn2 .bar{box-shadow:0 0 0 2px #e5484d66,0 0 12px #e5484d}
+@keyframes pulseG{0%,100%{transform:none}40%{transform:scale(1.6);color:#1fae7a}}@keyframes pulseR{0%,100%{transform:none}40%{transform:scale(1.6);color:#e5484d}}
+.st span:last-child{display:inline-block}
+.sec{font:600 13px Fredoka,sans-serif;color:var(--mute);margin-top:14px}
+.ml{list-style:none;padding:0;margin:6px 0 0;border-top:1px dashed var(--line)}
+.ml li{display:grid;grid-template-columns:70px 18px 1fr;gap:4px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.3}
+.ml .t{font-weight:800;color:var(--mute);white-space:nowrap}
+.ml em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+.ml .now{color:var(--acc);font-weight:800}
+.ml .dn{color:var(--mute);text-decoration:line-through}
+@media(max-width:860px){#app{grid-template-columns:minmax(0,1fr)}#side{position:static;order:2}}
+</style>
+<div id="app">
+<aside id="side" aria-label="Who you are today"></aside>
+
+<style>
+#play{display:grid;gap:10px}
+#hud{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:800}
+#hud .pin{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+#hud small{display:block;font-weight:600;color:var(--mute);font-size:13px}
+#stage{position:relative;border-radius:20px;overflow:hidden;border:3px solid light-dark(#2d3b2a,#0c0b1d);background:#7cc46a;touch-action:manipulation}
+#map{display:block;width:100%;height:auto;aspect-ratio:20/13;cursor:pointer;user-select:none}
+#pl{transition:transform .13s linear}
+#pl .lg{transform-box:fill-box;transform-origin:top}
+#pl.walk .l1{animation:sw .26s infinite alternate}#pl.walk .l2{animation:sw .26s infinite alternate-reverse}
+#pl.walk .bd{animation:bob .14s infinite alternate}@keyframes bob{to{transform:translateY(-.06px)}}
+#stage{box-shadow:0 10px 30px #0003}
+#flash{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(transparent 40%,#e5484daa);opacity:0}
+#flash.on{animation:fl .6s}@keyframes fl{30%{opacity:1}100%{opacity:0}}
+#play.shake{animation:sh .45s}@keyframes sh{20%{transform:translateX(-8px) rotate(-.5deg)}40%{transform:translateX(7px) rotate(.4deg)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+#hud .pin.bounce{animation:pb .6s cubic-bezier(.3,1.8,.5,1)}@keyframes pb{0%{transform:scale(.3)}100%{transform:none}}
+#confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+#floats{position:fixed;inset:0;pointer-events:none;z-index:61}
+.floater{position:fixed;transform:translate(-50%,0);font:700 22px Fredoka,sans-serif;white-space:nowrap;text-shadow:0 2px 0 #fff,0 0 8px #fff;opacity:0;animation:flo 2s ease-out forwards}
+@keyframes flo{0%{opacity:0;transform:translate(-50%,10px) scale(.5)}15%{opacity:1;transform:translate(-50%,-10px) scale(1.2)}30%{transform:translate(-50%,-20px) scale(1)}100%{opacity:0;transform:translate(-50%,-110px)}}
+#curtain{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a2f7a,#0b0a1e 70%);color:#fff;text-align:center;opacity:0;transition:opacity .7s}
+#curtain.on{opacity:1}#curtain[hidden]{display:none}
+#curtain .stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 10% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 25% 65%,#fff,transparent),radial-gradient(2px 2px at 40% 15%,#fff,transparent),radial-gradient(1px 1px at 55% 80%,#fff,transparent),radial-gradient(2px 2px at 70% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fff,transparent),radial-gradient(1px 1px at 92% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 5% 85%,#fff,transparent);animation:tw 2s infinite alternate}
+@keyframes tw{to{opacity:.4}}
+#curtain .moon{width:90px;height:90px;filter:drop-shadow(0 0 24px #f3efd6aa);animation:fl2 3s ease-in-out infinite alternate}
+@keyframes fl2{to{transform:translateY(-10px)}}
+#curtain h2{font-size:clamp(40px,9vw,72px);margin-top:12px;animation:ti .8s cubic-bezier(.3,1.5,.5,1)}
+#curtain p{font-size:18px;opacity:.8;margin:8px 0}
+@keyframes ti{from{transform:scale(.6);opacity:0}}
+.zz{display:flex;justify-content:center;gap:4px;height:40px}.zz span{display:inline-block;font:700 28px Fredoka,sans-serif;animation:zz 1.8s infinite;opacity:0}.zz span:nth-child(2){animation-delay:.4s;font-size:22px}.zz span:nth-child(3){animation-delay:.8s;font-size:16px}
+@keyframes zz{0%{opacity:0;transform:translate(0,10px)}40%{opacity:1}100%{opacity:0;transform:translate(20px,-30px)}}
+.bigav{width:96px;height:96px;overflow:hidden;border-radius:50%;background:light-dark(#ffe8d6,#3a3470);float:right;margin:0 0 8px 12px;animation:av .8s cubic-bezier(.3,1.6,.5,1)}
+@keyframes av{from{transform:scale(0) rotate(-180deg)}}
+.grade{display:inline-block;animation:stamp .55s cubic-bezier(.2,1.6,.4,1) .2s both;transform:rotate(-8deg);text-shadow:3px 3px 0 #0002}
+@keyframes stamp{from{transform:scale(3.5) rotate(-25deg);opacity:0}}
+.res{animation:ti .5s cubic-bezier(.3,1.6,.5,1)}
+.chip{animation:ti .4s cubic-bezier(.3,1.8,.5,1) both}
+.ch button{transition:transform .12s,border-color .15s,background .15s}.ch button:hover{transform:translateX(4px) scale(1.01);background:light-dark(#fff6ef,#2a2650)}
+.ch button{animation:ti .35s both}.ch button:nth-child(2){animation-delay:.07s}.ch button:nth-child(3){animation-delay:.14s}
+#sheet{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+.title-big{background:linear-gradient(90deg,#ff7a3d,#ff5fb0,#6a5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes sw{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+.bl{font:600 .42px Fredoka,sans-serif;text-anchor:middle;pointer-events:none}
+#sheet{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--card);color:var(--ink);border-radius:20px;padding:20px 22px;box-shadow:0 12px 40px #0007;animation:pop .3s ease}
+#sheet[hidden]{display:none}
+@keyframes pop{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.tag{font-weight:800;font-size:13px;color:var(--acc)}
+#sheet h1{font-size:clamp(26px,4.5vw,38px);margin:4px 0 8px}
+#sheet p{margin:0 0 10px;font-size:16px}
+.ch{display:grid;gap:8px;margin-top:12px}
+.ch button{text-align:left;min-height:50px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:800;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ch button:hover{border-color:var(--acc)}
+.risk{font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap;flex:none}
+.r0{background:#d8f5e9;color:#0c6b49}.r1{background:#fff0d0;color:#8a5a00}.r2{background:#ffe0e0;color:#a3242a}
+.go{margin-top:12px;min-height:50px;padding:10px 24px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:600 18px Fredoka,sans-serif;box-shadow:0 4px 0 #c9541f}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #c9541f}
+.res{font:700 26px Fredoka,sans-serif;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--line)}
+.chip.p{background:#d8f5e9;color:#0c6b49}.chip.n{background:#ffe0e0;color:#a3242a}
+.warn{font-weight:800;color:var(--bad);font-size:14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0;font-size:14px}
+.rules div{border:1px solid var(--line);border-radius:12px;padding:10px}
+.rules b{display:block;font:600 16px Fredoka,sans-serif}
+.grade{font:700 clamp(56px,12vw,84px)/1 Fredoka,sans-serif;color:var(--acc)}
+.hist{margin-top:12px;font-size:13px;color:var(--mute)}
+#pad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center}
+#pad button{border:0;border-radius:14px;background:var(--card);border:2px solid var(--line);color:var(--ink);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+#pad button:active,#pad button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+#pad .u{grid-column:2}#pad .l{grid-column:1;grid-row:2}#pad .d{grid-column:2;grid-row:2}#pad .r{grid-column:3;grid-row:2}
+.help{text-align:center;color:var(--mute);font-size:13px;margin:0}
+@media(max-width:700px){
+ #stage{border-radius:14px}
+ #sheet{position:static;transform:none;width:auto;max-height:none;box-shadow:none;border:1px solid var(--line);margin-top:0}
+ #stage{background:var(--card)}
+ #map{aspect-ratio:12/9}
+ #pl{transition:none}
+ body.sheeton #pad,body.sheeton .help{display:none}
+}
+</style>
+<main id="play"><div class="ag"><a href="../">All games</a><div data-langs></div></div>
+  <div id="hud" aria-live="polite"></div>
+  <div id="stage"><div id="flash"></div><svg id="map" viewBox="0 0 20 13" role="img" aria-label="Town map"></svg><div id="sheet" class="desk" hidden></div></div>
+  <div id="pad" aria-label="Move">
+    <button class="u" data-d="0,-1" aria-label="Up"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 5l8 11H4z" fill="currentColor"/></svg></button>
+    <button class="l" data-d="-1,0" aria-label="Left"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12l11-8v16z" fill="currentColor"/></svg></button>
+    <button class="d" data-d="0,1" aria-label="Down"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 19l8-11H4z" fill="currentColor"/></svg></button>
+    <button class="r" data-d="1,0" aria-label="Right"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M19 12L8 4v16z" fill="currentColor"/></svg></button>
+  </div>
+  <p class="help">Walk with the arrows (or arrow keys / WASD), or tap a building to walk there.</p>
+</main>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas><div id="floats" aria-hidden="true"></div>
+<div id="curtain" hidden><div class="stars"></div><div class="cin"><svg class="moon" viewBox="0 0 80 80"><path d="M46 10a30 30 0 1 0 26 44A26 26 0 0 1 46 10z" fill="#f3efd6"/></svg><h2 id="ctit"></h2><p id="csub"></p><div class="zz"><span>Z</span><span>z</span><span>z</span></div></div></div>
+<script>
+{
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const FX=s=>{const o={e:0,h:0,r:0,l:0};s.split(/\s+/).forEach(p=>{if(p)o[p[0]]=parseInt(p.slice(1),10)});return o};
+const C=(t,fx,risk,ok,bad)=>({t,fx:FX(fx),risk,ok,bad});
+const tm=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+
+const FEM=["Anna","Miley","Emma","Sophia","Olivia","Mia","Chloe","Lily","Grace","Sarah","Jessica","Emily","Ava","Ella","Zoe","Hannah","Rachel","Megan","Lucy","Isabella","Amber","Kayla","Nora","Ruby","Bella","Maya","Sienna","Abby","Katie","Laura"];
+const MAL=["Tom","John","Michael","Jack","James","Liam","Noah","Ethan","Daniel","David","Ryan","Lucas","Max","Ben","Chris","Matt","Sam","Josh","Kevin","Leo","Tyler","Jake","Dylan","Nathan","Oscar","Harry","Adam","Luke","Owen","Carlos"];
+const SUR=["Miller","Johnson","Smith","Brown","Garcia","Wilson","Taylor","Clark","Lopez","Walker","Hall","Young","King","Wright","Scott","Green","Baker","Adams","Turner","Parker","Evans","Collins","Rivera","Morgan","Bennett","Hughes","Foster","Reed"];
+const PLACES=[["Pittsburgh","Pennsylvania"],["Philadelphia","Pennsylvania"],["Austin","Texas"],["Houston","Texas"],["San Diego","California"],["Los Angeles","California"],["Miami","Florida"],["Orlando","Florida"],["Brooklyn","New York"],["Buffalo","New York"],["Columbus","Ohio"],["Chicago","Illinois"],["Phoenix","Arizona"],["Denver","Colorado"],["Atlanta","Georgia"],["Seattle","Washington"],["Nashville","Tennessee"],["Boston","Massachusetts"],["Portland","Oregon"],["Las Vegas","Nevada"],["London","England"],["Manchester","England"],["Madrid","Spain"],["Toronto","Canada"],["Sydney","Australia"],["Dublin","Ireland"]];
+const SCHOOLW=["Paradise","Maple Grove","Sunny Hills","Riverside","Oak Valley","Lincoln","Blue Lake","Pinecrest","Cedar Park","Willow Creek","Golden Gate","Hilltop"];
+const PETS=["Buddy","Luna","Max","Coco","Rocky","Biscuit","Daisy","Pepper","Nugget","Oreo"];
+const SONGS=["Bubblegum Heart","Midnight Pizza","Don't Text Me Back","Summer Glitter","Rollercoaster Love","Sugar Rush"];
+const TEAMS=["FC Thunder","Riverside United","Golden Eagles FC","City Rovers","Atlético Sol"];
+const RESTS=["The Golden Spoon","Tony's Bistro","Little Lemon","Pasta Palace","The Hungry Owl"];
+const COMPANIES=["Brightline Insurance","Nova Tech","Greyson & Co.","BlueBox Logistics","Pinnacle Bank"];
+
+let used=new Set();
+function nameOf(g){const pool=(g==='f'?FEM:MAL).filter(n=>!used.has(n));const n=pick(pool.length?pool:(g==='f'?FEM:MAL));used.add(n);if(used.size>45)used=new Set([n]);return n}
+const any=()=>pick([...FEM,...MAL]);
+const listNames=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+
+/* ---------- PEOPLE (archetypes) ---------- */
+const ARCH=[
+{id:'teacher',L:['school',['school','park'],'home','supermarket'],job:'Teacher',g:'any',age:[28,56],wake:'6:30',sleep:'24:00',hat:'book',
+ setup:v=>{v.grade=rnd(1,6);v.work=pick(SCHOOLW)+' Elementary School';v.nk=rnd(1,3)},
+ bio:"A {age} year old who lives in {city}, {state}. {He} is a teacher with {kidsText} and a {partnerRole} named {partner}. Teaches children from Grade {grade} at {work}.",
+ m:[[
+  {at:'7:30',dur:5,title:'Mark the exams',text:"Get to {work} at 7:30 and mark the Grade {grade} exams before class. 24 tests are waiting on your desk, and the kids arrive in 20 minutes.",ch:[
+   C("Mark every exam super carefully","e-3 r+3",.15,"All marked with perfect handwriting. The principal calls you a legend.","You ran out of time and handed back half the exams unmarked. Awkward."),
+   C("Turn it into a quiz game with the class","e-2 h+2 r+2",.3,"The kids beg to play again tomorrow. Best morning ever!","The game got so loud the principal came in. Twice."),
+   C("Drink 3 coffees and speed-mark","e+2 r+1 h-1",.35,"Done in 11 minutes. Shaking a little, but done.","You spilled coffee all over {kidA}'s test. It's now brown.")]},
+  {at:'7:30',dur:5,title:'Classroom fight!',text:"Before you even sit down, {kidA} and {kidB} start fighting over a unicorn pencil case. The whole class is chanting.",ch:[
+   C("Calmly separate them and talk it out","e-2 r+3 h+1",.2,"They hug it out and share the pencil case. You deserve a medal.","Now they're both crying AND the pencil case is broken."),
+   C("Blow your emergency whistle","e-1 r+1",.3,"Instant silence. The whole class freezes like statues.","The whistle scared the class hamster. Now everyone is sobbing."),
+   C("Confiscate the pencil case forever","h+1 r-1",.25,"It's yours now. It's actually very cute.","A parent emails the principal about 'unicorn theft'.")]}],
+ [{at:'12:30',dur:5,title:'Angry parent meeting',text:"At lunch, {parentName}'s mom storms in. She's angry because her son got a C on his spelling test. She brought printed screenshots.",ch:[
+   C("Stay calm and show her his mistakes","e-2 r+3",.25,"She calms down and thanks you. She even brings cookies next week.","She leaves angrier. She's 'calling the school board'."),
+   C("Agree with everything she says","h-1 r+1",.2,"She leaves happy. You feel defeated, but peace!","Now she wants you to change everyone's grades."),
+   C("Pretend you have an urgent phone call","e+1 h+1 r-2",.5,"You escape! She leaves a note instead.","She waits. For 45 minutes. Outside your door.")]},
+  {at:'12:30',dur:5,title:'Field trip to the zoo',text:"Surprise! Today is the Grade {grade} trip to the zoo. 24 kids. 1 bus. 0 chances to lose anyone.",ch:[
+   C("Count the kids every 10 minutes","e-3 r+3",.15,"24 kids out, 24 kids back. Perfect.","You came back with 23 kids and one confused penguin. (You found the kid.)"),
+   C("Buy everyone ice cream","e-1 h+2 r+1",.25,"You are now the most popular teacher in history.","Seven kids got brain freeze at the same time."),
+   C("Let them run free in the reptile house","h+1 r-2",.6,"Somehow everyone behaves.","{kidA} tried to adopt a snake.")]}],
+ [{at:'17:30',dur:2,title:'Feed your kids',text:"You get home. {kidsNames} are STARVING and say they'll literally die if dinner isn't ready in 10 minutes.",ch:[
+   C("Cook homemade spaghetti","e-2 l+3 h+1",.2,"Clean plates! {kid} says it's better than a restaurant.","You burned the sauce. The smoke alarm sings for everyone."),
+   C("Order pizza","e+1 h+2 l+1",.15,"Pizza party! Everyone's happy.","The pizza went to the wrong house. 1 hour wait."),
+   C("Let {partner} cook","e+2 l-1",.5,"{partner} makes amazing tacos! Who knew?","{partner} made cereal. For dinner. Again.")]}],
+ [{at:'19:30',dur:3,title:'Supermarket with {partner}',text:"You and your {partnerRole} {partner} do the weekly shopping. The list has 32 items. {partner} keeps sneaking snacks into the cart.",ch:[
+   C("Stick to the list. No snacks!","e-1 r+1 l-1",.2,"You saved $40. Very responsible.","{partner} sneaks chips in anyway and pouts the whole way home."),
+   C("Race the shopping carts in an empty aisle","e-1 h+3 l+2",.45,"You win by a nose. Best date night in years!","A security guard sees you. You're both 'asked to slow down'."),
+   C("Buy stuff for a surprise cake for the kids","e-1 l+3 h+1",.2,"The kids scream with joy. Best parents ever.","You forgot the eggs. The cake is a pancake.")]}]]},
+
+{id:'teen',L:['home','school','school',['cinema','park']],job:'High school student',g:'any',age:[15,17],wake:'6:00',sleep:'22:30',hat:'cap',
+ setup:v=>{v.work=pick(SCHOOLW)+' High School'},
+ bio:"A {age} year old high school student who lives in {city}, {state}. Goes to {work}. Has a {gf} named {crush} and lots of friends, like {friend} and {friend2}. Is definitely NOT friends with {rival}.",
+ m:[[
+  {at:'6:00',dur:1.5,title:'Get ready for school',text:"Your alarm screams at 6:00 AM. The bus comes at 7:00. Your bed is very, very warm.",ch:[
+   C("Jump up, shower, eat breakfast","e-1 h+1 r+1",.1,"Fresh, fed and on time. Who even are you?","The hot water ran out. Ice shower!"),
+   C("Snooze 3 more times","e+2 h+1",.6,"You made it. Barely. Hair is a disaster, but you made it.","You missed the bus and had to sprint 2 miles."),
+   C("Spend 40 minutes on your outfit and hair","e-1 r+2 l+1",.3,"You look so good {friend} takes a photo of you.","No time for breakfast. Your stomach growls in every class.")]}],
+ [{at:'7:30',dur:5,title:'Hallway showdown',text:"{rival} bumps into you on purpose and says something rude in front of everyone. A crowd is forming.",ch:[
+   C("Walk away like a boss","r+2 h-1",.15,"Everyone respects you. {rival} looks silly.","{rival} follows you, still talking. So annoying."),
+   C("Roast {rival} with a perfect comeback","h+2 r+2",.45,"The hallway goes 'OOOOH'. Legendary.","Your comeback made no sense. Detention for both of you."),
+   C("Challenge {rival} to a 1v1 basketball game","e-3 r+3 h+2",.45,"You win 11-4. The whole school talks about it.","You lost. Badly. {rival} won't stop bragging.")]},
+  {at:'7:30',dur:5,title:'Surprise math test',text:"Your math teacher drops a surprise test on your desk. You did NOT study. {friend} sits right next to you.",ch:[
+   C("Try your best","e-2 r+1",.4,"You got a B+! Your brain works great in emergencies.","You got a D. At least you spelled your name right."),
+   C("Peek at {friend}'s answers","r+1",.6,"You both get an A. Risky, but it worked.","Caught! Detention after school and a call home."),
+   C("Fake being sick","e+1 h+1 r-1",.55,"The nurse lets you lie down. Test skipped!","The nurse knows you're faking. Test AND a lecture.")]}],
+ [{at:'12:30',dur:5,title:'Impress {crush}',text:"{crush} is sitting with friends in the cafeteria. You need to impress your {gf} by doing something crazy. Just don't get in trouble!",ch:[
+   C("Skateboard down the stair rail","e-2 l+3 r+3",.6,"Perfect landing! {crush} screams and hugs you.","You crashed into the trash bins. The principal saw. Detention."),
+   C("Sing a love song standing on a table","l+3 h+2",.5,"The whole cafeteria claps. {crush} is blushing so hard.","Your voice cracked on the high note. The lunch lady tells you to get down."),
+   C("Leave a cute note and candy in {crush}'s locker","l+2",.1,"{crush} smiles at you all afternoon.","Wrong locker. {rival} ate your candy.")]}],
+ [{at:'17:30',dur:5,title:'Date with {crush}',text:"School's over and {crush} is free. Time to hang out! Don't mess it up.",ch:[
+   C("Watch a movie at the cinema","l+2 h+2",.2,"You shared popcorn and laughed the whole time.","You fell asleep and snored during the best part."),
+   C("Hang out at {crush}'s house","l+3",.4,"{crush}'s family loves you. Big win.","{crush}'s dad stares at you the entire time. The ENTIRE time."),
+   C("Go to the mall with {friend} and {friend2} too","h+2 r+1 l-1",.25,"Group hangout. Everyone had a blast.","{crush} wanted alone time. Now {crush} is a bit upset.")]},
+  {at:'17:30',dur:5,title:'Uh oh: fight with {crush}',text:"{crush} texts: 'we need to talk'. {crush} saw you laughing with someone else at lunch and is jealous.",ch:[
+   C("Call and explain everything honestly","l+3 e-1",.2,"You talk it out. Stronger than ever.","{crush} hangs up. Then calls back. It's complicated."),
+   C("Show up with flowers","l+2 h+1",.3,"{crush} melts. All forgiven.","{crush} is allergic to the flowers. Sneezing AND mad."),
+   C("Ignore it and play video games","h+1 l-3",.4,"{crush} calms down by evening. Lucky.","{crush} changed the relationship status. Ouch.")]}]]},
+
+{id:'nurse',L:['hospital','hospital','park','home'],job:'Nurse',g:'any',age:[24,55],wake:'5:00',sleep:'22:00',hat:'cross',
+ setup:v=>{v.work=pick(["St. Mary's Hospital","Riverside Medical Center","Hope Valley Hospital"]);v.petType='dog'},
+ bio:"A {age} year old nurse who lives in {city}, {state}. Works long shifts at {work}. Lives with {partnerRole} {partner} and a very excited dog called {pet}.",
+ m:[[
+  {at:'6:00',dur:4,title:'Morning rounds',text:"Check on 12 patients in Ward B. Mr. {surX} in room 4 refuses to take his medicine unless you play cards with him.",ch:[
+   C("Play one quick game of cards","e-1 h+2 r+2",.2,"He wins, takes his medicine and calls you his favorite.","He cheated, then hid the medicine under his pillow."),
+   C("Be firm and professional","e-2 r+2",.25,"He takes it with a grumpy face. Job done.","He calls the head nurse to complain about you."),
+   C("Bribe him with pudding","h+1 r+1",.3,"Pudding works on everyone. Medicine taken.","Now ALL 12 patients want pudding.")]}],
+ [{at:'10:00',dur:5,title:'Emergency!',text:"A man runs into the ER with a fishing hook stuck in his thumb. He is screaming. His kid is filming.",ch:[
+   C("Stay calm and help the doctor remove it","e-3 r+3",.2,"Hook out, man saved, the video goes viral. You're famous.","You got dizzy for 2 seconds. The video goes viral for the wrong reason."),
+   C("Give him a pep talk while you work","e-2 r+2 h+1",.25,"He stops screaming and thanks you 10 times.","He fainted mid-pep-talk. Very dramatic."),
+   C("Let the new nurse handle it","e+1 r-2",.4,"The new nurse does great. You taught well!","The new nurse panics. The head nurse is not happy.")]}],
+ [{at:'16:00',dur:2,title:'Walk {pet}',text:"Home at last. {pet} has been waiting all day and is spinning in circles by the door.",ch:[
+   C("Long walk in the park","e-2 h+3",.15,"Fresh air and a happy dog. Perfect.","It started pouring rain. Two soggy creatures."),
+   C("Quick walk, then a nap","e+2 h+1",.2,"Short and sweet. Nap time is heaven.","{pet} chewed your shoe while you napped."),
+   C("Teach {pet} a new trick","e-1 h+2",.5,"{pet} learned to high-five! Genius dog.","{pet} learned to steal socks instead.")]}],
+ [{at:'19:00',dur:3,title:'Movie night with {partner}',text:"{partner} wants a cosy movie night. You two have VERY different taste in movies.",ch:[
+   C("Let {partner} pick","l+3 h-1",.15,"{partner} is SO happy. The movie was... okay.","It was a 4-hour documentary about rocks."),
+   C("Fight for your favorite movie","h+2 l-1",.4,"You win! And {partner} actually loved it.","Silent treatment for the whole movie."),
+   C("Cook dinner together instead","e-1 l+3 h+1",.3,"Homemade pasta and laughs. Cutest night.","You both reached for the salt and knocked over the sauce.")]}]]},
+
+{id:'fire',L:['fire',['diner','park'],'school','home'],job:'Firefighter',g:'any',age:[25,50],wake:'6:00',sleep:'23:00',hat:'helmet',
+ setup:v=>{v.station=rnd(2,48);v.nk=rnd(1,2);v.schoolX=pick(SCHOOLW)+' Elementary'},
+ bio:"A {age} year old firefighter who lives in {city}, {state}. Works at Fire Station {station}. Married to {partner} with {kidsText}. Brave about fires. Terrified of spiders.",
+ m:[[
+  {at:'7:00',dur:3,title:'Breakfast for the crew',text:"It's your turn to cook breakfast for 8 hungry firefighters. The fridge has eggs, bacon and one sad tomato.",ch:[
+   C("Make a giant breakfast feast","e-2 r+3 h+1",.25,"The crew chants your name. The captain gives a thumbs up.","You set off the smoke alarm. At a FIRE STATION."),
+   C("Cereal for everyone","e+1 r-1",.2,"Fast and easy. Nobody complains (out loud).","The captain says 'cereal again?' in a disappointed voice."),
+   C("Pancake flipping contest!","h+3 r+1",.4,"Pancakes everywhere, but so much fun.","A pancake is stuck on the ceiling. You're cleaning it.")]}],
+ [{at:'10:00',dur:5,title:'The alarm rings!',text:"BEEP BEEP BEEP! A kitchen fire at a pizza restaurant downtown. Grab your gear!",ch:[
+   C("Lead the team inside","e-4 r+4",.3,"Fire out in 6 minutes. Free pizza for the crew, for life.","Your helmet slid over your eyes. You walked into a door."),
+   C("Rescue the restaurant's cat","e-2 h+2 r+2",.25,"Cat saved. The owner cries happy tears.","The cat scratched you and escaped anyway."),
+   C("Keep the crowd safe outside","e-1 r+1",.1,"Everyone safe and calm. Solid job.","A kid begged to sit in the truck. You said yes. He honked for 10 minutes.")]},
+  {at:'10:00',dur:5,title:'Cat in a tree',text:"Mrs. {surX}'s cat, Mr. Whiskers, is stuck in a very tall tree. Again. Third time this week.",ch:[
+   C("Climb the ladder and get him","e-2 r+3",.3,"Mr. Whiskers is saved! Mrs. {surX} bakes you a pie.","Mr. Whiskers jumps down by himself the second you reach him."),
+   C("Shake a bag of treats","r+1 h+1",.4,"He comes right down. Smart!","He doesn't care. He's a tree cat now."),
+   C("Spray a little water near him","r-2",.5,"He leaps down, dry and grumpy. Done.","Mrs. {surX} got soaked instead. She's furious.")]}],
+ [{at:'15:00',dur:3,title:'Fire safety day',text:"You visit {schoolX} to teach 100 kids about fire safety. They have... many questions.",ch:[
+   C("Do the 'Stop, Drop and Roll' demo","e-2 r+2 h+2",.25,"The kids roll around laughing. Lesson learned!","You rolled into the stage curtain and pulled it down."),
+   C("Let the kids try the fire hose","h+3 r+1",.5,"Best day of their lives!","They sprayed the principal."),
+   C("Answer every single question","e-2 r+2",.2,"A kid says 'when I grow up I want to be YOU'.","Someone asked 'have you ever fought a dragon?' 14 times.")]}],
+ [{at:'18:00',dur:4,title:'Family BBQ',text:"Family and neighbors come over for a BBQ. Everyone expects the firefighter to be the grill master.",ch:[
+   C("Grill like a pro","e-2 l+2 r+2",.3,"Perfect burgers. {partner} is proud.","You burned everything. Neighbors laugh: 'some firefighter!'"),
+   C("Play tag with {kid} and the kids","e-2 l+3 h+2",.15,"{kid} says you're the fastest parent alive.","You tripped over the dog and landed in the cake."),
+   C("Let {partner} grill and relax","e+2 l+1",.3,"{partner} is a natural! You relax in the sun.","{partner} burned the burgers. You both laugh anyway.")]}]]},
+
+{id:'chef',L:['supermarket','diner','diner','diner'],job:'Chef',g:'any',age:[26,52],wake:'8:00',sleep:'25:00',hat:'chef',
+ setup:v=>{v.work=pick(RESTS)},
+ bio:"A {age} year old chef who lives in {city}, {state}. Owns a small restaurant called {work}. Single, but has a huge crush on {crush}, who comes to eat every Friday. Today is Friday.",
+ m:[[
+  {at:'9:00',dur:3,title:'Market shopping',text:"Buy fresh ingredients for tonight's menu. One seller is trying to sell you some very suspicious-looking fish.",ch:[
+   C("Pick everything carefully","e-2 r+2",.15,"Best tomatoes in the city. Tonight's menu will be amazing.","You forgot the onions. Every dish needs onions."),
+   C("Haggle for a better price","h+2 r+1",.4,"Half price! You're a negotiating master.","The seller bans you from his stall forever."),
+   C("Buy the suspicious fish anyway","e+1",.7,"Surprisingly... it's delicious.","Fish smell. Everywhere. All day.")]}],
+ [{at:'12:00',dur:5,title:'Lunch rush',text:"50 customers, 2 cooks and 1 waiter, who just called in sick. Orders are flying in!",ch:[
+   C("Cook like a tornado","e-4 r+3",.3,"Every plate perfect. Five-star reviews everywhere.","You mixed up two orders. A vegetarian got a steak."),
+   C("Only 3 dishes today, keep it simple","e-1 r+1",.2,"Smooth service. Smart chef.","Customers complain about the 'tiny menu'."),
+   C("Blast music to pump up the team","h+2 r+1",.4,"Everyone dances and cooks. Fastest service ever.","Someone danced into the dessert trolley.")]}],
+ [{at:'17:00',dur:3,title:'The food critic',text:"A famous food critic just sat down at table 7. One bad review could ruin you.",ch:[
+   C("Make your secret family recipe","e-2 r+4",.35,"10/10! 'Best meal of my life,' says the critic.","The critic found a hair in it. Not yours. Still bad."),
+   C("Send a free dessert","r+2",.3,"The critic loved the chocolate lava cake.","The critic is on a diet and finds it rude."),
+   C("Stay cool and cook normally","r+1 h+1",.25,"A good, fair review. Solid.","'Forgettable,' writes the critic.")]}],
+ [{at:'20:00',dur:5,title:'{crush} is here!',text:"{crush} walks in, sits at the usual table and smiles at you. Your hands are shaking. Do something!",ch:[
+   C("Make a heart-shaped pizza for {crush}","l+4 h+2",.4,"{crush} laughs and asks for your number!","It looked more like a potato. {crush} is confused."),
+   C("Sit and chat after closing time","l+3 e-1",.25,"You talk until 1 AM. You have a date next week!","You only talked about onions. For an hour."),
+   C("Too scared. Hide in the kitchen","e+1 l-2 h-1",.1,"Maybe next Friday...","{crush} left a note: 'You never say hi :('")]}]]},
+
+{id:'college',L:['college','college','cafe','college'],job:'College student',g:'any',age:[18,22],wake:'8:30',sleep:'26:00',hat:'grad',
+ setup:v=>{v.work=pick(["Westbrook University","State College","Lakeside University"]);v.major=pick(["Biology","Business","Film","Psychology","Computer Science","Art"])},
+ bio:"A {age} year old college student who lives in a tiny dorm room in {city}, {state}. Studies {major} at {work}. Roommate {friend} snores VERY loudly. Works part-time at a coffee shop to pay for noodles.",
+ m:[[
+  {at:'8:56',dur:3,title:'The 9 AM lecture',text:"You woke up at 8:56. The lecture starts at 9:00, on the other side of campus.",ch:[
+   C("Sprint there in pajamas","e-2 r+1",.3,"You made it! The professor doesn't even notice.","You ran into the wrong room. It was a 3-hour chemistry exam."),
+   C("Skip it and watch online later","e+2 h+1 r-1",.3,"Peaceful morning. Will you watch it later? (No.)","There was a surprise quiz today. 0 points."),
+   C("Bribe {friend} to take notes for you","h+1",.4,"{friend} takes great notes. You owe them pizza.","{friend}'s notes are just drawings of cats.")]}],
+ [{at:'12:00',dur:4,title:'Group project drama',text:"Your group project is due tomorrow. {friend2} hasn't done ANYTHING and just texted 'sorry guys was busy'.",ch:[
+   C("Do their part yourself","e-3 r+2 h-1",.2,"Project done and it's amazing. Tired, but proud.","You fell asleep on the keyboard. Your essay now says 'jjjjjjjjj'."),
+   C("Call {friend2} out in the group chat","h+1 r+1",.45,"{friend2} apologizes and actually does it.","The group chat explodes. Drama for hours."),
+   C("Tell the professor","r+1 h+1",.35,"{friend2} gets a lower grade. Justice.","The professor says 'figure it out yourselves'.")]}],
+ [{at:'16:00',dur:5,title:'Coffee shop shift',text:"A customer orders a half-caf, triple-shot, oat-milk, extra-hot caramel latte. Then {crush}, the cute regular, walks in.",ch:[
+   C("Make the crazy latte perfectly","e-2 r+2",.4,"Nailed it. The customer tips $10!","You made chocolate milk by accident."),
+   C("Chat with {crush} instead","l+3 h+1",.35,"{crush} writes their number on a napkin!","The line got huge. Your manager is staring at you."),
+   C("Draw a heart in {crush}'s coffee","l+2 h+1",.3,"{crush} takes a photo of it and smiles.","It looks like a potato.")]}],
+ [{at:'21:00',dur:5,title:'Party or study?',text:"{friend} invites you to a huge dorm party. But you have an exam at 9 AM tomorrow...",ch:[
+   C("Go to the party","h+3 e-3 r+1",.35,"Best night of the semester. You danced on a table.","You fell asleep in a closet. Someone drew on your face."),
+   C("Study all night","e-3 r+2",.2,"You know EVERYTHING now. Exam? Easy.","You studied the wrong chapter."),
+   C("Party for one hour, then study","h+2 r+1 e-2",.45,"Balance! Adulting!","'One hour' became 5 hours. Oops.")]}]]},
+
+{id:'office',L:['office','office','office','home'],job:'Accountant',g:'any',age:[27,58],wake:'6:45',sleep:'23:00',hat:'tie',
+ setup:v=>{v.work=pick(COMPANIES)},
+ bio:"A {age} year old accountant who lives in {city}, {state}. Works in a grey office at {work}. Has a strict boss, {boss}, and a sneaky coworker, {coworker}. Lives with {partnerRole} {partner}.",
+ m:[[
+  {at:'7:30',dur:1.5,title:'Commute',text:"Traffic jam! You're stuck on the highway, and the big meeting is at 9:00.",ch:[
+   C("Take a shortcut through the neighborhood","e-1 r+1",.45,"You arrive early! Shortcut king.","You got lost and ended up at a farm. A goat stared at you."),
+   C("Call {boss} and say you'll be late","r-1 h+1",.2,"{boss} says 'no problem'. Shocking.","{boss} sighs VERY loudly on the phone."),
+   C("Sing loudly to the radio and wait","h+3",.3,"Best concert of your life. Slightly late, very happy.","The person in the next car is filming you.")]}],
+ [{at:'9:00',dur:4,title:'The big meeting',text:"You present the yearly numbers to {boss} and the whole team. Your laptop is at 3% battery.",ch:[
+   C("Present with confidence","e-2 r+4",.35,"{boss} says 'excellent work'. Promotion vibes!","Laptop dies on slide 2. You finish by drawing on a whiteboard."),
+   C("Open with a joke","h+2 r+2",.45,"Everyone laughs. Even {boss}!","Total silence. Somebody coughs."),
+   C("Let {coworker} present it","e+1 r-2",.3,"{coworker} does fine. You relax.","{coworker} takes ALL the credit for your work.")]}],
+ [{at:'13:00',dur:4,title:'The stolen lunch',text:"Someone ate your lunch from the office fridge. It had your NAME on it. You suspect {coworker}.",ch:[
+   C("Investigate like a detective","e-1 h+2 r+1",.4,"Empty box in {coworker}'s trash. Caught! They buy you lunch for a week.","It was {boss}. Awkward."),
+   C("Leave a note on the fridge","h+1",.3,"Nobody touches your food ever again.","Now there's a note war on the fridge."),
+   C("Just order sushi","e+1 h+2",.1,"Better lunch anyway.","Very expensive sushi. Your bank account is crying.")]}],
+ [{at:'18:00',dur:4,title:'Gym or couch?',text:"You promised {partner} you'd both start going to the gym today. The couch is very comfy.",ch:[
+   C("Go to the gym together","e-3 l+2 h+1",.3,"You both feel amazing. Healthy couple!","You fell off the treadmill. People saw."),
+   C("Couch, pizza and a series","e+2 h+2 l+1",.2,"Best evening. Gym tomorrow. (Maybe.)","{partner} says you 'never keep promises'."),
+   C("Go dancing instead","e-2 h+3 l+3",.35,"You danced like nobody was watching. Romantic!","You stepped on {partner}'s foot 11 times.")]}]]},
+
+{id:'star',L:['home','mall','cinema','stadium'],job:'Pop star',g:'any',age:[19,30],wake:'10:00',sleep:'26:00',hat:'star',
+ setup:v=>{v.song=pick(SONGS);v.fans=rnd(3,40)},
+ bio:"A {age} year old pop star who lives in a giant house in {city}, {state}. Has {fans} million followers and is famous for the song '{song}'. Dating {crush}, a movie star. The paparazzi follow them everywhere.",
+ m:[[
+  {at:'11:00',dur:3,title:'Write a new hit',text:"Your producer needs a new hit song by tonight. You have zero ideas.",ch:[
+   C("Write a song about your breakfast","h+2 r+2",.4,"'Pancake Love' is a banger. Your producer is crying.","It's a song about cereal. Nobody likes it."),
+   C("Write a love song about {crush}","l+3 r+2",.3,"It's beautiful. {crush} hears it and tears up.","It leaks online. {crush} is embarrassed."),
+   C("Freestyle until something works","e-2 r+1 h+1",.45,"You accidentally made a masterpiece.","4 hours of 'la la la'.")]}],
+ [{at:'14:00',dur:3,title:'Fans at the mall',text:"You just wanted to buy socks. Then 200 fans recognize you and start screaming.",ch:[
+   C("Take selfies with everyone","e-3 r+4 h+1",.2,"Your fans will love you forever.","Someone grabbed your shoe as a souvenir. Now you need shoes too."),
+   C("Run and hide in a store","e-1",.4,"You escape through the back door like a spy.","You hid in a store full of fans."),
+   C("Do a surprise mini concert","e-2 r+3 h+2",.3,"It goes viral! 1 million views in an hour.","Mall security shuts it down. Awkward.")]}],
+ [{at:'17:00',dur:3,title:'Live TV interview',text:"You're on a live TV show. The host asks about rumors that you and {crush} broke up.",ch:[
+   C("'We're happier than ever!'","l+3 r+1",.25,"{crush} texts you hearts during the show.","{crush} is mad you talked about it on TV."),
+   C("Dodge it with a joke","h+1 r+2",.35,"The audience laughs. Smooth!","The host keeps asking. And asking."),
+   C("Accidentally reveal your new song","r+3",.4,"Fans go wild! Pre-orders explode.","Your manager is screaming on the phone.")]}],
+ [{at:'20:00',dur:5,title:'Concert night',text:"Stadium. 50,000 fans. The lights go down. Showtime!",ch:[
+   C("Give the performance of your life","e-4 r+4 h+3",.25,"Fireworks, screaming, magic. Legendary show.","You tripped on stage. But you kept singing!"),
+   C("Bring {crush} on stage for a duet","l+4 r+2",.35,"The most romantic moment of the year.","{crush} can't sing. At all."),
+   C("Crowd surf!","h+4 r+2",.5,"The crowd carries you like royalty.","They dropped you. Gently. Mostly.")]}]]},
+
+{id:'grand',L:['park','home','club','home'],job:'Retired grandparent',g:'any',age:[67,84],wake:'5:30',sleep:'21:30',hat:'glasses',
+ setup:v=>{v.oldJob=pick(["mail carrier","bus driver","baker","pilot","school principal"]);v.gn=rnd(2,7);v.grandTitle=v.g==='f'?'Grandma':'Grandpa';v.rivalOld=(v.g==='f'?'Mrs. ':'Mr. ')+pick(SUR)},
+ bio:"A {age} year old retired {oldJob} who lives in {city}, {state}. Has {gn} grandkids, a garden full of tomatoes and a big rivalry with the neighbor, {rivalOld}.",
+ m:[[
+  {at:'6:00',dur:3,title:'Morning walk',text:"Walk to the park and feed the ducks. A goose is looking at you. Aggressively.",ch:[
+   C("Feed the goose first","h+2",.4,"The goose is your best friend now.","The goose chases you around the lake."),
+   C("Power walk past it","e-2 h+1",.25,"Exercise AND victory over the goose.","The goose follows you home."),
+   C("Tell the goose a story from 1972","h+3 e+1",.2,"The goose listens. Peaceful.","You both fall asleep on the bench for 2 hours.")]}],
+ [{at:'10:00',dur:5,title:'Babysit the grandkids',text:"{kid} and {kid2} are dropped off for the day. They are full of energy and sugar.",ch:[
+   C("Bake cookies together","e-2 l+3 h+2",.3,"Best cookies ever. Flour everywhere.","The cookies are burned. They eat them anyway."),
+   C("Teach them old games like marbles","l+2 h+2",.35,"They love it! '{grandTitle} is so cool!'","They want video games instead."),
+   C("Let them play video games while you nap","e+3 l-1",.3,"Peace and quiet. Nap achieved.","They ordered 7 things online with your phone.")]}],
+ [{at:'15:00',dur:3,title:'Bingo rivalry',text:"Bingo at the community center. {rivalOld} has won 6 weeks in a row and keeps bragging about it.",ch:[
+   C("Wear your lucky socks","h+2 r+2",.5,"BINGO! You win the fruit basket. {rivalOld} is furious.","{rivalOld} wins AGAIN. And does a little dance."),
+   C("Play 5 cards at once","e-2 r+2",.45,"Your brain is unstoppable. Victory!","You yelled BINGO by mistake. Shame."),
+   C("Try to make friends with {rivalOld}","h+2 r+1",.3,"You become bingo buddies. Wholesome.","{rivalOld} says 'nice try' and wins again.")]}],
+ [{at:'18:30',dur:2.5,title:'Video call with family',text:"Your family wants to video call. Your phone is... complicated.",ch:[
+   C("Figure it out yourself","h+2 l+2",.5,"It works! Everyone sees your face (only your forehead).","They see your ceiling for 20 minutes."),
+   C("Ask the neighbor's kid for help","l+3",.2,"The call works perfectly. Everyone loves you.","The kid added a cat filter. It won't come off."),
+   C("Call on the old home phone instead","l+1 h+1",.1,"Classic. Works every time.","Nobody answers home phones anymore.")]}]]},
+
+{id:'kid',L:['home','school','school','home'],job:'Middle schooler',g:'any',age:[11,13],wake:'7:00',sleep:'21:30',hat:'backpack',
+ setup:v=>{v.sister=pick(FEM);v.work=pick(SCHOOLW)+' Middle School'},
+ bio:"A {age} year old kid who goes to {work} and lives in {city}, {state} with Mom, Dad, a bossy big sister called {sister} and a {petType} named {pet}. Best friend: {friend}.",
+ m:[[
+  {at:'7:00',dur:1,title:'Bathroom war',text:"{sister} has been in the bathroom for 30 minutes. You need to brush your teeth NOW.",ch:[
+   C("Bang on the door","h+1",.5,"She comes out yelling, but you're in!","Mom takes BOTH your phones for a day."),
+   C("Brush your teeth in the kitchen sink","r+1",.2,"Genius. Mom didn't see.","Mom saw."),
+   C("Tell Mom","r+1 l-1",.3,"Mom kicks {sister} out. Victory.","{sister} calls you a snitch and steals your hoodie.")]}],
+ [{at:'8:00',dur:4,title:'Forgot the homework',text:"Your teacher is collecting homework. Yours is on the kitchen table at home.",ch:[
+   C("Tell the truth","r+2",.3,"The teacher likes your honesty. Bring it tomorrow!","Lunch detention anyway."),
+   C("Say the {petType} ate it","h+1",.7,"It works?! The teacher laughs.","The teacher calls your mom. {pet} is innocent."),
+   C("Do it super fast before she reaches you","e-2 r+1",.45,"Done in 3 minutes! Messy, but done.","Your handwriting looks like an alien language.")]}],
+ [{at:'12:00',dur:4,title:'Recess drama',text:"{friend} is mad because you sat with someone else at lunch. Now {friend} is ignoring you.",ch:[
+   C("Say sorry and share your snack","l+3 h+1",.2,"Best friends again! Friendship bracelet incoming.","{friend} takes the snack and still ignores you."),
+   C("Challenge {friend} to a race","h+2 l+2",.4,"You laugh so hard you both forget the fight.","You fell in the mud. Everyone laughed. Not the good kind."),
+   C("Ignore {friend} back","l-2",.3,"{friend} comes to apologize first.","Now it's war. Other kids are picking sides.")]}],
+ [{at:'16:00',dur:4,title:'Chores before games',text:"Mom says: clean your room before video games. Your room looks like a tornado hit it.",ch:[
+   C("Actually clean it","e-2 l+2 r+2",.15,"Mom is shocked. 30 extra minutes of games!","You found a 3-week-old sandwich under the bed. Gross."),
+   C("Shove everything under the bed","e+1 h+2",.6,"Looks clean! Game time!","Mom checks under the bed. Mom ALWAYS checks."),
+   C("Pay {sister} $5 to clean it","h+1",.5,"Deal! The room is spotless.","{sister} took the $5 and did nothing.")]}]]},
+
+{id:'cop',L:['police','park','police','home'],job:'Police officer',g:'any',age:[25,52],wake:'5:45',sleep:'23:00',hat:'badge',
+ setup:v=>{v.nk=rnd(1,3);v.partnerCop=pick(SUR)},
+ bio:"A {age} year old police officer who lives in {city}, {state}. Patrols the streets with Officer {partnerCop}. Married to {partner} with {kidsText}. Loves donuts (yes, really).",
+ m:[[
+  {at:'7:00',dur:4,title:'Speeding car',text:"You pull over a car doing 90 mph. The driver is a tiny grandma who says she's late for yoga.",ch:[
+   C("Give her a ticket","r+1 h-1",.2,"Rules are rules. She drives off grumbling.","She whacks you with her purse. Gently."),
+   C("Let her off with a warning","h+2 r+1",.3,"She gives you a cookie. Best traffic stop ever.","She speeds off again immediately."),
+   C("Escort her to yoga with sirens on","h+3 r+2",.4,"She arrives in style. The yoga class claps.","Your captain sees you on the news.")]}],
+ [{at:'11:00',dur:4,title:'Lost dog',text:"A crying little boy says his dog, Biscuit, is lost somewhere in the city.",ch:[
+   C("Search the whole park","e-3 r+3 h+2",.3,"You find Biscuit eating a hot dog. The boy hugs you.","You found a different dog. Biscuit was home all along."),
+   C("Post it on the police social media","r+2",.25,"The city finds Biscuit in 20 minutes!","10,000 likes. Zero Biscuits."),
+   C("Use the sirens to call Biscuit","h+1",.6,"Biscuit comes running! Who knew?","Every dog in the city comes running, except Biscuit.")]}],
+ [{at:'15:00',dur:3,title:'Paperwork mountain',text:"You have 40 reports to write. The donut box is calling your name.",ch:[
+   C("Write them all","e-3 r+3",.2,"Desk cleared. The captain is impressed.","You typed 'donut' instead of 'suspect' in 6 reports."),
+   C("Donuts first","h+3 e+1",.3,"Fueled up and ready.","You ate 6 donuts. Now you're sleepy."),
+   C("Ask Officer {partnerCop} to swap jobs","h+1",.45,"{partnerCop} writes, you patrol. Smart.","{partnerCop} says no and steals a donut.")]}],
+ [{at:'19:00',dur:3,title:'Family time',text:"You come home in uniform and {kid} wants to play cops and robbers.",ch:[
+   C("Play the robber","h+3 l+3",.2,"You get arrested 12 times. {kid} is the happiest kid alive.","You got stuck in the closet hiding."),
+   C("Take the family out for ice cream","l+3 h+2",.2,"Triple scoops for everyone.","The ice cream shop is closed. Sad faces."),
+   C("Fall asleep on the couch","e+3 l-2",.1,"You wake up with a blanket on you. Cute.","{kid} drew a mustache on you with a marker.")]}]]},
+
+{id:'soccer',L:['stadium','cinema','stadium','diner'],job:'Pro soccer player',g:'any',age:[19,33],wake:'7:00',sleep:'23:30',hat:'ball',
+ setup:v=>{v.team=pick(TEAMS);v.jersey=rnd(2,99)},
+ bio:"A {age} year old professional soccer player who lives in {city}, {state}. Plays for {team}, wearing number {jersey}. Engaged to {partner}. Has a huge match tonight.",
+ m:[[
+  {at:'8:00',dur:3,title:'Training',text:"Coach makes everyone run 50 laps. Your teammates are complaining.",ch:[
+   C("Run hard","e-3 r+3",.15,"Coach says you're the fittest on the team.","You pulled a muscle. Ice pack time."),
+   C("Sneak off to practice penalties","r+2 h+1",.4,"You score 20 in a row!","Coach catches you. 10 extra laps."),
+   C("Prank Coach with a fake injury","h+3 r-1",.5,"Coach panics, then laughs. The team loves you.","Coach doesn't laugh. You start on the bench tonight.")]}],
+ [{at:'12:00',dur:3,title:'Press conference',text:"Reporters ask if you're moving to a rival team for more money.",ch:[
+   C("'I'll never leave! I love this club!'","r+3",.2,"The fans love you even more.","Your agent sighs."),
+   C("Say nothing. Just smile.","r+1",.3,"Mysterious. Fans go crazy guessing.","Headline: 'STAR LEAVING?!'"),
+   C("Talk about your dog instead","h+2 r+1",.35,"Your dog becomes a meme.","Reporters are very, very confused.")]}],
+ [{at:'18:00',dur:3,title:'The big match',text:"The stadium is full. 0-0 in the 89th minute. You have the ball.",ch:[
+   C("Shoot from far away","r+4 h+3",.55,"GOOOOAL! Top corner! You're a hero!","The ball flies into the stands and hits the mascot."),
+   C("Pass to your teammate","r+2 h+1",.3,"Assist! Your teammate scores. You win!","The pass gets intercepted. 0-0."),
+   C("Do a fancy trick first","r+3 h+2",.6,"Rainbow flick, then a goal! Highlights everywhere!","You tripped over the ball. Funniest video of the week.")]}],
+ [{at:'21:00',dur:2.5,title:'Dinner with {partner}',text:"You promised {partner} a romantic dinner. Fans keep coming to the table for autographs.",ch:[
+   C("Ignore the fans, focus on {partner}","l+4 r-1",.2,"Perfect romantic night.","A fan cries. Now you feel bad."),
+   C("Sign everything super fast","r+2 l-1",.3,"Fans happy. {partner} is only a bit annoyed.","Your food went cold. Again."),
+   C("Take {partner} somewhere secret","l+4 e-1",.3,"A picnic on the empty pitch under the stars. Magic.","Security thought you were burglars.")]}]]}
+];
+
+
+
+/* ---------- town map ---------- */
+const W=20,H=13;
+const B={
+ home:{n:'Home',x:0,y:0,w:3,h:3,c:'#f2c46d',r:'#c9543a'},
+ school:{n:'School',x:5,y:0,w:4,h:3,c:'#f6a96b',r:'#a8452c'},
+ college:{n:'College',x:10,y:0,w:4,h:3,c:'#d9cbb0',r:'#6a5cff'},
+ stadium:{n:'Stadium',x:15,y:0,w:5,h:3,c:'#e8e8e8',r:'#1fae7a'},
+ supermarket:{n:'Supermarket',x:0,y:5,w:4,h:2,c:'#fff6dc',r:'#e5484d'},
+ cafe:{n:'Café',x:5,y:5,w:2,h:2,c:'#f4d9c6',r:'#7a4a2b'},
+ diner:{n:'Diner',x:7,y:5,w:2,h:2,c:'#ffe1e1',r:'#d6336c'},
+ park:{n:'Park',x:10,y:5,w:4,h:3,park:1},
+ hospital:{n:'Hospital',x:15,y:5,w:5,h:2,c:'#ffffff',r:'#2f86d6'},
+ police:{n:'Police',x:0,y:9,w:2,h:2,c:'#d6e2ff',r:'#1d2a5a'},
+ fire:{n:'Fire',x:2,y:9,w:2,h:2,c:'#ffd9d0',r:'#c62828'},
+ office:{n:'Office',x:5,y:9,w:4,h:2,c:'#cfd8dc',r:'#455a64'},
+ mall:{n:'Mall',x:10,y:9,w:4,h:2,c:'#f8d7ff',r:'#8e44ad'},
+ cinema:{n:'TV & Cinema',x:15,y:9,w:3,h:2,c:'#2b2463',r:'#ffd54a',dark:1},
+ club:{n:'Club',x:18,y:9,w:2,h:2,c:'#e6f4d7',r:'#558b2f'}
+};
+for(const k in B){const b=B[k];b.dx=b.x+Math.floor(b.w/2);b.dy=b.park?b.y+1:b.y+b.h}
+const solid=[...Array(H)].map(()=>Array(W).fill(0));
+for(const k in B){const b=B[k];if(b.park)continue;for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++)solid[y][x]=k}
+const isRoad=(x,y)=>y===4||y===8||y===12||x===4||x===9||x===14;
+const walkable=(x,y)=>x>=0&&y>=0&&x<W&&y<H&&!solid[y][x];
+
+function drawMap(){
+  let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+  let s=`<defs>
+   <pattern id="gr" width="1" height="1" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#7cc46a"/><circle cx=".2" cy=".3" r=".04" fill="#6ab35a"/><circle cx=".7" cy=".75" r=".05" fill="#8fd47b"/><circle cx=".8" cy=".2" r=".03" fill="#6ab35a"/></pattern>
+   <radialGradient id="lg"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".9"/><stop offset=".35" stop-color="#ffd36a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd36a" stop-opacity="0"/></radialGradient>
+   <radialGradient id="ng"><stop offset="0" stop-color="#ff5fb0" stop-opacity=".7"/><stop offset="1" stop-color="#ff5fb0" stop-opacity="0"/></radialGradient>
+   <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs><rect width="20" height="13" fill="url(#gr)"/>`;
+  // roads with sidewalks
+  [4,8,12].forEach(y=>s+=`<rect x="0" y="${y}" width="20" height="1" fill="#cdc7b8"/>`);
+  [4,9,14].forEach(x=>s+=`<rect x="${x}" y="0" width="1" height="13" fill="#cdc7b8"/>`);
+  [4,8,12].forEach(y=>s+=`<rect x="0" y="${y+.14}" width="20" height=".72" fill="#4b4f5c"/>`);
+  [4,9,14].forEach(x=>s+=`<rect x="${x+.14}" y="0" width=".72" height="13" fill="#4b4f5c"/>`);
+  [4,8,12].forEach(y=>s+=`<line x1="0" y1="${y+.5}" x2="20" y2="${y+.5}" stroke="#f3e9b5" stroke-width=".05" stroke-dasharray=".35 .35"/>`);
+  [4,9,14].forEach(x=>s+=`<line x1="${x+.5}" y1="0" x2="${x+.5}" y2="13" stroke="#f3e9b5" stroke-width=".05" stroke-dasharray=".35 .35"/>`);
+  let lamps='';
+  [4,9,14].forEach(x=>[4,8,12].forEach(y=>{
+    s+=`<rect x="${x+.14}" y="${y+.14}" width=".72" height=".72" fill="#4b4f5c"/>`;
+    for(let i=0;i<4;i++){s+=`<rect x="${x+.2+i*.17}" y="${y-.02}" width=".09" height=".16" fill="#eee"/><rect x="${x+.2+i*.17}" y="${y+.86}" width=".09" height=".16" fill="#eee"/>`}
+    s+=`<circle cx="${x+.06}" cy="${y+.06}" r=".07" fill="#333"/>`;lamps+=`<circle cx="${x+.06}" cy="${y+.06}" r="1.3" fill="url(#lg)"/>`}));
+  // trees
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(isRoad(x,y)||solid[y][x])continue;const inPark=x>=10&&x<14&&y>=5&&y<8;
+    if((inPark&&r()<.45&&!(x===12&&y===6))||(!inPark&&r()<.18)){const cx=x+.3+r()*.4,cy=y+.3+r()*.4,d=(r()*2).toFixed(2);
+      s+=`<ellipse cx="${cx+.08}" cy="${cy+.25}" rx=".32" ry=".14" fill="#0003"/><rect x="${cx-.04}" y="${cy}" width=".08" height=".25" fill="#7a4a2b"/><g><circle cx="${cx}" cy="${cy}" r=".3" fill="#3f8a3a"/><circle cx="${cx-.06}" cy="${cy-.05}" r=".23" fill="#55a84b"/><circle cx="${cx-.1}" cy="${cy-.1}" r=".1" fill="#86d470"/><animateTransform attributeName="transform" type="rotate" values="-2 ${cx} ${cy+.25};2 ${cx} ${cy+.25};-2 ${cx} ${cy+.25}" dur="3s" begin="-${d}s" repeatCount="indefinite"/></g>`}
+    else if(!inPark&&r()<.12){const fx=x+r(),fy=y+r();['#ff6b8b','#ffd54a','#fff'].forEach((c,i)=>s+=`<circle cx="${(fx+i*.1)%W}" cy="${fy+(i%2)*.08}" r=".05" fill="${c}"/>`)}}
+  let lit='';
+  for(const k in B){const b=B[k];
+    if(b.park){s+=`<g data-b="${k}"><rect x="${b.x+.08}" y="${b.y+.08}" width="${b.w-.16}" height="${b.h-.16}" rx=".4" fill="#5fb455" stroke="#3f8a3a" stroke-width=".06"/>
+      <path d="M10.3 7.6 Q12 5.9 13.7 6.4" stroke="#e6d3a3" stroke-width=".22" fill="none" stroke-linecap="round"/>
+      <ellipse cx="11" cy="7.1" rx=".8" ry=".45" fill="#5ab4e8"/><ellipse cx="11" cy="7.1" rx=".2" ry=".1" fill="none" stroke="#fff" stroke-width=".03"><animate attributeName="rx" values=".1;.6" dur="2.4s" repeatCount="indefinite"/><animate attributeName="ry" values=".05;.32" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" repeatCount="indefinite"/></ellipse>
+      <g><ellipse cx="10.75" cy="6.95" rx=".12" ry=".07" fill="#fff"/><circle cx="10.86" cy="6.88" r=".05" fill="#fff"/><path d="M10.9 6.88l.06.02" stroke="#ff9f1a" stroke-width=".03"/><animateTransform attributeName="transform" type="translate" values="0 0;.5 .15;0 0" dur="9s" repeatCount="indefinite"/></g>
+      <path d="M12 6.5h.95" stroke="#b07a4a" stroke-width=".18"/><text class="bl" x="${b.x+b.w/2}" y="${b.y+.55}" fill="#123d10">Park</text></g>`;continue}
+    const x=b.x+.12,y=b.y+.12,w=b.w-.24,h=b.h-.24;let win='';
+    if(k!=='stadium')for(let wx=x+.35;wx<x+w-.3;wx+=.7)for(let wy=y+.85;wy<y+h-.6;wy+=.6){win+=`<rect x="${wx}" y="${wy}" width=".3" height=".25" rx=".04" fill="${b.dark?'#ffd54a':'#9ad3f5'}" stroke="#0003" stroke-width=".02"/><rect x="${wx}" y="${wy}" width=".12" height=".25" fill="#fff4"/>`;if(r()<.6)lit+=`<rect x="${wx}" y="${wy}" width=".3" height=".25" rx=".04" fill="#ffd76a"/>`}
+    let deco='';
+    if(k==='home'){deco=`<rect x="${x+.3}" y="${y-.2}" width=".22" height=".4" fill="#8a3b2a"/>`+[0,1,2].map(i=>`<circle cx="${x+.41}" cy="${y-.3}" r=".1" fill="#fff" opacity=".7"><animate attributeName="cy" values="${y-.25};${y-1.1}" dur="3s" begin="${i}s" repeatCount="indefinite"/><animate attributeName="r" values=".07;.22" dur="3s" begin="${i}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="3s" begin="${i}s" repeatCount="indefinite"/></circle>`).join('')}
+    if(k==='school'){const fx=x+w-.3;deco=`<rect x="${fx}" y="${y-.7}" width=".04" height=".8" fill="#555"/><path d="M${fx+.04} ${y-.7}h.4l-.06.12.06.12h-.4z" fill="#ffd54a"><animateTransform attributeName="transform" type="skewY" values="0;6;0;-4;0" dur="1.6s" repeatCount="indefinite"/></path>`}
+    if(k==='stadium'){deco=`<rect x="${x+.3}" y="${y+.75}" width="${w-.6}" height="${h-1}" rx=".3" fill="#3fae4f" stroke="#fff" stroke-width=".05"/><line x1="${x+w/2}" y1="${y+.75}" x2="${x+w/2}" y2="${y+h-.25}" stroke="#fff" stroke-width=".04"/><circle cx="${x+w/2}" cy="${y+.75+(h-1)/2}" r=".3" fill="none" stroke="#fff" stroke-width=".04"/>`;lit+=`<circle cx="${x+.2}" cy="${y+.6}" r="1.2" fill="url(#lg)"/><circle cx="${x+w-.2}" cy="${y+.6}" r="1.2" fill="url(#lg)"/>`}
+    if(k==='college')for(let cx=x+.2;cx<x+w-.1;cx+=.45)deco+=`<rect x="${cx}" y="${y+h-.75}" width=".1" height=".6" fill="#fffbe9"/>`;
+    if(k==='hospital')deco=`<circle cx="${x+w-.5}" cy="${y+.95}" r=".25" fill="#fff" stroke="#e5484d" stroke-width=".04"/><path d="M${x+w-.5} ${y+.8}v.3M${x+w-.65} ${y+.95}h.3" stroke="#e5484d" stroke-width=".08"/>`;
+    if(k==='police'||k==='fire')deco=`<circle cx="${x+w/2}" cy="${y+.05}" r=".09" fill="${k==='fire'?'#ff3b30':'#3b82ff'}"><animate attributeName="fill" values="${k==='fire'?'#ff3b30;#ffd54a;#ff3b30':'#3b82ff;#ff3b30;#3b82ff'}" dur=".8s" repeatCount="indefinite"/></circle>`+(k==='fire'?`<rect x="${x+.15}" y="${y+h-.55}" width="${w-.3}" height=".45" fill="#b71c1c"/>`+[1,2,3].map(i=>`<line x1="${x+.15}" x2="${x+w-.15}" y1="${y+h-.55+i*.11}" y2="${y+h-.55+i*.11}" stroke="#7f0000" stroke-width=".02"/>`).join(''):'');
+    if(k==='cinema')for(let bx=x+.1;bx<x+w;bx+=.25)deco+=`<circle cx="${bx}" cy="${y+.62}" r=".05" fill="#fff6b0"><animate attributeName="opacity" values="1;.2;1" dur="1s" begin="${((bx*4)%1).toFixed(2)}s" repeatCount="indefinite"/></circle>`;
+    if(k==='mall'||k==='supermarket'||k==='cafe')for(let ax=x;ax<x+w-.01;ax+=.3)deco+=`<path d="M${ax} ${y+.58}h.3v.14q-.15.1-.3 0z" fill="${Math.round((ax-x)/.3)%2?'#fff':b.r}"/>`;
+    if(k==='diner'){deco=`<text x="${x+w/2}" y="${y+1.05}" text-anchor="middle" font-size=".28" font-family="Fredoka,sans-serif" fill="#ff5fb0">OPEN</text>`;lit+=`<circle cx="${x+w/2}" cy="${y+.95}" r=".9" fill="url(#ng)"/>`}
+    s+=`<g data-b="${k}"><rect x="${x+.12}" y="${y+.16}" width="${w}" height="${h}" rx=".12" fill="#0004"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx=".12" fill="${b.c}"/><rect x="${x}" y="${y+h-.12}" width="${w}" height=".12" fill="#0002"/><rect x="${x}" y="${y}" width="${w}" height=".58" rx=".12" fill="${b.r}"/><rect x="${x}" y="${y}" width="${w}" height=".58" rx=".12" fill="url(#shine)"/>${win}${deco}<rect x="${b.dx+.3}" y="${y+h-.42}" width=".4" height=".42" fill="${b.r}"/><rect x="${b.dx+.22}" y="${y+h-.5}" width=".56" height=".1" rx=".03" fill="#0005"/><text class="bl" x="${b.x+b.w/2}" y="${y+.44}" fill="${b.dark?'#2b2463':'#fff'}">${b.n}</text></g>`}
+  // people walking on sidewalks
+  const NP=[['M0 4.07H20','#e5484d',18],['M20 8.93H0','#2f86d6',22],['M9.07 13V0','#ffd54a',16],['M14.93 0V13','#8a3f78',20],['M0 12.07H20','#1fae7a',24]];
+  NP.forEach(([d,c,t],i)=>s+=`<g><circle cx="0" cy="-.17" r=".09" fill="#e8b48f"/><rect x="-.08" y="-.1" width=".16" height=".18" rx=".05" fill="${c}"/><animateMotion path="${d}" dur="${t}s" begin="-${i*3}s" repeatCount="indefinite"/></g>`);
+  // cars
+  const car=(c,vals,dur,vert,rev)=>{const w=vert?.38:.7,h=vert?.7:.38;const hl=vert?(rev?`<path d="M.05 0l-.3-1h.86l-.3 1z" fill="#fff6b0" style="opacity:var(--night)"/>`:`<path d="M.05 .7l-.3 1h.86l-.3-1z" fill="#fff6b0" style="opacity:var(--night)"/>`):(rev?`<path d="M0 .05l-1-.3v.86l1-.3z" fill="#fff6b0" style="opacity:var(--night)"/>`:`<path d="M.7 .05l1-.3v.86l-1-.3z" fill="#fff6b0" style="opacity:var(--night)"/>`);
+    return `<g>${hl}<rect x=".04" y=".06" width="${w}" height="${h}" rx=".1" fill="#0004"/><rect width="${w}" height="${h}" rx=".1" fill="${c}"/><rect x="${vert?.06:rev?.1:.42}" y="${vert?(rev?.1:.42):.06}" width="${vert?.26:.18}" height="${vert?.18:.26}" fill="#9ad3f5"/><animateTransform attributeName="transform" type="translate" values="${vals}" dur="${dur}s" repeatCount="indefinite"/></g>`};
+  s+=car('#ffd54a','-1 4.16;21 4.16',11)+car('#e5484d','21 8.48;-1 8.48',14,0,1)+car('#ffffff','9.2 -1;9.2 14',12,1)+car('#6a5cff','14.42 14;14.42 -1',16,1,1)+car('#1fae7a','-1 12.16;21 12.16',19);
+  s+=`<rect id="glow" x="0" y="0" width="0" height="0" rx=".25" fill="none" stroke="#ff7a3d" stroke-width=".14" opacity="0"><animate attributeName="stroke-opacity" values="1;.25;1" dur="1.2s" repeatCount="indefinite"/></rect>`;
+  s+=`<g id="ring" opacity="0"><circle r=".2" fill="none" stroke="#ff7a3d" stroke-width=".07"><animate attributeName="r" values=".15;.7" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.2s" repeatCount="indefinite"/></circle></g>`;
+  s+=`<g id="tgt" opacity="0"><g><path d="M-.35 -.55h.7l-.35 .45z" fill="#ff7a3d" stroke="#fff" stroke-width=".06"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -.25;0 0" dur=".9s" repeatCount="indefinite"/></g></g>`;
+  s+=`<g id="fxb"></g><g id="pl"></g><g id="fx"></g>`;
+  // clouds
+  [[2,1.5,70,.0],[9,6,90,30],[15,10,80,55]].forEach(([cx,cy,d,b])=>s+=`<g opacity=".55" pointer-events="none"><g transform="translate(.5 .9)" fill="#0002"><ellipse cx="0" cy="0" rx=".9" ry=".35"/><ellipse cx=".5" cy="-.15" rx=".6" ry=".35"/></g><g fill="#fff"><ellipse cx="0" cy="0" rx=".9" ry=".35"/><ellipse cx=".5" cy="-.15" rx=".6" ry=".35"/><ellipse cx="-.4" cy="-.1" rx=".45" ry=".3"/></g><animateTransform attributeName="transform" type="translate" values="-3 ${cy};23 ${cy}" dur="${d}s" begin="-${b+cx*3}s" repeatCount="indefinite"/></g>`);
+  s+=`<rect id="night" width="20" height="13" fill="#0b0a30" style="opacity:calc(var(--night) * .55)" pointer-events="none"/>`;
+  s+=`<g id="lights" style="opacity:var(--night)" pointer-events="none">${lit}${lamps}<circle id="plg" cx=".5" cy=".6" r="1.4" fill="url(#lg)" opacity=".7"/></g>`;
+  $('map').innerHTML=s;
+}
+
+/* ---------- state ---------- */
+const S={day:1,total:0,last:null,p:null,i:0,t:tm('6:00'),st:{e:10,h:5,r:5,l:5},succ:0,res:[],phase:'intro',hist:[],target:null};
+let bumpT=0,stepN=0,pos={x:1,y:3},face=1,path=[],held=null,walkT=0;
+const fill=(s,v)=>s.replace(/\{(\w+)\}/g,(_,k)=>v[k]!==undefined?v[k]:k);
+const $=id=>document.getElementById(id);
+/* ---------- sound (made live with Web Audio, no files) ---------- */
+const SFX=(()=>{let ctx,master,muted=false;try{muted=localStorage.getItem('dayofalife-mute')==='1'}catch(e){}
+  function ac(){try{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();master=ctx.createGain();master.gain.value=.55;master.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();return ctx}catch(e){return null}}
+  function tone(f,d,o={}){const c=ac();if(!c||muted)return;const{type='sine',v=.2,at=0,to=null,atk=.01}=o;const t=c.currentTime+at;const os=c.createOscillator(),g=c.createGain();os.type=type;os.frequency.setValueAtTime(f,t);if(to)os.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+atk);g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g);g.connect(master);os.start(t);os.stop(t+d+.05)}
+  function noise(d,o={}){const c=ac();if(!c||muted)return;const{v=.15,at=0,f=1200,q=1,type='bandpass'}=o;const t=c.currentTime+at;const len=Math.ceil(c.sampleRate*d),buf=c.createBuffer(1,len,c.sampleRate),a=buf.getChannelData(0);for(let i=0;i<len;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);const src=c.createBufferSource();src.buffer=buf;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=c.createGain();g.gain.value=v;src.connect(fl);fl.connect(g);g.connect(master);src.start(t)}
+  const n=m=>440*Math.pow(2,(m-69)/12);
+  return{get muted(){return muted},get on(){return !!ctx&&!muted},
+    toggle(){muted=!muted;try{localStorage.setItem('dayofalife-mute',muted?'1':'0')}catch(e){}if(!muted)this.click()},
+    click(){tone(820,.07,{type:'triangle',v:.13,to:1250})},
+    step(alt){noise(.06,{v:.1,f:alt?650:480,q:1.5})},
+    bump(){tone(140,.12,{type:'square',v:.06,to:90})},
+    arrive(){[72,76,79,84].forEach((m,i)=>tone(n(m),.28,{type:'triangle',v:.15,at:i*.07}))},
+    ok(){[60,64,67,72,76,79].forEach((m,i)=>tone(n(m),.22,{type:'square',v:.06,at:i*.06}));tone(n(84),.7,{type:'triangle',v:.14,at:.36});tone(n(88),.7,{type:'sine',v:.08,at:.36})},
+    bad(){tone(392,.3,{type:'sawtooth',v:.08,to:370});tone(370,.3,{type:'sawtooth',v:.08,at:.28,to:349});tone(349,.7,{type:'sawtooth',v:.08,at:.56,to:220});noise(.25,{v:.08,f:250,type:'lowpass'})},
+    alarm(){for(let i=0;i<4;i++){tone(1760,.07,{type:'square',v:.05,at:i*.24});tone(1760,.07,{type:'square',v:.05,at:i*.24+.1})}},
+    lullaby(){[79,76,72,74,71,67,64,60].forEach((m,i)=>tone(n(m),.8,{type:'sine',v:.11,at:i*.26,atk:.05}))},
+    stamp(){noise(.18,{v:.5,f:160,type:'lowpass'});tone(95,.35,{v:.45,to:40})},
+    whoosh(){noise(.5,{v:.14,f:700,q:.6})},
+    pop(i){tone(500+i*160,.09,{type:'triangle',v:.1,to:900+i*160})},
+    fanfare(){[67,67,67,72].forEach((m,i)=>tone(n(m),i<3?.14:.8,{type:'square',v:.06,at:i*.15}));tone(n(76),.8,{type:'triangle',v:.1,at:.45})},
+    chirp(){const b=2300+Math.random()*1300;tone(b,.07,{v:.03,to:b*1.45});tone(b*1.1,.06,{v:.028,at:.11,to:b*1.6});if(Math.random()<.5)tone(b*.9,.08,{v:.025,at:.24,to:b*1.3})},
+    cricket(){for(let i=0;i<5;i++)tone(4300,.025,{type:'square',v:.01,at:i*.055})},
+    honk(){tone(370,.18,{type:'square',v:.035});tone(440,.18,{type:'square',v:.03})}
+  }})();
+setInterval(()=>{if(!SFX.on||(S.phase!=='walk'&&S.phase!=='bed'))return;const h=(S.t%1440)/60;
+  if(h>=20||h<5.5){if(Math.random()<.7)SFX.cricket()}else{if(Math.random()<.45)SFX.chirp();else if(Math.random()<.08)SFX.honk()}},2200);
+
+/* ---------- visual effects ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CONF=(()=>{const cv=$('confetti'),x=cv.getContext('2d');let parts=[],raf=0;
+  const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};size();addEventListener('resize',size);
+  function loop(){x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);x.clearRect(0,0,innerWidth,innerHeight);
+    parts=parts.filter(p=>p.life>0&&p.y<innerHeight+40);
+    for(const p of parts){p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life-=.007;x.save();x.globalAlpha=Math.min(1,p.life*2);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;
+      if(p.star){x.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5,rr=i%2?p.w*.4:p.w;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.fill()}else x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));x.restore()}
+    raf=parts.length?requestAnimationFrame(loop):0}
+  return{burst(cx,cy,n=90,cols,star){if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=3+Math.random()*10;parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-7,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:star?5+Math.random()*4:6+Math.random()*6,h:4+Math.random()*4,c:pick(cols||['#ff7a3d','#ffd54a','#1fae7a','#6a5cff','#e5484d','#2f86d6','#ff5fb0']),life:1,star})}if(!raf)loop()}}})();
+function svgEl(tag,attrs,parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||$('fx')).appendChild(e);return e}
+function puff(x,y){if(RM)return;for(let i=0;i<2;i++){const c=svgEl('circle',{cx:x+.5+(i?.12:-.12),cy:y+.93,r:.08,fill:isRoad(x,y)?'#d9d6cf':'#eaf7dc',opacity:.8},$('fxb'));
+  c.style.transformBox='fill-box';c.style.transformOrigin='center';const a=c.animate([{transform:'translate(0,0) scale(1)',opacity:.8},{transform:`translate(${i?.15:-.15}px,-.15px) scale(2.2)`,opacity:0}],{duration:450,easing:'ease-out'});a.onfinish=()=>c.remove()}}
+function sparkle(x,y,col='#ffd54a',n=10){if(RM)return;for(let i=0;i<n;i++){const ang=i/n*Math.PI*2,c=svgEl('circle',{cx:x,cy:y,r:.07,fill:i%2?col:'#fff'});
+  const a=c.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(ang)*.9}px,${Math.sin(ang)*.9}px)`,opacity:0}],{duration:650,easing:'cubic-bezier(.2,.8,.3,1)'});a.onfinish=()=>c.remove()}
+  const ring=svgEl('circle',{cx:x,cy:y,r:.2,fill:'none',stroke:col,'stroke-width':.08});ring.style.transformBox='fill-box';ring.style.transformOrigin='center';const a=ring.animate([{transform:'scale(.5)',opacity:1},{transform:'scale(6)',opacity:0}],{duration:600,easing:'ease-out'});a.onfinish=()=>ring.remove()}
+function floatText(txt,col,i){const pr=$('pl').getBoundingClientRect(),st=$('stage').getBoundingClientRect();
+  let x=pr.left+pr.width/2,y=pr.top;if(!pr.width||y<st.top||y>st.bottom){x=st.left+st.width/2;y=st.top+st.height*.35}
+  const d=document.createElement('div');d.className='floater';d.textContent=txt;d.style.color=col;d.style.left=x+'px';d.style.top=y+'px';d.style.animationDelay=(i*.18)+'s';
+  $('floats').appendChild(d);setTimeout(()=>d.remove(),2200+i*180)}
+function shake(){if(RM)return;const p=$('play');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
+function curtain(title,sub,dark){const c=$('curtain');$('ctit').textContent=title;$('csub').textContent=sub;c.hidden=false;requestAnimationFrame(()=>c.classList.add('on'))}
+function curtainOff(){const c=$('curtain');c.classList.remove('on');setTimeout(()=>c.hidden=true,700)}
+function nightness(m){const h=(m%1440)/60;return h<5?1:h<7?1-(h-5)/2:h<17?0:h<21?(h-17)/4:1}
+document.addEventListener('click',e=>{if(e.target.closest('.go,.ch button'))SFX.click()},true);
+
+
+function makePerson(){
+  const a=pick(ARCH.filter(x=>x.id!==S.last));S.last=a.id;
+  const g=a.g==='any'?pick(['f','m']):a.g, og=g==='f'?'m':'f';
+  const v={g,name:nameOf(g),sur:pick(SUR),age:rnd(a.age[0],a.age[1])};
+  [v.city,v.state]=pick(PLACES);
+  Object.assign(v,{He:g==='f'?'She':'He',he:g==='f'?'she':'he',his:g==='f'?'her':'his',
+    partner:nameOf(og),partnerRole:g==='f'?'husband':'wife',gf:g==='f'?'boyfriend':'girlfriend',
+    crush:nameOf(og),friend:nameOf(g),friend2:nameOf(g),rival:nameOf(g),
+    boss:pick(['Mr. ','Ms. '])+pick(SUR),coworker:any(),kidA:any(),kidB:any(),parentName:pick(MAL),
+    pet:pick(PETS),petType:pick(['dog','cat']),surX:pick(SUR),nk:2});
+  a.setup(v);
+  const kids=[];while(kids.length<Math.max(3,v.nk)){const n=any();if(!kids.includes(n)&&n!==v.name)kids.push(n)}
+  [v.kid,v.kid2,v.kid3]=kids;
+  v.kidsNames=listNames(kids.slice(0,v.nk));
+  v.kidsText=v.nk===1?'1 kid ('+v.kid+')':v.nk+' kids ('+v.kidsNames+')';
+  const ms=a.m.map((slot,si)=>{const vi=rnd(0,slot.length-1),L=a.L[si];return Object.assign({},slot[vi],{loc:Array.isArray(L)?L[vi]:L})});
+  return {a,v,ms,bio:fill(a.bio,v),skin:pick(SKIN),hair:a.id==='grand'?'#d9d9d9':pick(HAIR),shirt:pick(['#6a5cff','#1fae7a','#ff7a3d','#2f86d6','#e5484d','#8a3f78'])};
+}
+
+/* ---------- drawing ---------- */
+function fmt(m){m=((m%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60,ap=h<12?'AM':'PM';h=h%12||12;return h+':'+String(mm).padStart(2,'0')+'<small>'+ap+'</small>'}
+const fmtP=m=>fmt(m).replace(/<small>(.*)<\/small>/,' $1');
+function sky(m){const h=(m%1440)/60;
+  const c=h<5?'#1b1640':h<7?'#c4567a':h<10?'#3d8fd1':h<16?'#2f86d6':h<18?'#e0793a':h<20?'#8a3f78':'#1b1640';
+  $('top').style.background=c;const day=h>=6&&h<19;
+  $('orb').innerHTML=day?'<circle cx="23" cy="23" r="12" fill="#ffd54a"/><g stroke="#ffd54a" stroke-width="3" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(d=>{const r=d*Math.PI/180;return `<line x1="${23+17*Math.cos(r)}" y1="${23+17*Math.sin(r)}" x2="${23+21*Math.cos(r)}" y2="${23+21*Math.sin(r)}"/>`}).join('')+'</g>'
+   :'<circle cx="23" cy="23" r="14" fill="#f3efd6"/><circle cx="30" cy="18" r="12" fill="'+c+'"/>';
+  document.documentElement.style.setProperty('--night',nightness(m).toFixed(2));
+}
+function setClock(){$('clock').innerHTML=fmt(S.t);sky(S.t);$('dayl').textContent='Day '+S.day;$('scorel').textContent=S.total+' pts'}
+
+const SKIN=['#f6d2b5','#e8b48f','#c98b62','#8d5a3b','#5e3a24'],HAIR=['#2b1d14','#6b3f1f','#d9a441','#a33b20','#1c1c1c','#9c9c9c'];
+function avatar(p){
+  const s=p.skin,h=p.hair,f=p.v.g==='f';
+  return `<svg viewBox="0 0 76 76" aria-hidden="true"><path d="M14 76 Q38 52 62 76 Z" fill="${p.shirt}"/>${f?`<path d="M18 42 Q16 66 26 64 L50 64 Q60 66 58 42 Z" fill="${h}"/>`:''}<circle cx="38" cy="42" r="17" fill="${s}"/><path d="M21 40 Q22 22 38 23 Q54 22 55 40 Q48 31 38 31 Q28 31 21 40 Z" fill="${h}"/><circle cx="32" cy="43" r="2" fill="#222"/><circle cx="44" cy="43" r="2" fill="#222"/><path d="M33 50 Q38 54 43 50" stroke="#7a2b2b" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+}
+function drawPlayer(){
+  const p=S.p,sk=p?p.skin:'#e8b48f',hr=p?p.hair:'#2b1d14',sh=p?p.shirt:'#ff7a3d',f=p&&p.v.g==='f';
+  $('pl').innerHTML=`<ellipse cx=".5" cy=".95" rx=".28" ry=".08" fill="#0004"/>
+   <rect class="lg l1" x=".38" y=".66" width=".1" height=".28" rx=".04" fill="#2b2b45"/><rect class="lg l2" x=".52" y=".66" width=".1" height=".28" rx=".04" fill="#2b2b45"/>
+   <g class="bd"><rect x=".3" y=".42" width=".4" height=".32" rx=".12" fill="${sh}" stroke="#0005" stroke-width=".03"/>
+   ${f?`<rect x=".27" y=".2" width=".46" height=".36" rx=".14" fill="${hr}"/>`:''}
+   <circle cx=".5" cy=".3" r=".18" fill="${sk}" stroke="#0004" stroke-width=".02"/>
+   <path d="M.32 .28 Q.33 .1 .5 .11 Q.67 .1 .68 .28 Q.6 .19 .5 .19 Q.4 .19 .32 .28Z" fill="${hr}"/>
+   <circle cx="${.5+face*.06}" cy=".31" r=".025" fill="#222"/><path d="M.44 .38q.06 .04 .12 0" stroke="#7a2b2b" stroke-width=".02" fill="none"/></g>`;
+  const g=$('plg');if(g)g.setAttribute('transform',`translate(${pos.x} ${pos.y})`);
+  $('pl').style.transform=`translate(${pos.x}px,${pos.y}px)`;cam();
+}
+function placeTarget(){
+  const g=$('glow'),t=$('tgt');const b=S.target&&B[S.target];
+  if(!b){g.setAttribute('opacity',0);t.setAttribute('opacity',0);$('ring').setAttribute('opacity',0);return}
+  g.setAttribute('x',b.x+.04);g.setAttribute('y',b.y+.04);g.setAttribute('width',b.w-.08);g.setAttribute('height',b.h-.08);g.setAttribute('opacity',1);
+  t.setAttribute('transform',`translate(${b.x+b.w/2} ${b.y+.25})`);t.setAttribute('opacity',1);
+  $('ring').setAttribute('transform',`translate(${b.dx+.5} ${b.dy+.5})`);$('ring').setAttribute('opacity',1);
+}
+
+const atP=k=>k==='home'?'Home':'the '+B[k].n;
+function dir(){const b=B[S.target];if(!b)return'';const dx=b.dx-pos.x,dy=b.dy-pos.y;if(Math.abs(dx)+Math.abs(dy)<=1)return'almost there!';return'go '+[dy<-1?'up':dy>1?'down':'',dx<-1?'left':dx>1?'right':''].filter(Boolean).join(' and ')}
+function cam(){const m=$('map');if(matchMedia('(max-width:700px)').matches){const vx=Math.max(0,Math.min(8,pos.x-5.5)),vy=Math.max(0,Math.min(4,pos.y-4));m.setAttribute('viewBox',`${vx} ${vy} 12 9`)}else m.setAttribute('viewBox','0 0 20 13')}
+addEventListener('resize',cam);
+const STATS=[['e','Energy','#f5b301'],['h','Happiness','#ff7a3d'],['r','Reputation','#6a5cff'],['l','Love','#e5484d']];
+function side(){
+  const p=S.p;if(!p){$('side').innerHTML='<h3 style="font:600 22px Fredoka">Who will you be?</h3><p class="bio">Every morning you wake up inside a stranger. Their name, job, family and missions show up right here.</p>';return}
+  const cur=S.phase==='walk'||S.phase==='mission'||S.phase==='result';
+  const rows=p.ms.map((m,k)=>{const cls=k<S.i?'dn':k===S.i&&cur?'now':'';const mark=k<S.i?(S.res[k]?'✓':'✗'):k===S.i&&cur?'▶':'○';
+    return `<li><span class="t">${fmtP(tm(m.at))}</span><span class="${cls}">${mark}</span><span class="${cls}">${fill(m.title,p.v)}<em>at ${atP(m.loc)}</em></span></li>`}).join('')
+    +`<li><span class="t">${fmtP(tm(p.a.sleep))}</span><span class="${S.phase==='bed'||S.phase==='sleep'?'now':''}">${S.phase==='bed'||S.phase==='sleep'?'▶':'○'}</span><span>Go home and sleep<em>at Home</em></span></li>`;
+  $('side').innerHTML=`<div class="who">${avatar(p)}<div><h2>${p.v.name}</h2><span class="job">${p.a.job}</span></div></div>
+   <p class="bio">${p.bio}</p>
+   <div class="stats">${STATS.map(([k,n,c])=>`<div class="st ${S.flash&&S.flash[k]>0?'up':S.flash&&S.flash[k]<0?'dn2':''}"><span>${n}</span><div class="bar"><i style="width:${S.st[k]*10}%;background:${c}"></i></div><span>${S.st[k]}</span></div>`).join('')}</div>
+   <div class="sec">Today's missions</div><ul class="ml">${rows}</ul>`;
+  S.flash=null;
+}
+function hud(main,sub,bounce){$('hud').innerHTML=`<span class="pin"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7z" fill="#fff"/><circle cx="12" cy="9" r="2.6" fill="#ff7a3d"/></svg></span><span>${main}<small>${sub||''}</small></span>`;if(bounce)$('hud').querySelector('.pin').classList.add('bounce')}
+function sheet(html){const s=$('sheet');s.innerHTML=html;s.hidden=false;document.body.classList.add('sheeton');s.scrollTop=0;path=[];held=null;
+  if(innerWidth<=700&&!html.includes('Welcome to'))s.scrollIntoView({behavior:'smooth',block:'nearest'})}
+const closeSheet=()=>{$('sheet').hidden=true;document.body.classList.remove('sheeton')};
+
+/* ---------- movement ---------- */
+function canMove(){return (S.phase==='walk'||S.phase==='bed')&&$('sheet').hidden}
+function step(dx,dy){
+  const nx=pos.x+dx,ny=pos.y+dy;if(dx)face=dx;
+  if(!walkable(nx,ny)){if(Date.now()-bumpT>500){bumpT=Date.now();SFX.bump()}return false}
+  puff(pos.x,pos.y);SFX.step(stepN++%2);
+  pos={x:nx,y:ny};S.t+=1;walkT=Date.now();drawPlayer();$('pl').classList.add('walk');setClock();walkHud();arrive();return true;
+}
+function bfs(tx,ty){
+  if(!walkable(tx,ty))return[];
+  const prev={},q=[[pos.x,pos.y]],key=(x,y)=>x+','+y;prev[key(pos.x,pos.y)]=null;
+  while(q.length){const[x,y]=q.shift();if(x===tx&&y===ty)break;
+    for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(walkable(nx,ny)&&!(k in prev)){prev[k]=[x,y];q.push([nx,ny])}}}
+  if(!(key(tx,ty) in prev))return[];
+  const out=[];let c=[tx,ty];while(c&&!(c[0]===pos.x&&c[1]===pos.y)){out.unshift(c);c=prev[key(c[0],c[1])]}return out;
+}
+setInterval(()=>{
+  if(!canMove()){path=[];return}
+  if(path.length){const[nx,ny]=path.shift();step(nx-pos.x,ny-pos.y)}
+  else if(held)step(held[0],held[1]);
+  if(Date.now()-walkT>200)$('pl').classList.remove('walk');
+},140);
+const KEYS={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
+addEventListener('keydown',e=>{const d=KEYS[e.key]||KEYS[e.key.toLowerCase()];if(!d||!canMove())return;e.preventDefault();path=[];if(!e.repeat&&!held)step(d[0],d[1]);held=d});
+addEventListener('keyup',e=>{const d=KEYS[e.key]||KEYS[e.key.toLowerCase()];if(d)held=null});
+$('pad').querySelectorAll('button').forEach(b=>{const d=b.dataset.d.split(',').map(Number);
+  b.addEventListener('pointerdown',e=>{e.preventDefault();if(!canMove())return;path=[];step(d[0],d[1]);held=d;b.classList.add('on')});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{held=null;b.classList.remove('on')}))});
+$('map').addEventListener('click',e=>{
+  if(!canMove())return;
+  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform($('map').getScreenCTM().inverse());
+  let tx=Math.floor(pt.x),ty=Math.floor(pt.y);
+  const bk=e.target.closest('[data-b]');if(bk){const b=B[bk.dataset.b];tx=b.dx;ty=b.dy}
+  else if(solid[ty]&&solid[ty][tx]){const b=B[solid[ty][tx]];tx=b.dx;ty=b.dy}
+  path=bfs(tx,ty);
+});
+function walkHud(){if(S.phase==='walk'){const m=S.p.ms[S.i];hud(`Mission ${S.i+1}: ${fill(m.title,S.p.v)}`,`Walk to ${atP(m.loc)} (${dir()}) · starts at ${fmtP(tm(m.at))}`)}else if(S.phase==='bed')hud('Go home and sleep',`Walk Home (${dir()}) · bedtime is ${fmtP(tm(S.p.a.sleep))}`)}
+function atTarget(){const b=S.target&&B[S.target];if(!b)return false;
+  if(b.park)return pos.x>=b.x&&pos.x<b.x+b.w&&pos.y>=b.y&&pos.y<b.y+b.h;
+  return pos.x===b.dx&&pos.y===b.dy}
+function arrive(){if(!atTarget())return;path=[];held=null;SFX.arrive();sparkle(pos.x+.5,pos.y+.5,'#ff7a3d',12);
+  if(S.phase==='walk')setTimeout(openMission,250);else if(S.phase==='bed')setTimeout(sleep,250)}
+
+/* ---------- game flow ---------- */
+function intro(){
+  S.phase='intro';drawPlayer();setClock();side();
+  hud('A new life every morning','Read the rules, then go to sleep to begin');
+  sheet(`<span class="tag">Welcome to</span><h1 class="title-big">The Day of a Life</h1>
+  <p>Every day you wake up in a random person's body. You have to walk them around town and do everything they normally do: work, school, dates, family stuff and lots of drama.</p>
+  <div class="rules"><div><b>Walk</b>Use the arrows, arrow keys or WASD, or tap a building to walk there.</div>
+   <div><b>Follow the arrow</b>The glowing building is where your next mission is.</div>
+   <div><b>Choose</b>Safe, risky or crazy. Low energy makes everything riskier.</div>
+   <div><b>Sleep</b>Walk home after the last mission. Tomorrow you're someone new.</div></div>
+  <button class="go" id="start">Go to sleep and begin</button>`);
+  $('start').onclick=()=>{SFX.lullaby();curtain('Day 1','Falling asleep…');
+    setTimeout(()=>{wake();$('csub').textContent='Waking up in someone else…';setTimeout(()=>{SFX.alarm();curtainOff();setTimeout(()=>sparkle(pos.x+.5,pos.y+.4,'#ffd54a',14),500)},1500)},2000)};
+}
+function wake(){
+  S.p=makePerson();S.i=0;S.succ=0;S.res=[];S.st={e:10,h:5,r:5,l:5};S.phase='wake';S.target=null;
+  pos={x:B.home.dx,y:B.home.dy};face=1;S.t=tm(S.p.a.wake);drawPlayer();placeTarget();setClock();side();
+  hud('You just woke up…',`as ${S.p.v.name}, ${S.p.a.job.toLowerCase()}`);
+  sheet(`<span class="tag">Day ${S.day} · ${fmtP(S.t)}</span><div class="bigav">${avatar(S.p)}</div><h1>You open your eyes… you are ${S.p.v.name}!</h1>
+  <p>${S.p.bio}</p><p>You have <b>${S.p.ms.length} missions</b> today. Bedtime is ${fmtP(tm(S.p.a.sleep))}.</p>
+  <button class="go" id="up">Get out of bed</button>`);
+  $('up').onclick=()=>{closeSheet();nextTarget()};
+}
+function nextTarget(){
+  const p=S.p,m=p.ms[S.i];S.phase='walk';S.target=m.loc;placeTarget();side();
+  hud(`Mission ${S.i+1}: ${fill(m.title,p.v)}`,`Walk to ${atP(m.loc)} (${dir()}) · starts at ${fmtP(tm(m.at))}`,1);
+  if(atTarget())setTimeout(openMission,500);
+}
+function openMission(){
+  if(S.phase!=='walk')return;
+  const p=S.p,m=p.ms[S.i],at=tm(m.at);S.phase='mission';
+  let note='';
+  if(S.t>at+30){S.st.r=Math.max(0,S.st.r-1);note=`<p class="warn">You're ${S.t-at} minutes late! −1 Reputation.</p>`}
+  else if(S.t<at)note=`<p style="color:var(--mute);font-size:14px">You got here early and waited until ${fmtP(at)}.</p>`;
+  S.t=Math.max(S.t,at);setClock();side();
+  const tired=S.st.e<=2;const ch=shuffle(m.ch.map((c,k)=>[c,k]));
+  hud(`Mission ${S.i+1}: ${fill(m.title,p.v)}`,`At ${atP(m.loc)} · takes ${m.dur} hours`);
+  sheet(`<span class="tag">Mission ${S.i+1} of ${p.ms.length} · at ${atP(m.loc)} · ${m.dur} hours</span>
+   <h1>${fill(m.title,p.v)}</h1>${note}<p>${fill(m.text,p.v)}</p>
+   ${tired?'<p class="warn">You are exhausted. Every choice is riskier.</p>':''}
+   <div class="ch">${ch.map(([c,k])=>{const r=c.risk+(tired?.25:0);const lv=r<.25?['r0','Safe']:r<.45?['r1','Risky']:['r2','Crazy'];
+     return `<button data-k="${k}"><span>${fill(c.t,p.v)}</span><span class="risk ${lv[0]}">${lv[1]}</span></button>`}).join('')}</div>`);
+  $('sheet').querySelectorAll('.ch button').forEach(b=>b.onclick=()=>choose(+b.dataset.k));
+}
+function choose(k){
+  const p=S.p,m=p.ms[S.i],c=m.ch[k];
+  const risk=c.risk+(S.st.e<=2?.25:0),ok=Math.random()>=risk;
+  const f=c.fx,d=ok?{e:f.e-1,h:f.h,r:f.r,l:f.l}:{e:Math.min(f.e,0)-2,h:-2,r:f.r>0?-Math.ceil(f.r/2):f.r,l:f.l>0?-Math.ceil(f.l/2):f.l};
+  for(const s in d)S.st[s]=Math.max(0,Math.min(10,S.st[s]+d[s]));
+  if(ok)S.succ++;S.res[S.i]=ok;S.flash=d;
+  const from=S.t;S.t+=m.dur*60;S.i++;S.phase='result';setClock();side();
+  const chips=STATS.filter(([s])=>d[s]).map(([s,n])=>`<span class="chip ${d[s]>0?'p':'n'}">${d[s]>0?'+':''}${d[s]} ${n}</span>`).join('');
+  const last=S.i>=p.ms.length;
+  sheet(`<span class="tag">${fmtP(from)} → ${fmtP(S.t)} · +${m.dur} hours</span>
+   <div class="res" style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'Mission complete!':'Oh no…'}</div>
+   <p>${fill(ok?c.ok:c.bad,p.v)}</p><div class="chips">${chips}</div>
+   <button class="go" id="nx">${last?'Walk home to bed':'Next mission'}</button>`);
+  $('nx').onclick=()=>{closeSheet();last?goBed():nextTarget()};
+  STATS.filter(([s])=>d[s]&&s!=='e').forEach(([s,n,c],i)=>floatText(`${d[s]>0?'+':''}${d[s]} ${n}`,c,i));
+  STATS.forEach(([s],i)=>{if(d[s])setTimeout(()=>SFX.pop(d[s]>0?i:-1),i*120)});
+  if(ok){SFX.ok();const r=$('sheet').getBoundingClientRect();CONF.burst(r.left+r.width/2,r.top+40,80)}else{SFX.bad();shake()}
+}
+function goBed(){
+  S.phase='bed';S.target='home';placeTarget();side();
+  hud('Go home and sleep',`Walk Home (${dir()}) · bedtime is ${fmtP(tm(S.p.a.sleep))}`);
+  if(atTarget())setTimeout(sleep,500);
+}
+function sleep(){
+  if(S.phase!=='bed')return;
+  const p=S.p;S.phase='sleep';S.target=null;placeTarget();S.t=Math.max(S.t,tm(p.a.sleep));setClock();side();
+  const pts=S.st.h+S.st.r+S.st.l+S.succ*3;
+  const g=pts>=32?['S','You lived this life better than they do!']:pts>=26?['A','Amazing day. They\'ll wake up happy.']:pts>=20?['B','A pretty good day.']:pts>=14?['C','Chaotic, but everyone survived.']:['D','They\'re going to wake up very confused tomorrow…'];
+  S.total+=pts;S.hist.unshift(`Day ${S.day}: ${p.v.name}, ${p.a.job.toLowerCase()} in ${p.v.city} · ${g[0]}`);setClock();
+  hud('Lights out','Zzz…');
+  sheet(`<span class="tag">${fmtP(S.t)} · Day ${S.day} is over</span>
+   <h1>Time to sleep, ${p.v.name}.</h1>
+   <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="grade">${g[0]}</div><div><p style="margin:0"><b>${g[1]}</b></p><p style="margin:4px 0 0;color:var(--mute)">${S.succ} of ${p.ms.length} missions went well · +${pts} points</p></div></div>
+   <p style="margin-top:12px">You close your eyes. Tomorrow you'll wake up somewhere else, as someone else…</p>
+   <button class="go" id="zz">Sleep</button>
+   <div class="hist">${S.hist.slice(0,6).join('<br>')}</div>`);
+  setTimeout(()=>{SFX.stamp();if('SA'.includes(g[0])){SFX.fanfare();const r=$('sheet').querySelector('.grade').getBoundingClientRect();CONF.burst(r.left+r.width/2,r.top+r.height/2,140,null,true)}},450);
+  $('zz').onclick=()=>{SFX.lullaby();curtain(`Day ${S.day} is over`,'Sleeping…');
+    setTimeout(()=>{S.day++;wake();$('ctit').textContent=`Day ${S.day}`;$('csub').textContent='Waking up in someone else…';
+      setTimeout(()=>{SFX.alarm();curtainOff();setTimeout(()=>sparkle(pos.x+.5,pos.y+.4,'#ffd54a',14),500)},1600)},2300)};
+}
+const muteIcon=()=>{$('mute').innerHTML=SFX.muted?'<svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'};
+$('mute').onclick=()=>{SFX.toggle();muteIcon()};muteIcon();
+drawMap();intro();
+}
+</script>
+<style>
+.ag{display:flex;gap:8px 10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ag[hidden]{display:none!important}
+.ag a{display:grid;place-items:center;min-height:42px;padding:0 13px;border:2px solid currentColor;border-radius:12px;color:inherit;background:none;text-decoration:none;font:800 14px/1 system-ui,sans-serif;touch-action:manipulation}
+.ag a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ag [data-langs] button{min-height:38px!important;min-width:0!important;width:auto!important;height:auto!important;padding:0 11px!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;font:800 14px/1 system-ui,sans-serif!important;color:inherit!important}
+.ag [data-langs] button[aria-pressed=true]{background:rgba(10,22,64,.86)!important;color:#fff!important}
+#play>.ag{margin:0;justify-content:flex-start}#play>.ag a,#play>.ag [data-langs]{background:var(--card)}@media(max-width:860px){#app{padding-top:10px;gap:10px}}@keyframes agw{0%,99%{pointer-events:none}}.ag a,.ag button{animation:agw .7s}@media(max-width:440px){.ag{gap:8px 6px}.ag a{padding:0 9px;font-size:13px}.ag [data-langs] button{padding:0 8px!important;font-size:13px!important}}
+</style>
+</body>
+</html>

@@ -7,15 +7,37 @@ The cows ran away! Bring them home and save the lettuces.¦¡Las vacas se han es
 Drive, race and throw paint on a volcano island.¦Conduce, corre y lanza pintura en una isla con volcán.
 The sea keeps rising. Be the last one standing!¦El mar no deja de subir. ¡Sé la última persona en pie!
 Go into the old house, find the coins and get out. A little scary!¦Entra en la casa vieja, busca las monedas y sal. ¡Da un poco de miedo!
-Cows to the Barn¦Vacas al granero
-Cows to¦Vacas
-the Barn¦al granero
-Five babies¦Cinco bebés
-Five¦Cinco
-babies¦bebés
-The Dare¦El reto
-The¦El
-Dare¦reto
+Wrap presents, buy toys and bring them to the children before midnight.¦Envuelve regalos, compra juguetes y llévalos a los niños antes de medianoche.
+Buy the gifts, fly the sleigh and find the right chimneys.¦Compra los regalos, vuela en el trineo y busca las chimeneas buenas.
+Ski down the mountain alone or with a friend on the same screen.¦Baja esquiando por la montaña, solo o con un amigo en la misma pantalla.
+Only move when Susi says so. A little scary!¦Muévete solo si lo dice Susi. ¡Da un poco de miedo!
+Swim, ride and run to beat three rivals.¦Nada, pedalea y corre para ganar a tres rivales.
+Dad is running! Change lanes, jump and catch him.¦¡Papá corre! Cambia de carril, salta y píllalo.
+Chop, fry and stack burgers to beat a cat and a robot.¦Corta, fríe y monta hamburguesas para ganar a un gato y a un robot.
+Find the keys and get out before she sees you. A little scary!¦Busca las llaves y sal antes de que te vea. ¡Da un poco de miedo!
+Bring the boats home with your light. Watch out for krakens!¦Lleva los barcos a casa con tu luz. ¡Cuidado con los krakens!
+Change the diapers of six babies. Yuck!¦Cambia los pañales de seis bebés. ¡Puaj!
+Learn to drive a car and pass the test.¦Aprende a conducir y aprueba el examen.
+Jump to the ceiling, grab socks and run from the hen with a megaphone.¦Salta al techo, pilla calcetines y huye de la gallina con megáfono.
+Run in a tunnel where your own echoes chase you.¦Corre por un túnel donde te persiguen tus propios ecos.
+Build in the sky and beat the cloud dragon, alone or with friends.¦Construye en el cielo y vence al dragón de nubes, solo o con amigos.
+Fly on farts, dodge plungers and eat beans.¦Vuela a pedos, esquiva desatascadores y come alubias.
+A silly doctor game. Pick the medicine and poke in time!¦Un juego de médicos muy tonto. ¡Elige la medicina y pincha a tiempo!
+A cloud that tells you jokes, riddles and stories.¦Una nube que te cuenta chistes, adivinanzas y cuentos.
+Your fluffiest friend knows jokes, riddles and games.¦Tu amigo más esponjoso se sabe chistes, adivinanzas y juegos.
+You are a bird. Fly far and bring food to your baby.¦Eres un pájaro. Vuela lejos y trae comida a tu bebé.
+Cook ramen for ghosts, dragons and grandmas on a rainy night.¦Cocina ramen para fantasmas, dragones y abuelas una noche de lluvia.
+Catch every pizza before it hits the floor!¦¡Coge todas las pizzas antes de que toquen el suelo!
+Drive around a sunny city and deliver packages in time.¦Conduce por una ciudad soleada y reparte paquetes a tiempo.
+Seven crazy mini fights for one or two players.¦Siete combates locos para uno o dos jugadores.
+Fling your comet from planet to planet.¦Lanza tu cometa de planeta en planeta.
+Jump from planet to planet before yours breaks.¦Salta de planeta en planeta antes de que se rompa el tuyo.
+You are a very hungry frog. Eat every mosquito!¦Eres una rana con mucha hambre. ¡Cómete todos los mosquitos!
+Build a raft, scare the sharks and sail home.¦Construye una balsa, espanta tiburones y vuelve a casa.
+Clear every room, find bigger guns and beat the Oni King.¦Limpia cada sala, busca armas mejores y vence al Rey Oni.
+Every day you wake up as somebody else.¦Cada día te despiertas siendo otra persona.
+All games¦Todos los juegos
+Close¦Cerrar
 Next game¦Próximo juego
 Next¦Próximo
 game¦juego
