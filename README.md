@@ -23,3 +23,14 @@ Plain HTML and JavaScript, no build step. `subsurf/index.html` is the whole game
 - `subsurf/fonts/`: Bowlby One and Rubik (SIL Open Font License)
 
 Progress is saved only on the device you play on. In a live race the players' browsers connect to each other directly, so only share party codes with people you know.
+
+## Bad Kitty
+
+![Bad Kitty](badkitty/cover.jpg)
+
+You are the naughty cat. Smash the house, the city, Japan and Mars, and don't get caught.
+
+- Works on computers (WASD or arrow keys) and on phones and tablets (joystick and buttons)
+- `badkitty/index.html` is the whole game: plain HTML and JavaScript, no libraries
+- Your best score is saved only on the device you play on (`badkitty-best`)
+- `badkitty/fonts/`: Lilita One and Nunito (SIL Open Font License)
