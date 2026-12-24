@@ -1,0 +1,16 @@
+{
+ "name": "SubSurf",
+ "short_name": "SubSurf",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "background_color": "#7fd8e8",
+ "theme_color": "#7fd8e8",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
