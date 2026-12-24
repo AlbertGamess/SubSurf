@@ -1,0 +1,37 @@
+# albertgames.com
+
+This project is the website https://albertgames.com, a home page with free browser games. GitHub Pages serves the `main` branch as it is: no build step, and a push is online about a minute later.
+
+The owner is young. Use short, simple sentences and explain new words. Say what you tested and what you could not test.
+
+## What is where
+
+- `index.html`: the home page. Every game has one `<a class="game">` card.
+- `<game>/index.html`: one folder per game, lowercase, no spaces. The folder name is the link: `albertgames.com/<game>/`.
+- `fonts/`, `icon.png`: used by the home page.
+- `CNAME`: the web address. Never change or delete it.
+- `404.html`: shown when a link is wrong.
+
+## Adding a game
+
+1. Only add a game when the owner says which one. Get it from their artifact in Claude, or from a file they attach.
+2. Make it work without Claude. `window.claude` does not exist here, so replace saving with `localStorage`, and take out or replace anything that needs a Claude account, including texts that mention it.
+3. Put the libraries and fonts it needs inside its own folder instead of loading them from other sites.
+4. `localStorage` is shared by every game on this address, so start each key with the game's name.
+5. Add a `cover.jpg` (1200 x 630), a card on the home page, a title, a description and a link back to `../`.
+6. Test it on a phone size and a computer size, check that progress survives a reload, and check that the other games still open.
+7. Commit with a short message and push to `main`.
+
+## Safety
+
+- No real names, photos, ages, schools or addresses of anybody. Nicknames only.
+- No open chat with strangers, no ads, no tracking, no collecting data.
+- Original characters, names, music and art only.
+- Never put passwords, keys or save codes in this project. Everything here is public.
+
+## SubSurf
+
+- `subsurf/index.html` is the whole game: three.js r128, plain JavaScript. Its keys start with `subsurf`.
+- `subsurf/lib/party.js` makes live parties: PeerJS, a six-character code, one player's page is the host, up to six players. Other games can use a copy of it.
+- Progress can be moved between devices with the code in Profile, Move my game. Keep the names of the saved fields, or old saves break.
+- An older version lives in Claude as an artifact called SubSurf. The two are separate; the website is the main one.
