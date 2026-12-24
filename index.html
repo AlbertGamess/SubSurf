@@ -39,7 +39,7 @@ h1{font:400 clamp(20px,2vw,28px)/1 "Bowlby One",Impact,sans-serif;margin:0}
 .world:not(.on) h2{opacity:0;transform:translateX(60vw)}
 .world.past h2{transform:translateX(-60vw)}
 .world:not(.on) .info{opacity:0;visibility:hidden;transform:translateY(20px)}
-nav{position:fixed;z-index:4;right:var(--side);bottom:max(30px,env(safe-area-inset-bottom));display:flex;gap:10px;max-width:46vw;overflow-x:auto;padding:6px}
+nav{position:fixed;z-index:4;right:var(--side);bottom:max(30px,env(safe-area-inset-bottom));display:flex;gap:10px;max-width:60vw;overflow-x:auto;scrollbar-width:none;padding:6px}
 nav button{flex:none;font:800 17px/1 Rubik,system-ui,sans-serif;color:#fff;background:rgba(10,22,64,.55);border:0;border-radius:14px;padding:16px 20px;cursor:pointer}
 nav button:hover{background:var(--ink)}
 nav button[aria-current=true]{background:#fff;color:var(--ink)}
@@ -96,6 +96,14 @@ nav button[aria-current=true]{background:#fff;color:var(--ink)}
 <img class="cover" src="momshouse/cover.jpg" alt="A giant angry mom in a dark hallway, holding up her slipper" width="1200" height="630" loading="lazy">
 <p>Get out before Mom catches you with her slipper! A little scary.</p>
 <a class="game play" href="momshouse/">Play</a>
+</div>
+</article>
+<article class="world" data-world="poo" data-label="Caca Time" data-sky="#c2185b" data-name="#ffd23c">
+<h2><span>Caca</span> <span>Time</span></h2>
+<div class="info">
+<img class="cover" src="cacatime/cover.jpg" alt="A smiling cartoon poo with two baby poos next to a toilet" width="1200" height="630" loading="lazy">
+<p>You are a poo! Slide down the pipes and pop up in the neighbour's loo.</p>
+<a class="game play" href="cacatime/">Play</a>
 </div>
 </article>
 <article class="world" data-world="building" data-label="Next game" data-sky="#ff4f38" data-name="#ffe9c9">
@@ -372,6 +380,51 @@ function mom(){
   };
   return w}
 
+// ---- Caca Time: a bathroom planet with a toilet paper road
+function poo(){
+  var w=new THREE.Group(),roll=new THREE.Group(),i,o,Q=Math.PI/2;w.add(roll);
+  var cv=document.createElement('canvas');cv.width=cv.height=64;var c2=cv.getContext('2d');c2.fillStyle='#fff';c2.fillRect(0,0,64,64);c2.fillStyle='#dcdcdc';c2.fillRect(3,3,58,58);
+  ['#22b8cf','#ffc93c','#8a63f0','#4fc46b'].forEach(function(c,k){var g=new THREE.SphereGeometry(R,20,56,k*Q,Q);g.rotateZ(-Q);
+    var tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(8,16);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;var m=mat(c,.3).clone();m.map=tx;mesh(g,m,roll)});
+  var white=mat('#ffffff',.35),soft=mat('#fffaf2',.9),brown=mat('#8a4b22',.35),light=mat('#a9632f',.35),blk=mat('#22120a',.15),yel=mat('#ffd23c',.3),red=mat('#ec3a2c',.35),steel=mat('#c3d2dc',.2),water=mat('#35b4ea',.08),gone=mat('#d9cfc0',.9);
+  var road=mesh(new THREE.CylinderGeometry(R+.02,R+.02,.8,96,1,true),soft,roll);road.rotation.z=Q;
+  for(i=0;i<20;i++){var a=i/20*6.283;[-.3,-.18,-.06,.06,.18,.3].forEach(function(x){var b=box(.07,.006,.02,gone,roll,x,Math.cos(a)*(R+.022),Math.sin(a)*(R+.022));b.rotation.x=a;b.castShadow=false})}
+  function G(){return new THREE.Group()}
+  function toilet(){var g=G();tube(.13,.17,.2,white,g,0,.1,.03);var p=[[.13,.18],[.2,.24],[.25,.36],[.25,.4],[.19,.4],[.16,.3],[0,.26]].map(function(q){return new THREE.Vector2(q[0],q[1])});var m=mesh(new THREE.LatheGeometry(p,26),white.clone(),g,0,0,.05);m.material.side=THREE.DoubleSide;
+    tube(.18,.18,.01,water,g,0,.345,.05);var s=mesh(new THREE.TorusGeometry(.215,.035,10,28),yel,g,0,.41,.05);s.rotation.x=Q;box(.46,.4,.17,white,g,0,.52,-.24);box(.5,.05,.21,white,g,0,.74,-.24);var l=tube(.21,.21,.035,yel,g,0,.62,-.13,28);l.rotation.x=Q-.12;ball(.03,steel,g,.14,.64,-.14);return g}
+  function paper(){var g=G();tube(.2,.2,.34,soft,g,0,.17,0,26);tube(.065,.065,.345,mat('#a8825c',.9),g,0,.172,0);box(.16,.24,.012,soft,g,.12,.13,.17).rotation.y=.35;return g}
+  function plunger(){var g=G();var p=[[.2,0],[.19,.08],[.1,.17],[.05,.2]].map(function(q){return new THREE.Vector2(q[0],q[1])});mesh(new THREE.LatheGeometry(p,22),red,g);tube(.03,.03,.55,mat('#e0a45c',.6),g,0,.46,0);ball(.04,mat('#e0a45c',.6),g,0,.74,0);return g}
+  function duck(){var g=G();var b=ball(.17,yel,g,0,.13,0);b.scale.set(.85,.75,1.15);ball(.11,yel,g,0,.31,.1);var k=ball(.05,mat('#ff8a3c',.4),g,0,.29,.215);k.scale.set(1.2,.5,1);[-1,1].forEach(function(s){ball(.018,blk,g,s*.05,.34,.19);var q=ball(.08,yel,g,s*.14,.15,-.02);q.scale.set(.4,.7,1.2)});ball(.06,yel,g,0,.2,-.18);return g}
+  function pipe(){var g=G();tube(.09,.09,.42,steel,g,0,.21,0);var e=mesh(new THREE.TorusGeometry(.12,.09,12,16,Math.PI/2),steel,g,0,.42,.12);e.rotation.y=Q;var f=tube(.13,.13,.07,red,g,0,.54,.15);f.rotation.x=Q;tube(.085,.085,.01,blk,g,0,.54,.19).rotation.x=Q;tube(.13,.13,.05,red,g,0,.12,0);return g}
+  function brush(){var g=G();tube(.11,.13,.22,mat('#ff8fc0',.4),g,0,.11,0);tube(.022,.022,.5,white,g,0,.42,0);ball(.04,mat('#ff8fc0',.4),g,0,.68,0);return g}
+  function corn(){var g=G(),b=ball(.11,yel,g,0,.25,0);b.scale.y=1.7;[-1,1].forEach(function(s){var l=ball(.09,mat('#3fae4d',.6),g,s*.08,.14,0);l.scale.set(.5,1.6,.9);l.rotation.z=-s*.35});return g}
+  var all=[];
+  [[toilet,.2,.62,1.2],[paper,.55,-.58,1],[duck,.95,.52,1.15],[pipe,1.3,-.62,1.1],[plunger,1.55,.66,1],[toilet,1.95,-.68,1.2],[corn,2.2,.5,1.1],[paper,2.6,.75,1.15],[brush,2.75,-.52,1],[duck,3.15,-.6,1.2],[toilet,3.4,.66,1.2],[plunger,3.85,-.58,1],[pipe,4.1,.56,1.1],[corn,4.45,-.55,1.1],[paper,4.75,.6,1],[toilet,5.05,-.7,1.2],[duck,5.4,.55,1.15],[brush,5.75,.62,1],[plunger,5.95,-.56,1],
+   [pipe,.5,1.05,1],[duck,1.2,1.1,1],[paper,2.1,1.1,1],[corn,2.95,1.05,1],[plunger,3.7,1.1,1],[duck,4.6,1.05,1],[toilet,5.5,1.12,1],[pipe,.9,-1.1,1],[duck,2.3,-1.12,1],[paper,3.5,-1.1,1],[plunger,4.8,-1.15,1],[corn,5.7,-1.1,1]
+  ].forEach(function(p,k){var h=G(),q=p[0]();put(h,p[1],p[2],-.02);q.scale.setScalar(p[3]);h.add(q);roll.add(h);all.push(q)});
+  // a poo: a swirl that gets thinner and ends in a tip
+  function swirl(m){var pts=[],n=90,k;for(k=0;k<=n;k++){var u=k/n,an=u*Math.PI*5.2,rad=.27*Math.pow(1-u,.8);pts.push(new V(Math.cos(an)*rad,.13+u*.56,Math.sin(an)*rad))}
+    var c=new THREE.CatmullRomCurve3(pts),g=new THREE.TubeGeometry(c,150,.15,14),p=g.attributes.position;
+    for(var a=0;a<=150;a++){var ce=c.getPointAt(a/150),s=Math.max(.05,1-Math.pow(a/150,1.7)*.95);for(k=0;k<=14;k++){var id=a*15+k;p.setXYZ(id,ce.x+(p.getX(id)-ce.x)*s,ce.y+(p.getY(id)-ce.y)*s,ce.z+(p.getZ(id)-ce.z)*s)}}
+    g.computeVertexNormals();var o=new THREE.Group();mesh(g,m,o);var b=ball(.3,m,o,0,.2,0);b.scale.set(1.12,.62,1.12);ball(.2,m,o,0,.4,0);return o}
+  function hero(m,baby){var g=swirl(m),z=baby?1.12:1;[-1,1].forEach(function(s){ball(.105*z,white,g,s*.115,.36,.27).scale.z=.7;ball(.05*z,blk,g,s*.108,.355,.335).scale.z=.6;ball(.017,mat('#ffffff',.2,1),g,s*.108+.018,.38,.368)});
+    if(baby){var t0=mesh(new THREE.TorusGeometry(.05,.02,8,18),mat('#ff7fb0',.4),g,0,.18,.43);ball(.035,yel,g,0,.18,.44);t0.scale.x=1.3}
+    else{var mo=ball(.1,mat('#7a1026',.4),g,0,.205,.345);mo.scale.set(1,.62,.4);var to=ball(.055,mat('#ff6f8b',.5),g,0,.175,.365);to.scale.set(1,.5,.4);
+      [-1,1].forEach(function(s){var b=mesh(new THREE.ConeGeometry(.085,.17,4),red,g,s*.1,.07,.4);b.rotation.z=s*Q;b.scale.z=.5});ball(.042,yel,g,0,.07,.42)}return g}
+  var me=hero(brown),kids=[0,1,2,3].map(function(){return hero(light,1)});w.add(me);me.scale.setScalar(1.75);kids.forEach(function(k){w.add(k);k.scale.setScalar(.72)});
+  var puffs=[];for(i=0;i<26;i++){o=ball(.13,mat(i%2?'#b6e04e':'#8ccf3a',.8),w);o.visible=false;puffs.push({o:o,v:new V(),t:9})}
+  cloud(w,-3,1,-1,.95);cloud(w,3,-.4,.5,.8);cloud(w,2.7,1.7,-1.5,.9);
+  var y=0,vy=0,spin=0,wob=0;
+  w.poke=function(){if(y>.02)return;vy=4.6;spin=6.283;wob=1;puffs.forEach(function(p){p.t=0;p.o.visible=true;p.o.position.set((rnd()-.5)*.4,R+.2,-.1);p.v.set((rnd()-.5)*3.4,.2+rnd()*1.6,(rnd()-.5)*2.6)})};
+  w.tick=function(t,dt){
+    roll.rotation.x=-t*.36;if(vy>0||y>0){y+=vy*dt;vy-=9*dt;if(y<=0)y=vy=0}spin*=Math.pow(.05,dt);wob*=Math.pow(.2,dt);
+    var g=t*5.5,h=Math.abs(Math.sin(g)),sq=1+(h-.45)*.16;me.position.set(0,R+.02+y+h*.17,0);me.scale.set(1.75/Math.sqrt(sq),1.75*sq,1.75/Math.sqrt(sq));me.rotation.set(.1,spin+Math.sin(t*.9)*.22,Math.sin(g)*.09);
+    kids.forEach(function(k,i){var th=[.74,.8,.42,.46][i],x=[-.32,.34,-.86,.88][i],hh=Math.abs(Math.sin(g*1.25+i*1.2))*.12,rr=Math.sqrt(R*R-x*x*.55);k.position.set(x,Math.cos(th)*rr+hh,Math.sin(th)*rr);k.rotation.set(th*.8,-x*.25,Math.sin(g*1.25+i)*.16-x*.3)});
+    all.forEach(function(q,i){q.rotation.z=Math.sin(t*15+i)*.3*wob});
+    puffs.forEach(function(p){if(p.t>1.5){p.o.visible=false;return}p.t+=dt;p.v.multiplyScalar(Math.pow(.25,dt));p.o.position.addScaledVector(p.v,dt);p.o.scale.setScalar(Math.max(.01,Math.sin(Math.min(1,p.t/1.5)*Math.PI))*1.5)});
+  };
+  return w}
+
 // ---- the last planet: still being built, pieces click into place
 function building(){
   var w=new THREE.Group(),ball0=new THREE.Group();w.add(ball0);
@@ -412,9 +465,12 @@ function screen(card){
   cloud(w,-3,.9,-.8,.9);cloud(w,2.9,-1.2,.8,.8);
   var k=0;w.poke=function(){k=6};w.tick=function(t,dt){k*=Math.pow(.2,dt);sp.rotation.y+=dt*(.2+k)};return w}
 
-var kinds={rails:rails,kitty:kitty,mom:mom,building:building};
-var worlds=cards.map(function(c,i){var w=(kinds[c.dataset.world]||screen)(c),h=new THREE.Group();h.add(w);h.position.x=i*GAP;scene.add(h);
-  w.yaw=w.yaw0=c.dataset.world==='rails'?-.42:-.2;w.pitch=0;w.vel=0;w.holder=h;return w});
+var kinds={rails:rails,kitty:kitty,mom:mom,poo:poo,building:building};
+// a planet is built when you first need it, and the rest one by one after that, so the page opens fast
+var worlds=[];
+function build(i){if(worlds[i])return;var c=cards[i],w=(kinds[c.dataset.world]||screen)(c),h=new THREE.Group();h.add(w);h.position.x=i*GAP;scene.add(h);
+  w.yaw=c.dataset.world==='rails'?-.42:-.2;w.pitch=0;w.vel=0;w.holder=h;h.visible=false;worlds[i]=w}
+build(now);(function more(){setTimeout(function(){for(var i=0;i<cards.length;i++)if(!worlds[i]){build(i);more();return}},500)})();
 
 // ---- drag to turn, tap to poke
 var drag=null,mx=0,my=0;
@@ -449,6 +505,7 @@ function frame(ms){
   if(slow>40&&ratio>.8){slow=0;ratio=Math.max(.8,ratio*.75);renderer.setPixelRatio(ratio);size()}
   shift+=(now-shift)*Math.min(1,dt*6);
   if(document.body.classList.contains('diving'))diving=Math.min(1,diving+dt/.8);
+  for(var k=0;k<cards.length;k++)if(Math.abs(k-shift)<.9)build(k);
   worlds.forEach(function(w,i){
     w.holder.visible=Math.abs(i-shift)<.9;if(!w.holder.visible)return;
     if(!drag){w.yaw+=w.vel*dt;w.vel*=Math.pow(.05,dt);w.pitch+=(0-w.pitch)*Math.min(1,dt*1.2)}
