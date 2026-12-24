@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Random Calls</title>
+<script src="play.js"></script>
+<script src="lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Random Calls: a free pretend phone. Type any number and a funny made-up person answers. Everybody who answers is a robot, and nothing you write leaves your device. Plays in your browser, no account needed.">
+<meta property="og:title" content="Random Calls"><meta property="og:description" content="Call a random funny robot person!"><meta property="og:image" content="https://albertgames.com/randomcalls/cover.jpg">
+<meta name="theme-color" content="#ff86ad"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:"Lilita One";font-weight:400;src:url(fonts/lilita-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";font-weight:200 1000;src:url(fonts/nunito.woff2) format("woff2");font-display:swap}
+</style>
+<style>
+:root{color-scheme:light;--deep:#e2487f;--blue:#2338d6;--dark:#141f86;--sun:#ffdc3f;--ink:#1a1240;--paper:#fff7ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ff86ad;color:var(--ink);font:800 16px/1.35 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,.big{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+svg{display:block}[hidden]{display:none!important}
+main{max-width:400px;margin:auto;padding:56px 16px 32px;text-align:center}
+#phone{position:relative;z-index:0;background:var(--blue);border-radius:46px;padding:18px;box-shadow:inset -10px -12px 0 var(--dark),14px 16px 0 var(--deep)}
+#phone::before{content:"";position:absolute;right:40px;top:-40px;width:26px;height:60px;border-radius:13px 13px 0 0;background:var(--dark);z-index:-1}
+#screen{position:relative;height:270px;border-radius:28px;background:#c9f3e3;overflow:hidden;display:grid;place-items:center;padding:14px}
+.incall #screen{height:480px;padding:0}
+#num{font-size:44px;overflow-wrap:anywhere;min-height:46px}
+h1{font-size:34px}#hint{margin-top:6px}
+#pic{position:absolute;inset:0}#pic svg{width:100%;height:100%}
+#who{position:absolute;inset-inline:0;top:0;padding:14px 14px 10px;background:#fff7eeee;display:grid;gap:2px}
+#who b{font:400 26px/1.05 "Lilita One",sans-serif}
+#cap{position:absolute;inset-inline:10px;bottom:10px;background:#fff7eef2;border-radius:18px;padding:10px 12px;font-size:16px}#cap:empty{display:none}
+#me{position:absolute;right:12px;bottom:12px;width:96px;height:124px;border-radius:18px;border:4px solid #fff;background:#fff;overflow:hidden;z-index:2;font-size:13px;line-height:1.1}
+.incall #me{bottom:auto;top:84px}
+#me video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.ring{animation:sh .16s infinite alternate}@keyframes sh{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.talk .mouth{animation:mo .17s infinite alternate;transform-origin:50px 69px}@keyframes mo{from{transform:scaleY(.4)}to{transform:scaleY(2.2)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#low{margin-top:16px;display:grid;gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:4px}
+.g3 button,.g4 button{background:var(--paper);border-radius:22px;height:54px;box-shadow:0 5px 0 var(--dark);display:grid;place-items:center;align-content:center;font-size:14px;line-height:1.1}
+#keys button{font:400 26px "Lilita One",sans-serif}
+#low button:active{transform:translateY(4px);box-shadow:none}
+.g4 button{height:66px;background:var(--sun)}#low .go{background:#3fe08a}
+#ctl button{height:78px}#low button[aria-pressed=true]{background:var(--sun)}#low #hang{background:#d8203a;color:#fff}
+#mic.on svg{animation:pu .7s infinite alternate}@keyframes pu{to{transform:scale(1.25)}}
+#typ{display:grid;grid-template-columns:1fr 74px;gap:8px}
+#typ input{font:inherit;color:var(--ink);background:#fff;border:0;border-radius:18px;padding:0 14px;height:50px}#typ button{border-radius:18px;background:#3fe08a}
+#capb{background:var(--ink);color:#fff;border-radius:22px;padding:0 20px;margin-top:34px}
+p{margin:10px 0 0;font-size:14px}
+</style></head><body>
+<main>
+<section id="phone" aria-label="Phone"><div id="screen"><div id="view"></div><div id="me" hidden></div></div><div id="low"></div></section>
+<button id="capb"></button><div class="ag"><a href="../">All games</a><div data-langs></div></div>
+<p>Pretend phone. Everyone who answers is a robot. Nobody else can see you or hear you.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),rnd=a=>a[Math.random()*a.length|0],wait=ms=>new Promise(r=>setTimeout(r,ms));
+const SH={red:'#e8274b',blue:'#2a6bff',yellow:'#ffc928',teal:'#12a594',violet:'#7a45d6'};
+const face=(c)=>{const k='#1a1240',H=c.hair||c.skin;
+ const hats={cap:`<path d="M24 34q26-26 52 0l-3 8H27z" fill="#fff"/><path d="M25 35h50v8H25z" fill="${k}"/><circle cx="50" cy="29" r="5" fill="#ffc928"/>`,
+ chef:`<path d="M30 40V26a12 12 0 0 1 7-22 15 15 0 0 1 26 0 12 12 0 0 1 7 22v14z" fill="#fff"/><path d="M58 40V22l12 4v14z" fill="#d9dcef"/>`,
+ hat:`<path d="M32 35q0-24 18-22 18-2 18 22z" fill="#8a5a34"/><path d="M32 29h36v6H32z" fill="${k}"/><ellipse cx="50" cy="37" rx="33" ry="5" fill="#8a5a34"/>`,
+ crown:`<path d="M28 38 24 12l14 12L50 7l12 17 14-12-4 26z" fill="#ffd52e" stroke="${k}" stroke-width="2"/><circle cx="50" cy="29" r="4" fill="#e8274b"/>`,
+ pirate:`<path d="M18 38q4-28 32-28t32 28q-32-10-64 0z" fill="${k}"/><circle cx="50" cy="22" r="6" fill="#fff"/><path d="M41 32l18-4M41 28l18 4" stroke="#fff" stroke-width="3"/>`,
+ wizard:`<path d="M26 38 56 0l18 38z" fill="#5b36c9"/><ellipse cx="50" cy="38" rx="32" ry="5" fill="#43249e"/><circle cx="54" cy="22" r="4" fill="#ffd52e"/>`};
+ return `<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="${c.bg}" d="M0 0h100v100H0z"/>
+ ${c.afro?`<circle cx="50" cy="40" r="35" fill="${H}"/>`:''}${c.long?`<path d="M24 38h52l6 50H18z" fill="${H}"/>`:''}
+ <path d="M10 100q2-22 40-22t40 22z" fill="${SH[c.s]}"/><path d="M62 79q26 3 28 21H70z" fill="#0002"/>
+ ${c.robot?`<path d="M50 28V12" stroke="${k}" stroke-width="3"/><circle cx="50" cy="11" r="5" fill="#e8274b"/><rect x="25" y="27" width="50" height="53" rx="8" fill="${c.skin}"/><path d="M66 27h1a8 8 0 0 1 8 8v37a8 8 0 0 1-8 8h-1z" fill="#0002"/>`:
+ `<ellipse cx="50" cy="54" rx="25" ry="28" fill="${c.skin}"/><path d="M62 30q14 22 0 49 13-6 13-25 0-17-13-24z" fill="#0001"/>`}
+ ${c.hair&&!c.h?`<path d="M25 50q-2-26 25-26t25 26q-6-14-25-${c.fang?6:15}-19 1-25 15z" fill="${H}"/>`:''}
+ ${c.hair&&c.h?`<path d="M25 38h7v18q-7 0-7-8zM68 38h7v10q0 8-7 8z" fill="${H}"/>`:''}
+ ${!c.hair&&!c.robot?`<path d="M38 30 30 12M62 30l8-18" stroke="${c.skin}" stroke-width="4"/><circle cx="30" cy="12" r="5" fill="#ffdc3f"/><circle cx="70" cy="12" r="5" fill="#ffdc3f"/><circle cx="50" cy="41" r="6" fill="#fff"/><circle cx="50" cy="42" r="3" fill="${k}"/>`:''}
+ <circle cx="40" cy="52" r="6" fill="#fff"/><circle cx="60" cy="52" r="6" fill="#fff"/><circle cx="41" cy="53" r="3" fill="${k}"/><circle cx="59" cy="53" r="3" fill="${k}"/>
+ ${c.patch?`<path d="M26 42l48 8" stroke="${k}" stroke-width="3"/><circle cx="60" cy="52" r="8" fill="${k}"/>`:''}
+ ${c.g?`<g fill="#ffffff55" stroke="${k}" stroke-width="3.5"><circle cx="39" cy="52" r="9.5"/><circle cx="61" cy="52" r="9.5"/><path d="M48 51h4"/></g>`:''}
+ <ellipse class="mouth" cx="50" cy="70" rx="8" ry="3.2" fill="#8c1638"/>${c.fang?'<path d="M44 69h4l-2 6zM52 69h4l-2 6z" fill="#fff"/>':''}
+ ${c.m?`<path d="M50 61q-9-5-18 5 9 4 18-1 9 5 18 1-9-10-18-5z" fill="${c.hair}" stroke="${k}" stroke-width="1.5"/>`:''}
+ ${c.h?hats[c.h]:''}</svg>`};
+
+// people: the same number always reaches the same person
+const N='Marta,Kofi,Lena,Diego,Priya,Oskar,Yuki,Amara,Hugo,Nadia,Tomás,Ingrid,Samir,Rosa,Wendell,Mei,Pavel,Lucía,Dwayne,Fatima,Gus,Olive,Bruno,Greta,Ravi,Pilar,Stan,Zuri,Iker,Maude'.split(',');
+const J='bus driver,baker,lighthouse keeper,dentist,zoo keeper,lift repair person,school cook,astronaut in training,plumber,librarian,wedding singer,ice cream seller,goat farmer,bored night guard,magician with bad tricks,taxi driver,retired pirate actor,sock shop owner'.split(',');
+const O='a pigeon that follows them everywhere,whether soup is a drink,a sandwich they lost in 2009,building a boat in the kitchen,their neighbour who plays trumpet at night,teaching a cat to shake hands,the best shape for pasta,a dream about a giant potato,why socks disappear,trying to win a dancing contest,a plant they think is angry,inventing a chair with wheels and a horn,being stuck in a lift right now,a birthday cake that fell over,learning to whistle,a snail race they are organising'.split(',');
+const M='very excited,sleepy,dramatic,calm and odd,whispering for no good reason,cheerful and easily distracted,grumpy but kind,very confused about who is calling'.split(',');
+const person=num=>{let h=7;for(const c of num)h=(h*31+c.charCodeAt(0))>>>0;const R=()=>{h=(h+0x6D2B79F5)>>>0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},k=a=>a[R()*a.length|0];
+ const odd=R(),c={n:k(N),job:k(J),about:k(O),mood:k(M),vi:R()*99|0,p:.6+R()*.9,r:.92+R()*.2,skin:k(['#f3c4a1','#e2a67e','#a5673f','#8d5a3b','#6b4028','#f6cdb0']),hair:k(['#33241c','#7a3b16','#e0a63a','#d9d3ea','#16121f','#c2491d','#2b7fd6']),bg:k(['#8fe0ff','#ffb3a1','#c8b6ff','#ffe9a8','#6fd3c0','#ff9a4d','#b8f0ff']),s:k(Object.keys(SH)),g:R()<.35,m:R()<.25,long:R()<.35};
+ if(!c.long&&R()<.2)c.afro=1;else if(R()<.25)c.h=k(['cap','chef','hat']);
+ if(odd<.05){c.robot=1;c.skin='#b9c4d6';c.hair=0;c.m=0;c.long=c.afro=c.h=0;c.job='robot';c.p=.3}
+ else if(odd<.1){c.skin='#7fdc62';c.hair=0;c.m=0;c.long=c.afro=c.h=0;c.job='alien visiting Earth';c.p=1.9}
+ return c};
+// sound
+let ac;const au=()=>{try{ac??=new (window.AudioContext||webkitAudioContext)();ac.resume()}catch{}};
+const beep=(f,d=.12,ty='sine',v=.1,at=0)=>{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
+const ringS=()=>[0,.4].forEach(a=>{beep(440,.3,'sine',.1,a);beep(480,.3,'sine',.1,a)});
+const key=d=>{const i='123456789*0#'.indexOf(d);beep([697,770,852,941][i/3|0],.14);beep([1209,1336,1477][i%3],.14)};
+const SY=window.speechSynthesis;let noVoice=!SY,capOn=null,line='';
+try{capOn=JSON.parse(localStorage.randomcallsCap??'null')}catch{}
+const caps=()=>capOn??noVoice,showCap=()=>{if($('cap'))$('cap').textContent=caps()?line:'';$('capb').textContent=caps()?'Hide words':'Show words'};
+const vfor=(l,i)=>{const v=SY.getVoices().filter(v=>v.lang.toLowerCase().startsWith(l));return v.length?v[i%v.length]:null};
+SY?.getVoices();
+let speaking=false,quietUntil=0,endSay=null,keep;
+const say=(t,c,l='en')=>new Promise(res=>{line=t;showCap();speaking=true;$('view').classList.add('talk');let done=0,st=0;const read=1200+t.length*55;
+ const fin=()=>{if(done)return;done=1;clearTimeout(a);clearTimeout(b);speaking=false;quietUntil=Date.now()+500;$('view').classList.remove('talk');endSay=null;res()};
+ endSay=()=>{SY?.cancel();fin()};
+ const a=setTimeout(()=>{if(!st){noVoice=true;showCap()}},2500),b=setTimeout(fin,noVoice?read:6000+t.length*110);
+ if(noVoice)return;
+ const u=keep=new SpeechSynthesisUtterance(t),v=vfor(l,c.vi);u.lang=v?v.lang:l;if(v)u.voice=v;u.pitch=c.p;u.rate=c.r;
+ u.onstart=()=>st=1;u.onend=fin;u.onerror=()=>{if(done||st)return fin();noVoice=true;showCap();setTimeout(fin,read)};SY.speak(u)});
+let dict=null,brain=null;const use=()=>Promise.resolve(null);
+let mode='dial',num='',T=0,cur=null;const H={};
+let muted=false,hearing=false,denied=false,lastTry=0,buf='',part='',sent='',timer=0;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean);
+const echo=t=>{const w=norm(t),s=new Set(norm(line));return w.length>2&&w.filter(x=>s.has(x)).length/w.length>.7};
+const deaf=()=>mode!='call'||muted||speaking||Date.now()<quietUntil;
+const arm=ms=>{clearTimeout(timer);timer=setTimeout(flush,ms)};
+const flush=()=>{const t=(buf+' '+part).trim();if(!t||mode!='call')return;if(cur.busy)return arm(600);sent=part;buf=part='';heard(t)};
+const wire=()=>{dict.onPartial(({text})=>{if(deaf()||echo(text))return;part=text;cur.idle=0;arm(2600)});
+ dict.onFinal(({text})=>{const p=part;part='';if(deaf()||echo(text))return;if(sent&&!p&&norm(text).join(' ').startsWith(norm(sent).slice(0,3).join(' '))){sent='';return}sent='';buf+=' '+text;arm(1000)});
+ dict.onState(({state,reason})=>{hearing=state=='listening';paint();if(state=='idle'&&mode=='call'&&!muted&&!denied&&reason!='viewer_stopped'&&reason!='hidden'&&Date.now()-lastTry>3000)listen()})};
+const listen=()=>{if(!dict||denied)return Promise.resolve();lastTry=Date.now();let p;try{p=dict.start()}catch(e){p=Promise.reject(e)}
+ return Promise.resolve(p).then(()=>{hearing=true;if(mode=='dial'||muted)unlisten()},e=>{hearing=false;if(e?.code=='not_granted')denied=true}).then(paint)};
+const unlisten=()=>{hearing=false;clearTimeout(timer);buf=part='';try{Promise.resolve(dict?.stop()).catch(()=>{})}catch{}};
+// bots
+// what the robots say. They look for words they know, and if they find none they say something silly
+const LINES=['Do you think fish know they are wet?','I ate toast today and it looked at me funny.','Hold on. No, sorry, I thought I heard a goat.','My left shoe is much louder than my right shoe.','What would you do with one hundred spoons?','I once waved at someone for ten minutes. It was a coat.','If you had a pet cloud, what would you call it?','I am wearing two hats. Nobody has noticed.','Tell me something. Which is better, stairs or soup?','I tried to bake a cake and now I have a new doorstop.','Do you ever forget what your elbows are for?','There is a balloon in my kitchen and it will not leave.','I think my fridge is singing. It is not good.','Have you ever raced a snail? I lost.','I put my phone in the freezer and now it only says brrr.','What is the bravest vegetable? I think it is the leek.','I am hiding from a very small duck. Talk quietly.','I sneezed so hard that my socks changed places.','Would you rather have spaghetti hair or jelly feet?','My chair and I are not talking today.','I found a map. It is a map of my own kitchen.','Do you know how to stop a robot from dancing? It is urgent.','I counted all my toes. Then I counted them again. Still ten!','I am building a rocket out of cardboard. It smells of pizza.'];
+const JOKES=['Why did the banana go to the doctor? It was not peeling well!','What do you call a sleeping dinosaur? A dino-snore!','Why did the bicycle fall over? It was two tired!','What do clouds wear under their clothes? Thunder pants!'];
+const EVEN=['Your number is my favourite number. I say that to everybody.','You have the voice of a champion. Or of a biscuit.','I am writing that down on my hand.','I will tell my plant. She loves gossip.'];
+const KNOW=[[/\b(real|robot|bot|persona de verdad|eres real)\b/i,()=>'I am a robot in a game. But a very handsome robot!'],
+ [/(your name|who are you|quien eres|como te llamas|tu nombre)/i,c=>`My name is ${c.n}. I chose it myself.`],
+ [/(your job|do you do|you work|trabaj|a que te dedicas)/i,c=>`My job? ${c.job[0].toUpperCase()+c.job.slice(1)}! And I am the best one in my kitchen.`],
+ [/(how are you|que tal|como estas)/i,()=>'I am great! I only fell over twice today.'],[/(joke|funny|chiste|gracios)/i,()=>pull('j',JOKES)],
+ [/\b(sad|scared|hurt|lonely|triste|miedo|solo|sola|me duele|daño)\b/i,()=>'Oh, I am sorry. I am only a robot, so please tell an adult you trust. They can really help.'],
+ [/(my (full )?name is|i live (in|at|on)|my address|my school|years old|my number is|me llamo|vivo en|mi direccion|mi cole|tengo \d+ años|mi numero)/i,()=>'Shhh! Keep that a secret. Never tell it to people on the phone, not even to robots.'],
+ [/(love you|te quiero)/i,()=>'That is very kind. I love sandwiches!'],[/(stupid|shut up|idiot|tonto|tonta|callate|feo|fea)/i,()=>'Hey! Even robots have feelings. Mine are made of cheese.'],
+ [/\b(dog|cat|perro|gato)\b/i,()=>'I have a cat too. She is the boss here.'],[/\b(pizza|food|hungry|hambre|comida|comer)\b/i,()=>'Now I am hungry. I am going to eat a sandwich as big as a sofa.'],
+ [/(caca|poop|poo|fart|pedo|culo)/i,()=>'Ha ha ha! Oh no, now I cannot stop laughing!'],[/(where are you|donde estas)/i,()=>'I am inside this phone. It is a bit small, but it has nice views.'],
+ [/^(yes|yeah|yep|si|claro)\b/i,()=>'I knew it! '+pull('l',LINES)],[/^(no|nope|nah)\b/i,()=>'No? Well, that surprises me. '+pull('l',LINES)],[/^(hello|hi|hey|hola|buenas)\b/i,()=>'Hello, hello! '+pull('l',LINES)],
+ [/(why|por que)\b/i,()=>'Because of the moon. It is always the moon.'],[/(on mute|caller is on)/i,()=>'Hello? Hello! Are you a very quiet penguin?']];
+const bag={},pull=(k,a)=>{if(!bag[k]||!bag[k].length)bag[k]=[...a].sort(()=>Math.random()-.5);return bag[k].pop()};
+const script=(c,t,first)=>{if(first)return `Hello? This is ${c.n}! I was just thinking about ${c.about.replace(/\btheir\b/g,'my').replace(/\bthey are\b/g,'I am').replace(/\bthey\b/g,'I').replace(/\bthem\b/g,'me')}. How are you?`;
+ const u=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ if(/\b(bye|goodbye|adios|hasta luego)\b/i.test(u))return 'Okay, bye bye! Call me again! [bye]';
+ for(const [r,f] of KNOW)if(r.test(u))return f(c);
+ return Math.random()<.25?pull('e',EVEN):rnd(['Ha, really? ','Oh wow. ','Hmm, I see. ','No way! '])+pull('l',LINES)};
+const think=async(call,text,first)=>{const h=call.h;h.push({role:'user',content:text});let out='';await wait(first?0:500+Math.random()*700);
+ if(!out)out='en|'+script(call.c,text,first);
+ h.push({role:'assistant',content:out});if(h.length>25)h.splice(1,2);
+ const m=out.trim().match(/^([a-z]{2})(?:-\w+)?\s*\|\s*([\s\S]*)$/i);let t=(m?m[2]:out).trim();const bye=/\[bye\]/i.test(t);t=t.replace(/\[bye\]/ig,'').replace(/[*_#]/g,'').trim();
+ return{t,l:m?m[1].toLowerCase():'en',bye}};
+const speak=async(call,r)=>{call.lang=r.l;const p=say(r.t,call.c,r.l);paint();await p;if(cur!=call)return;if(r.bye)return hang();call.busy=false;call.idle=0;paint();if(!muted&&!hearing&&dict)listen()};
+const heard=async t=>{const call=cur;if(!call||call.busy)return;call.busy=true;call.nudge=0;paint();const r=await think(call,t);if(cur==call)speak(call,r)};
+setInterval(async()=>{const call=cur;if(mode!='call'||!call||call.busy||speaking||buf||part)return;call.idle++;
+ if(call.idle>=14&&call.nudge<2){call.nudge++;call.busy=true;paint();const r=await think(call,muted?'(The line is silent. The caller is on mute.)':'(The caller has not said anything for a while. Say something random.)');if(cur==call)speak(call,r)}},1000);
+// camera
+let stream=null,camOn=false,camT=0;
+const camOff=()=>{camT++;stream?.getTracks().forEach(t=>t.stop());stream=null;camOn=false;$('me').hidden=true;$('me').replaceChildren();paint()};
+const camGo=async()=>{if(camOn||!$('me').hidden)return camOff();const me=++camT;
+ try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});if(me!=camT)return st.getTracks().forEach(t=>t.stop());
+  stream=st;camOn=true;const v=document.createElement('video');v.autoplay=v.muted=v.playsInline=true;v.srcObject=st;$('me').replaceChildren(v);$('me').hidden=false;v.play().catch(()=>{})}
+ catch{if(me!=camT)return;$('me').innerHTML='<div style="padding:26px 6px">Camera not available here</div>';$('me').hidden=false;setTimeout(()=>{if(me==camT)camOff()},3500)}
+ paint()};
+// screens
+const ic=d=>`<svg viewBox="0 0 32 32" width="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`,MI='<path d="M16 4a4 4 0 0 1 4 4v7a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4zM7 15a9 9 0 0 0 18 0M16 24v4"/>',HS='<path fill="currentColor" d="M4 19q12-11 24 0l-2 5-6-2v-4q-4-1-8 0v4l-6 2z"/>';
+const IC={cam:ic('<path d="M4 9h16v14H4zM20 14l8-5v14l-8-5"/>'),mic:ic(MI),off:ic(MI+'<path d="M5 5l22 22" stroke="#d8113f"/>'),end:ic(HS),call:ic('<path fill="currentColor" d="M7 4l5 1 2 6-3 3q2 5 7 7l3-3 6 2 1 5q-2 4-6 3Q7 24 4 10q0-4 3-6z"/>'),del:ic('<path d="M11 7h17v18H11L3 16zM15 12l8 8M23 12l-8 8"/>'),dice:ic('<rect x="5" y="5" width="22" height="22" rx="5"/><path d="M11 11h.1M21 11h.1M16 16h.1M11 21h.1M21 21h.1"/>')};
+const fmt=n=>n.length>3?n.slice(0,3)+'-'+n.slice(3):n;
+const paint=()=>{$('cam')?.setAttribute('aria-pressed',camOn);if(mode!='call')return;const m=$('mic');if(!m)return;
+ const tap=dict&&!denied&&!hearing&&!muted;m.className=hearing&&!muted&&!cur.busy?'on':'';m.setAttribute('aria-pressed',muted);
+ m.innerHTML=(muted?IC.off:IC.mic)+`<span>${muted?'Unmute':tap?'Tap to talk':'Mute'}</span>`;
+ $('typ').hidden=!!dict&&!denied;$('stat').textContent=!cur.on?'Ringing':muted?'You are on mute':speaking?'Talking':cur.busy?'Thinking':hearing?'Your turn, just talk':dict&&!denied?'Tap the microphone':'Your turn'};
+const number=()=>{if($('num')){$('num').textContent=fmt(num);$('num').hidden=!num;$('title').hidden=!!num}};
+const dial=()=>{mode='dial';cur=null;num='';document.body.className='';$('view').className='';
+ $('view').innerHTML='<h1 id="title">Call a random person</h1><div class="big" id="num"></div><div id="hint">Type a number and press Call</div>';
+ $('low').innerHTML=`<div class="g3" id="keys">${[...'123456789*0#'].map(d=>`<button data-d="${d}">${d}</button>`).join('')}</div><div class="g4"><button id="del">${IC.del}Delete</button><button id="lucky">${IC.dice}Random</button><button id="cam">${IC.cam}Camera</button><button class="go" id="call">${IC.call}Call</button></div>`;number();paint()};
+const press=d=>{if(mode!='dial')return;au();key(d);if(num.length<12)num+=d;number()};
+const hang=()=>{T++;cur?.ab?.abort();cur=null;mode='dial';endSay?.();SY?.cancel();unlisten();muted=false;camOff();beep(480,.18,'square',.05);beep(480,.18,'square',.05,.28);dial()};
+const EMG={n:'Game',vi:0,p:1,r:1};
+const call=async()=>{if(!num)return void($('hint').textContent='Type a number first');
+ mode='call';muted=false;buf=part=sent='';line='';
+ const ready=listen();au(); // the microphone must start straight from this press
+ if(SY){const u=new SpeechSynthesisUtterance(' ');u.volume=0;SY.cancel();SY.speak(u)}
+ const n=num,me=++T,c=person(n),old=H[n],h=H[n]??=[],k=cur={c,h,busy:true,on:false,idle:0,nudge:0,lang:'en'};
+ document.body.className='incall';
+ $('view').innerHTML=`<div id="pic"><div class="ring" id="rg" style="position:absolute;inset:120px 90px">${IC.call}</div></div><div id="who"><b></b><span id="stat" aria-live="polite"></span></div><div id="cap"></div>`;$('who').firstChild.textContent=fmt(n);
+ $('low').innerHTML=`<form id="typ" hidden><input id="say" autocomplete="off" aria-label="Type to talk" placeholder="Type to talk"><button>Send</button></form><div class="g3" id="ctl"><button id="cam">${IC.cam}<span>Camera</span></button><button id="mic"></button><button id="hang">${IC.end}<span>End call</span></button></div>`;paint();showCap();
+ if(/^(112|911|999|000)$/.test(n)){capOn??=true;await say('This is only a game. For a real emergency, use a real phone.',EMG);if(cur==k)hang();return}
+ ringS();const ri=setInterval(()=>cur==k&&!k.on?ringS():clearInterval(ri),2200);
+ const first=think(k,old?.length?'(The same caller rings you again. Answer the phone and remember them.)':'(The phone rings and you pick it up. Say hello and start with something random.)',true);
+ const [r]=await Promise.all([first,Promise.race([ready,wait(30000)]),wait(2600)]);if(me!=T||cur!=k)return;
+ clearInterval(ri);k.on=true;beep(300,.05,'square');$('pic').innerHTML=face(c);$('pic').firstChild.setAttribute('preserveAspectRatio','xMidYMid slice');$('who').firstChild.textContent=c.n;
+ speak(k,r);paint()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d)return press(b.dataset.d);
+ switch(b.id){case'call':call();break;case'hang':hang();break;case'cam':camGo();break;
+ case'del':num=num.slice(0,-1);number();break;
+ case'lucky':au();num='555'+(1000+Math.random()*9000|0);[...num].forEach((x,i)=>setTimeout(()=>key(x),i*60));number();break;
+ case'mic':if(muted){muted=false;listen()}else if(dict&&!denied&&!hearing)listen();else{muted=true;unlisten()}paint();break;
+ case'capb':capOn=!caps();try{localStorage.randomcallsCap=capOn}catch{}showCap()}});
+document.addEventListener('submit',e=>{e.preventDefault();const t=$('say').value.trim();if(!t||!cur?.on||cur.busy||muted)return;$('say').value='';heard(t)});
+addEventListener('keydown',e=>{if(mode!='dial'||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[0-9*#]$/.test(e.key))press(e.key);else if(e.key=='Backspace'){num=num.slice(0,-1);number()}else if(e.key=='Enter'&&(document.activeElement==document.body||document.activeElement.closest('#keys,#lucky'))){e.preventDefault();call()}});
+addEventListener('pagehide',()=>{stream?.getTracks().forEach(t=>t.stop());SY?.cancel()});
+dial();showCap();
+use('dictation').then(d=>{if(d){dict=d;wire();paint()}});use('sample').then(s=>{brain=s});
+}
+</script><style>
+.ag{display:flex;gap:8px 10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ag[hidden]{display:none!important}
+.ag a{display:grid;place-items:center;min-height:42px;padding:0 13px;border:2px solid currentColor;border-radius:12px;color:inherit;background:none;text-decoration:none;font:800 14px/1 system-ui,sans-serif;touch-action:manipulation}
+.ag a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ag [data-langs] button{min-height:38px!important;min-width:0!important;width:auto!important;height:auto!important;padding:0 11px!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;font:800 14px/1 system-ui,sans-serif!important;color:inherit!important}
+.ag [data-langs] button[aria-pressed=true]{background:rgba(10,22,64,.86)!important;color:#fff!important}
+#capb{margin-top:26px}@media(max-width:600px){main{padding-top:46px;padding-bottom:16px}#phone{padding:14px}#screen{height:min(270px,31vh)}.incall #screen{height:min(480px,58vh)}#low{margin-top:12px;gap:8px}.g3 button{height:48px}.g4 button{height:58px}#ctl button{height:64px}}@media(orientation:landscape) and (max-height:480px){main{max-width:660px;padding:12px 16px}#phone::before{display:none}#phone{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;border-radius:30px}#phone #screen,.incall #screen{height:284px}#low{margin:0}.g3 button{height:46px}.g4 button{height:54px;font-size:12px}.incall #me{width:72px;height:92px}#capb{margin-top:16px}}
+</style>
+</body></html>

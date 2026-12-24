@@ -165,6 +165,7 @@ A free 3D Christmas game. Walk around a snowy city, earn coins, buy gifts, then 
 - Works on computers and on phones and tablets, in English and Spanish
 - `santanight/index.html` is the whole game; `santanight/lib/three.min.js` is three.js r128 (MIT)
 - Records and progress are saved only on your device. The keys start with `santanight-` or `santanight`
+- `santanight/a/`: real materials, models and people from Poly Haven, MakeHuman and OpenGameArt (CC0), and a car by Eric Chadwick (CC BY 4.0)
 - `santanight/fonts/`: free fonts (SIL Open Font License)
 
 ## Christmas Ski
@@ -466,3 +467,124 @@ A free funny life game. Every day you wake up as somebody else and do their job,
 - `dayofalife/index.html` is the whole game; plain HTML and JavaScript, no libraries
 - Records and progress are saved only on your device. The keys start with `dayofalife-` or `dayofalife`
 - `dayofalife/fonts/`: free fonts (SIL Open Font License)
+
+## Dragon Storm
+
+![Dragon Storm](dragonstorm/cover.jpg)
+
+A free 3D flying game. Fly a young dragon, breathe fire, collect gems to grow and beat the giant bosses of four worlds.
+
+- Works on computers and on phones and tablets, in English and Spanish
+- `dragonstorm/index.html` is the page; `dragonstorm/lib/three.min.js` is three.js r128 (MIT)
+- Records and progress are saved only on your device. The keys start with `dragonstorm`
+- `dragonstorm/fonts/`: free fonts (SIL Open Font License)
+
+## Snowball to the Moon
+
+![Snowball to the Moon](snowball/cover.jpg)
+
+A free 3D rolling game. Roll down the mountain, swallow penguins, cabins and castles, get bigger and eat the moon!
+
+- Works on computers and on phones and tablets, in English and Spanish
+- `snowball/index.html` is the page; `snowball/lib/three.min.js` is three.js r128 (MIT)
+- Records and progress are saved only on your device. The keys start with `snowball`
+- `snowball/fonts/`: free fonts (SIL Open Font License)
+
+## Game Mash
+
+![Game Mash](gamemash/cover.jpg)
+
+A free 3D flying game that mixes all our games into one. Fly on a giant controller through 49 worlds and make friends with 49 giant bosses.
+
+- Works on computers and on phones and tablets, in English and Spanish
+- `gamemash/index.html` is the page; the game is in `game.js`, `games.js`, `models.js`, `atlas.js` and `audio.js`; `gamemash/lib/` is three.js r128 (MIT)
+- Records and progress are saved only on your device. The keys start with `gamemash`
+- `gamemash/fonts/`: free fonts (SIL Open Font License)
+
+## Piano Cat
+
+![Piano Cat](pianocat/cover.jpg)
+
+A free piano game. Play 13 famous songs with a singing cat, earn coins and unlock eight pianos.
+
+- Works on computers and on phones and tablets, in English and Spanish
+- `pianocat/index.html` is the page; plain HTML and JavaScript, no libraries
+- Records and progress are saved only on your device. The keys start with `pianocat`
+- `pianocat/fonts/`: free fonts (SIL Open Font License)
+
+## Random Calls
+
+![Random Calls](randomcalls/cover.jpg)
+
+A free pretend phone. Type any number and a funny made-up person answers. Everybody who answers is a robot, and nothing you write leaves your device.
+
+- Works on computers and on phones and tablets, in English and Spanish
+- `randomcalls/index.html` is the page; everybody who answers is made by the game. The camera picture stays on your device
+- Records and progress are saved only on your device. The keys start with `randomcalls`
+- `randomcalls/fonts/`: free fonts (SIL Open Font License)
+
+## Badger Humbug
+
+![Badger Humbug](badgerhumbug/cover.jpg)
+
+A free sneaking game. You are a grumpy badger. Wreck the Christmas decorations, dig under the snow and run from the hugs!
+
+- Works on computers and on phones and tablets, in English and Spanish
+- `badgerhumbug/index.html` is the page; plain HTML and JavaScript, no libraries
+- Records and progress are saved only on your device. The keys start with `badgerhumbug`
+- `badgerhumbug/fonts/`: free fonts (SIL Open Font License)
+
+## Pupis Shit
+
+![Pupis Shit](pupis/cover.jpg)
+
+A free 3D scary and silly game for one or two players. Shoot a plunger, find the batteries and escape from a giant poop toy with teeth. Loud scares!
+
+- Works on computers and on phones and tablets, in English and Spanish
+- `pupis/index.html` is the page; `pupis/lib/` has three.js r128 and PeerJS (MIT). Two players join with a code
+- Records and progress are saved only on your device. The keys start with `pupis`
+- `pupis/fonts/`: free fonts (SIL Open Font License)
+
+## Sleepover at Cam's
+
+![Sleepover at Cam's](sleepover/cover.jpg)
+
+A free 3D scary story for one or two players. Something took your friend Cam. Search the dark house for five nights. Very loud scares!
+
+- Works on computers and on phones and tablets, in English and Spanish
+- `sleepover/index.html` is the page; `sleepover/lib/` has three.js r147 and PeerJS (MIT). Two players join with a code
+- Records and progress are saved only on your device. The keys start with `sleepover`
+- `sleepover/fonts/`: free fonts (SIL Open Font License)
+
+## Clean Your Room!
+
+![Clean Your Room!](cleanyourroom/cover.jpg)
+
+A free race against time. Pick up the toys, clothes, books and rubbish before Mum opens the door with her frying pan!
+
+- Works on computers and on phones and tablets, in English and Spanish
+- `cleanyourroom/index.html` is the page; plain HTML and JavaScript, no libraries
+- Records and progress are saved only on your device. The keys start with `cleanyourroom`
+- `cleanyourroom/fonts/`: free fonts (SIL Open Font License)
+
+## The Tall One
+
+![The Tall One](tallone/cover.jpg)
+
+A free 3D hide and seek game in a dark old house. Find the keys, hide in the wardrobes and do not move when he looks. Loud scares!
+
+- Works on computers and on phones and tablets, in English and Spanish
+- `tallone/index.html` is the page; `tallone/lib/three.min.js` is three.js r128 (MIT)
+- Records and progress are saved only on your device. The keys start with `tallone`
+- `tallone/fonts/`: free fonts (SIL Open Font License)
+
+## Piano Party
+
+![Piano Party](pianoparty/cover.jpg)
+
+A free piano game. Coloured notes fall and you play them. Four songs, three levels and free play.
+
+- Works on computers and on phones and tablets, in English and Spanish
+- `pianoparty/index.html` is the page; plain HTML and JavaScript, no libraries
+- Records and progress are saved only on your device. The keys start with `pianoparty`
+- `pianoparty/fonts/`: free fonts (SIL Open Font License)

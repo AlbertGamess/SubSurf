@@ -33,6 +33,8 @@ The owner is young. Use short, simple sentences and explain new words. Say what 
 
 Game names are in English, also when the page is in Spanish. Four games had a Spanish name before. The old folders (`chispatv`, `islabrasa`, `ultimamarea`, `vacas`) only send people to the new ones, and the games still save with the old key names: do not change them.
 
+"Sleepover at Cam's" always uses the name Cam on the website, also when a new version comes from Claude.
+
 ## Safety
 
 - No real names, photos, ages, schools or addresses of anybody. Nicknames only.
@@ -43,6 +45,6 @@ Game names are in English, also when the page is in Spanish. Four games had a Sp
 ## SubSurf
 
 - `subsurf/index.html` is the whole game: three.js r128, plain JavaScript. Its keys start with `subsurf`.
-- `subsurf/lib/party.js` makes live parties: PeerJS, a six-character code, one player's page is the host, up to six players. Other games can use a copy of it.
+- `subsurf/lib/party.js` makes live parties: PeerJS, a six-character code, one player's page is the host, up to six players. Other games can use a copy of it: Floating Islands, Pupis Shit and Sleepover at Cam's do (`lib/duo.js` makes the buttons).
 - Progress can be moved between devices with the code in Profile, Move my game. Keep the names of the saved fields, or old saves break.
 - An older version lives in Claude as an artifact called SubSurf. The two are separate; the website is the main one.

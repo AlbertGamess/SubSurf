@@ -36,6 +36,17 @@ You are a very hungry frog. Eat every mosquito!¦Eres una rana con mucha hambre.
 Build a raft, scare the sharks and sail home.¦Construye una balsa, espanta tiburones y vuelve a casa.
 Clear every room, find bigger guns and beat the Oni King.¦Limpia cada sala, busca armas mejores y vence al Rey Oni.
 Every day you wake up as somebody else.¦Cada día te despiertas siendo otra persona.
+Fly a young dragon, breathe fire and beat four giant bosses.¦Vuela con un dragón joven, echa fuego y vence a cuatro jefes gigantes.
+Roll down the mountain, swallow everything and eat the moon!¦Rueda montaña abajo, trágatelo todo ¡y cómete la Luna!
+49 games in one! Fly through all of them and beat the giant bosses.¦¡49 juegos en uno! Vuela por todos y vence a los jefes gigantes.
+Play famous songs on the piano with a cat that sings.¦Toca canciones famosas al piano con un gato que canta.
+A pretend phone. Type any number and a funny robot person answers!¦Un teléfono de mentira. ¡Marca un número y te contesta un robot muy gracioso!
+You are a grumpy badger. Wreck Christmas and run from the hugs!¦Eres un tejón gruñón. ¡Arruina la Navidad y huye de los abrazos!
+Escape from a giant poop toy with teeth, alone or with a friend. Scary!¦Escapa de un peluche gigante de caca con dientes, solo o con un amigo. ¡Da miedo!
+Search a dark house for five nights, alone or with a friend. Very scary!¦Busca en una casa a oscuras durante cinco noches, solo o con un amigo. ¡Da mucho miedo!
+Tidy up before Mum opens the door with her frying pan!¦¡Ordena tu cuarto antes de que mamá abra la puerta con la sartén!
+Find the keys and hide from him in a dark old house. Scary!¦Busca las llaves y escóndete de él en una casa vieja y oscura. ¡Da miedo!
+Coloured notes fall. Hit the right keys at the right time!¦Caen notas de colores. ¡Toca la tecla buena a tiempo!
 All games¦Todos los juegos
 Close¦Cerrar
 Next game¦Próximo juego

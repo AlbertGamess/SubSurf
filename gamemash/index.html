@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Game Mash</title>
+<script src="play.js"></script>
+<script src="lang.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="Game Mash: a free 3D flying game that mixes all our games into one. Fly on a giant controller through 49 worlds and make friends with 49 giant bosses. Plays in your browser, no account needed.">
+<meta property="og:title" content="Game Mash"><meta property="og:description" content="49 games in one! Beat all the giant bosses."><meta property="og:image" content="https://albertgames.com/gamemash/cover.jpg">
+<meta name="theme-color" content="#8a3f9e"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:"Bowlby One";font-weight:400;src:url(fonts/bowlby-one.woff2) format("woff2");font-display:swap}
+</style>
+<style>
+:root{color-scheme:dark;--ink:#2a0f3a;--cream:#fff4e2;--red:#e8344a;--sun:#ffd23f;
+--l:max(14px,env(safe-area-inset-left,0px));--r:max(14px,env(safe-area-inset-right,0px));--t:max(12px,env(safe-area-inset-top,0px));--b:max(16px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#8a3f9e;color:var(--cream);font:18px/1.2 "Bowlby One","Arial Black",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" aria-label="Game Mash"></canvas>
+<style>
+#fx{position:fixed;inset:0;pointer-events:none;opacity:0;background:#fff}
+#hurt{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 130px 40px #ff1838}
+#home{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:calc(var(--t) + 52px) var(--r) calc(var(--b) + 6px) var(--l);pointer-events:none}
+#home>*{pointer-events:auto}
+h1{margin:0;font-size:clamp(52px,min(17vw,19vh),150px);line-height:.84;font-weight:400;color:var(--sun);-webkit-text-stroke:clamp(8px,1.6vw,16px) var(--ink);paint-order:stroke fill;transform:rotate(-4deg);pointer-events:none!important;filter:drop-shadow(0 7px 0 #2a0f3a)}
+h1 span{display:block}@media (min-aspect-ratio:1/1){h1{font-size:clamp(40px,min(9.4vw,20vh),130px)}h1 span{display:inline}h1 span+span{margin-left:.28em}#home{padding-top:calc(var(--t) + 22px)}}h1 span+span{color:#fff}
+#bot{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+#tag{margin:0;font-size:clamp(16px,4.4vw,24px);-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+.play{background:var(--red);color:#fff;font-size:30px;min-height:70px;padding:8px 40px 12px;border-radius:24px;border:5px solid var(--ink);box-shadow:inset 0 -9px 0 #a81a34,0 7px 0 var(--ink);display:flex;align-items:center;gap:14px}
+.play:active{transform:translateY(5px);box-shadow:inset 0 -5px 0 #a81a34,0 2px 0 var(--ink)}
+.play svg{width:32px;height:32px}
+#go .f{width:52px;height:52px;border-radius:50%;background-color:#ffb04a;border:3px solid var(--ink);flex:none}
+.f{display:block;width:100%;height:100%;background-image:var(--faces);background-size:700% 700%}
+#alb{display:flex;align-items:center;gap:10px;background:var(--ink);border-radius:18px;min-height:52px;padding:6px 20px;font-size:20px}#alb svg{width:28px;height:28px}
+.top{position:fixed;top:var(--t);right:var(--r);display:flex;gap:8px;z-index:5}
+.ic{width:46px;height:46px;border-radius:16px;background:var(--ink);display:grid;place-items:center;font-size:15px}
+.ic svg{width:26px;height:26px}
+#hud{position:fixed;inset:0;pointer-events:none}
+#left{position:absolute;top:var(--t);left:var(--l)}
+#hearts{display:flex;gap:2px}#hearts svg{width:30px;height:30px;stroke:var(--ink);stroke-width:2.4;fill:var(--red)}#hearts .off{fill:#2a0f3a88}
+#sc{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:22px;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}#sc svg{width:26px;height:26px}
+#boss{position:absolute;top:calc(var(--t) + 66px);left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 40px));display:flex;align-items:center}
+#bimg{overflow:hidden;width:58px;height:58px;border-radius:50%;background:#ff9a4a;border:4px solid var(--ink);margin-right:-12px;z-index:1;flex:none}
+#bar{flex:1;height:24px;border:4px solid var(--ink);border-radius:12px;background:#2a0f3acc;overflow:hidden}#bar i{display:block;height:100%;width:100%;background:linear-gradient(#ff7a4a 45%,#e8344a 46%)}
+@media (min-width:760px){#boss{top:var(--t)}}
+#sup{position:absolute;right:calc(var(--r) + 4px);bottom:calc(var(--b) + 8px);width:96px;height:96px;border-radius:50%;pointer-events:auto;touch-action:none;background:conic-gradient(var(--sun) calc(var(--p,0)*360deg),#2a0f3acc 0);display:grid;place-items:center;border:4px solid var(--ink)}
+#sup b{width:70px;height:70px;border-radius:50%;background:#5a2a78;display:grid;place-items:center;overflow:hidden}#sup .f,#sup svg{width:70px;height:70px}#sup svg{padding:12px}
+#sup:not(.ok) b{filter:grayscale(.8) brightness(.7)}
+#sup.ok{animation:pl .5s infinite alternate}#sup.ok b{background:var(--red)}
+@keyframes pl{to{transform:scale(1.13)}}
+#big{position:absolute;left:0;right:0;top:21%;text-align:center;font-size:clamp(32px,9vw,76px);line-height:1;padding:0 16px;-webkit-text-stroke:clamp(8px,1.4vw,14px) var(--ink);paint-order:stroke fill;opacity:0}
+#big.go{animation:bg 2.2s both}@keyframes bg{0%{opacity:0;transform:scale(2.4) rotate(-9deg)}14%,75%{opacity:1;transform:scale(1) rotate(-3deg)}100%{opacity:0;transform:scale(.7)}}
+#tip{position:absolute;left:50%;bottom:24%;width:190px;margin-left:-95px;text-align:center;opacity:0;transition:opacity .4s}#tip.on{opacity:1}
+#tip svg{width:80px;height:80px;margin:0 auto;animation:hd 1.6s ease-in-out infinite}@keyframes hd{0%,100%{transform:translateX(-56px)}50%{transform:translateX(56px)}}
+#tip span{-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+#end{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;padding:20px 16px calc(var(--b) + 5vh);text-align:center;pointer-events:none}
+#end>*{pointer-events:auto}#end h2{margin:0 0 auto;padding-top:calc(var(--t) + 54px);font-weight:400;font-size:clamp(46px,13vw,110px);line-height:.9;color:var(--sun);-webkit-text-stroke:clamp(8px,1.6vw,16px) var(--ink);paint-order:stroke fill;transform:rotate(-3deg);pointer-events:none}
+#end .alt{background:var(--ink);border-radius:16px;min-height:48px;padding:6px 24px}
+</style>
+<div id="fx"></div><div id="hurt"></div>
+<div id="hud" hidden>
+ <div id="left"><div id="hearts"></div><div id="sc"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.9L18.2 21 12 17.5 5.8 21l1.4-6.7L2 9.4l7-.8z" fill="#ffd23f" stroke="#2a0f3a" stroke-width="2"/></svg><span id="pts">0</span></div></div>
+ <div id="boss" hidden><span id="bimg"></span><div id="bar"><i></i></div></div>
+ <div id="big"></div>
+ <div id="tip"><svg viewBox="0 0 48 48"><path d="M18 43c-5-5-9-11-11-15-1.5-3 2-5 4.5-2.5L16 30V9c0-4 6-4 6 0v12c1-2 5-2 6 1 2-2 5-1 5.5 1.5C36 22 39 23.5 39 27c0 7-1 11-4 16z" fill="#fff4e2" stroke="#2a0f3a" stroke-width="3" stroke-linejoin="round"/></svg><span id="tipT"></span></div>
+ <button id="sup" aria-label="Super"><b id="supI"></b></button>
+</div>
+<div id="home"><div class="ag agt"><a href="../">All games</a><div data-langs></div></div><h1><span>GAME</span><span>MASH</span></h1>
+ <div id="bot"><p id="tag">49 games in one!</p><button class="play" id="go"><span id="nxt"></span><span id="goT">Play</span></button><button id="alb" aria-label="Album"><svg viewBox="0 0 24 24" fill="#ffd23f"><path d="M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM14 14h8v8h-8z"/></svg><span id="cnt"></span></button></div></div>
+<style>
+#album{position:fixed;inset:0;z-index:6;background:#5a2a78;display:flex;flex-direction:column}
+#album header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:var(--t) var(--r) 10px var(--l);font-size:24px;color:var(--sun)}
+#grid{flex:1;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:14px 10px;align-content:start;padding:8px var(--r) calc(var(--b) + 20px) var(--l)}
+#grid button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;line-height:1.1;touch-action:pan-y;position:relative}
+#grid b{display:block;width:min(100%,104px);aspect-ratio:1;border-radius:24px;overflow:hidden;border:4px solid var(--ink);background:#8a5ab8}
+#grid .got b{background:#ff9a4a;border-color:var(--sun)}
+#grid .got::after{content:"";position:absolute;right:0;top:-6px;width:34px;height:34px;background:var(--sun);clip-path:polygon(50% 0,63% 34%,100% 37%,71% 60%,81% 97%,50% 76%,19% 97%,29% 60%,0 37%,37% 34%)}
+</style>
+<div id="album" hidden><header><span id="albT"></span><button class="ic" id="albX" aria-label="Close"><svg viewBox="0 0 24 24" stroke="#fff4e2" stroke-width="4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header><div id="grid"></div></div>
+<div id="end" hidden><h2 id="endT"></h2><button class="play" id="again"><span id="agT"></span></button><button class="alt" id="menu"></button></div>
+<div class="top"><button class="ic" id="lang" hidden></button><button class="ic" id="snd" aria-label="Sound"></button><button class="ic" id="pause" aria-label="Pause" hidden><svg viewBox="0 0 24 24" fill="#fff4e2"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button></div>
+<script>
+/* keeps the game you are playing, so a reload does not lose it */
+window.agHot=(function(){var K='gamemash-run',f=null,d;try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&Date.now()-o.t<864e5)d=o.d}catch(e){}
+function save(){if(f)try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d:f()}))}catch(e){}}
+addEventListener('pagehide',save);document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
+return{data:d,snapshot:function(x){f=x},ready:function(b){b(d||{})}}})();
+</script>
+<script src="lib/three.min.js"></script>
+<script src="lib/EffectComposer.js"></script>
+<script src="lib/CopyShader.js"></script>
+<script src="lib/LuminosityHighPassShader.js"></script>
+<script src="lib/RenderPass.js"></script>
+<script src="lib/ShaderPass.js"></script>
+<script src="lib/UnrealBloomPass.js"></script>
+<script src="models.js"></script><script src="games.js"></script><script src="atlas.js"></script><script src="audio.js"></script><script src="game.js"></script>
+<style>
+.ag{display:flex;gap:8px 10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ag[hidden]{display:none!important}
+.ag a{display:grid;place-items:center;min-height:42px;padding:0 13px;border:2px solid currentColor;border-radius:12px;color:inherit;background:none;text-decoration:none;font:800 14px/1 system-ui,sans-serif;touch-action:manipulation}
+.ag a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ag [data-langs] button{min-height:38px!important;min-width:0!important;width:auto!important;height:auto!important;padding:0 11px!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;font:800 14px/1 system-ui,sans-serif!important;color:inherit!important}
+.ag [data-langs] button[aria-pressed=true]{background:rgba(10,22,64,.86)!important;color:#fff!important}
+.agt{position:absolute;margin:0;z-index:4;justify-content:flex-start;gap:8px;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 12px)}#home>.ag a,#home>.ag [data-langs]{background:#2a0f3a}@media(max-width:360px){.agt a{padding:0 9px}}@media(orientation:landscape) and (max-height:480px){#home{padding-top:calc(var(--t) + 52px)}h1{font-size:44px}#bot{gap:8px}.play{min-height:58px;font-size:24px}}
+</style>
+</body></html>
