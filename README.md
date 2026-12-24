@@ -34,3 +34,14 @@ You are the naughty cat. Smash the house, the city, Japan and Mars, and don't ge
 - `badkitty/index.html` is the whole game: plain HTML and JavaScript, no libraries
 - Your best score is saved only on the device you play on (`badkitty-best`)
 - `badkitty/fonts/`: Lilita One and Nunito (SIL Open Font License)
+
+## Mom's house
+
+![Mom's house](momshouse/cover.jpg)
+
+A slightly scary 3D escape game. Find keys, notes and tools, hide in the wardrobes and open the front door before Mom catches you with her slipper.
+
+- Works on computers (keyboard and mouse) and on phones and tablets
+- `momshouse/index.html` is the whole game; `momshouse/lib/three.min.js` is three.js r128 (MIT)
+- Best times, settings and the game you are playing are saved only on your device. The keys start with `momshouse-`
+- `momshouse/fonts/`: Londrina Solid and Nunito (SIL Open Font License)

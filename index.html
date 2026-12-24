@@ -72,6 +72,7 @@ nav button[aria-current=true]{background:#fff;color:var(--ink)}
 <main>
 <!-- One block like this for every game, in the order you want.
      data-sky: background colour. data-name: colour of the big name. data-planet: planet colour.
+     data-letters: a bigger number makes a long name smaller, so it fits.
      data-world: which 3D planet to build. Leave it out and the game gets a planet with its cover on a big screen. -->
 <article class="world" data-world="rails" data-label="SubSurf" data-sky="#1d4dff" data-name="#ffd23c">
 <h2><span>Sub</span><span>Surf</span></h2>
@@ -89,6 +90,14 @@ nav button[aria-current=true]{background:#fff;color:var(--ink)}
 <a class="game play" href="badkitty/">Play</a>
 </div>
 </article>
+<article class="world" data-world="mom" data-label="Mom's house" data-letters="12.6" data-sky="#33185c" data-name="#ff5d50">
+<h2><span>Mom's</span> <span>house</span></h2>
+<div class="info">
+<img class="cover" src="momshouse/cover.jpg" alt="A giant angry mom in a dark hallway, holding up her slipper" width="1200" height="630" loading="lazy">
+<p>Get out before Mom catches you with her slipper! A little scary.</p>
+<a class="game play" href="momshouse/">Play</a>
+</div>
+</article>
 <article class="world" data-world="building" data-label="Next game" data-sky="#ff4f38" data-name="#ffe9c9">
 <h2><span>Next</span> <span>game</span></h2>
 <div class="info"><p>We are still building this planet. Come back soon and see what lands here!</p></div>
@@ -104,7 +113,7 @@ nav button[aria-current=true]{background:#fff;color:var(--ink)}
 var cards=[].slice.call(document.querySelectorAll('.world')),nav=document.querySelector('nav'),stage=document.getElementById('stage');
 var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,now=0,shift=0,diving=0;
 cards.forEach(function(c,i){
-  c.style.setProperty('--letters',Math.max(6,c.dataset.label.length));
+  c.style.setProperty('--letters',c.dataset.letters||Math.max(6,c.dataset.label.length));
   var b=document.createElement('button');b.type='button';b.textContent=c.dataset.label;b.onclick=function(){go(i)};nav.appendChild(b);
 });
 function go(i){
@@ -308,6 +317,61 @@ function kitty(){
   };
   return w}
 
+// ---- Mom's house: a planet of dark rooms, and Mom running after you with her slipper
+function mom(){
+  var w=new THREE.Group(),roll=new THREE.Group(),i,o,Q=Math.PI/2;w.add(roll);
+  ['#4b3388','#b3842a','#2d5796','#8e2d44'].forEach(function(c,k){var g=new THREE.SphereGeometry(R,20,56,k*Q,Q);g.rotateZ(-Q);mesh(g,mat(c,.7),roll)});
+  [[.92,'#e0b040'],[.8,'#a3262f']].forEach(function(q,k){var p=mesh(new THREE.CylinderGeometry(R+.012+k*.008,R+.012+k*.008,q[0],96,1,true),mat(q[1],.9),roll);p.rotation.z=Q});
+  var wood=mat('#7d4a2c',.6),dark=mat('#4a2a1a',.6),pale=mat('#d2ad7c',.6),brass=mat('#f0be48',.25),blk=mat('#120d18',.5),wht=mat('#f3ecdf',.6),hops=[],eyes=[];
+  function G(){return new THREE.Group()}
+  function wardrobe(peek){var g=G();box(.5,.86,.34,wood,g,0,.43,0);box(.56,.06,.4,dark,g,0,.88,0);
+    if(peek){box(.36,.7,.02,blk,g,0,.44,.17);box(.17,.72,.02,dark,g,-.24,.44,.25).rotation.y=-1.1;box(.17,.72,.02,dark,g,.24,.44,.25).rotation.y=1.1;[-.06,.06].forEach(function(x){eyes.push(ball(.036,mat('#fff6c8',.3,1),g,x,.46,.18))})}
+    else [-.12,.12].forEach(function(x){box(.21,.72,.02,dark,g,x,.44,.175);ball(.02,brass,g,x*.25,.44,.195)});return g}
+  function lamp(){var g=G();tube(.09,.11,.04,blk,g,0,.02,0);tube(.018,.018,.6,blk,g,0,.32,0);tube(.09,.18,.2,mat('#ffc766',.5,1),g,0,.68,0);return g}
+  function bed(c){var g=G();box(.5,.16,.76,wood,g,0,.12,0);box(.46,.1,.72,wht,g,0,.23,0);box(.5,.1,.46,mat(c,.8),g,0,.26,.13);box(.52,.46,.06,dark,g,0,.25,-.38);box(.32,.08,.16,wht,g,0,.31,-.25);return g}
+  function clock(){var g=G();box(.24,.84,.2,dark,g,0,.42,0);box(.3,.28,.24,wood,g,0,.86,0);var f=tube(.1,.1,.02,wht,g,0,.86,.125);f.rotation.x=Q;box(.015,.08,.01,blk,g,0,.89,.14);box(.06,.015,.01,blk,g,.025,.86,.14);box(.13,.4,.01,blk,g,0,.42,.102);ball(.04,brass,g,0,.33,.11);return g}
+  function fridge(){var g=G();box(.42,.84,.38,wht,g,0,.42,0);box(.43,.015,.39,blk,g,0,.55,0);box(.02,.16,.03,blk,g,-.15,.68,.2);box(.02,.2,.03,blk,g,-.15,.38,.2);return g}
+  function sofa(c){var g=G(),m=mat(c,.8);box(.8,.2,.36,m,g,0,.14,0);box(.8,.38,.12,m,g,0,.3,-.18);[-.4,.4].forEach(function(x){box(.11,.3,.38,m,g,x,.2,0)});return g}
+  function door(){var g=G();box(.52,.9,.08,dark,g,0,.45,0);box(.42,.82,.1,mat('#c23a34',.4),g,0,.41,0);[.22,.6].forEach(function(y){box(.3,.24,.12,mat('#8f2724',.5),g,0,y,0)});ball(.03,brass,g,.15,.42,.07);return g}
+  function plant(){var g=G();tube(.12,.08,.18,mat('#b8623c',.7),g,0,.09,0);for(var j=0;j<7;j++){var l=ball(.06,mat('#3f9150',.7),g,Math.cos(j*2.4)*.09,.32+j%3*.06,Math.sin(j*2.4)*.09);l.scale.set(.6,2.3,.4);l.rotation.set(Math.sin(j*2.4)*.5,0,-Math.cos(j*2.4)*.5)}return g}
+  [[bed('#d3587a'),0,.25,.62],[wardrobe(1),0,.62,.6],[lamp(),0,.45,-.52],[wardrobe(),0,.75,-.62],[plant(),0,.1,-.6],[clock(),0,.95,.55],[bed('#4aa3b8'),0,.42,-.98],
+   [fridge(),1,.2,-.58],[lamp(),1,.3,.52],[wardrobe(1),1,.55,-.6],[plant(),1,.58,.56],[door(),1,.85,.6],[fridge(),1,.6,.98],[clock(),1,.85,-.95],
+   [sofa('#d0654a'),2,.22,.66],[lamp(),2,.15,-.52],[clock(),2,.48,-.58],[wardrobe(1),2,.65,.6],[sofa('#3f9a8c'),2,.8,-.66],[plant(),2,.4,1.02],
+   [door(),3,.2,-.6],[wardrobe(1),3,.35,.6],[lamp(),3,.62,.52],[wardrobe(),3,.62,-.62],[plant(),3,.88,-.55],[clock(),3,.9,.62],[lamp(),3,.4,-1]
+  ].forEach(function(p,k){var h=G();put(h,(p[1]+p[2])*Q,p[3],-.03);h.add(p[0]);p[0].scale.setScalar(p[4]||1);roll.add(h);hops.push({o:p[0],p:k*1.7})});
+  // Mom, the same as in the game
+  var m=new THREE.Group(),b=new THREE.Group();w.add(m);m.add(b);m.scale.setScalar(.6);
+  var skin=mat('#e9ab8a',.6),green=mat('#5fa03c',.7),hair=mat('#4c3350',.7),pink=mat('#ff4f9a',.4),puff=mat('#ffb0d0',.8),apr=mat('#fff1dc',.8);
+  var dg=mesh(new THREE.LatheGeometry([[.78,.5],[.74,.7],[.62,1.2],[.6,1.45],[.68,1.75],[.62,2],[.38,2.18],[.12,2.24]].map(function(p){return new THREE.Vector2(p[0],p[1])}),28),green.clone(),b);dg.material.side=THREE.DoubleSide;
+  for(i=0;i<26;i++){var a=i*2.399,y0=.65+(i%9)*.15,rr=y0<1.3?.8-(y0-.5)*.24:.68;ball(.05,mat('#ffe06a',.6),b,Math.sin(a)*rr,y0,Math.cos(a)*rr)}
+  var am=apr.clone();am.side=THREE.DoubleSide;var ap=mesh(new THREE.CylinderGeometry(.62,.8,.95,20,1,true,-.75,1.5),am,b,0,.98,0);ap.scale.set(1.05,1,1.05);box(.5,.45,.05,apr,b,0,1.72,.69);
+  var hd=new THREE.Group();hd.position.y=2.45;b.add(hd);hd.scale.setScalar(1.2);ball(.36,skin,hd,0,0,0).scale.set(1.02,1,.95);ball(.385,hair,hd,0,.07,-.07);ball(.2,hair,hd,0,.4,-.12);
+  [-1,1].forEach(function(s){[0,1,2].forEach(function(k){tube(.07,.07,.2,pink,hd,s*.36,.16-k*.15,-.02).rotation.x=Q});ball(.105,wht,hd,s*.14,.04,.28);ball(.05,mat('#ff2a1c',.3,1),hd,s*.13,.03,.365);var e=box(.24,.06,.07,hair,hd,s*.15,.17,.34);e.rotation.z=s*.45});
+  ball(.08,mat('#d9826c',.6),hd,0,-.06,.36);box(.3,.14,.06,blk,hd,0,-.215,.3);for(i=0;i<5;i++)box(.045,.05,.04,wht,hd,-.11+i*.055,-.17,.335);
+  function arm(s){var g=new THREE.Group();g.position.set(s*.62,1.98,0);b.add(g);ball(.21,green,g,0,0,0);tube(.13,.11,.62,skin,g,s*.06,-.35,0);var f=new THREE.Group();f.position.set(s*.07,-.65,0);g.add(f);tube(.11,.09,.5,skin,f,0,-.22,0);ball(.14,skin,f,0,-.5,0);g.f=f;return g}
+  var aL=arm(1),aR=arm(-1),z=new THREE.Group();z.position.set(0,-.6,.3);z.scale.setScalar(1.35);aR.f.add(z);box(.26,.07,.8,pink,z,0,0,.15);ball(.16,puff,z,0,.08,.32).scale.set(1,.7,1.3);
+  function leg(s){var g=new THREE.Group();g.position.set(s*.27,.62,0);m.add(g);tube(.15,.12,.5,skin,g,0,-.28,0);box(.28,.14,.52,pink,g,0,-.55,.1);ball(.16,puff,g,0,-.47,.18).scale.y=.7;return g}
+  var lL=leg(1),lR=leg(-1);
+  // the kid who runs away, in pyjamas
+  var kid=new THREE.Group(),kb=new THREE.Group(),pj=mat('#39c6d6',.7),kh=mat('#6b3f22',.8),ks=mat('#ffd0ac',.6);w.add(kid);kid.add(kb);kb.scale.setScalar(1.15);
+  var bd=ball(.13,pj,kb,0,.3,0);bd.scale.set(.95,1.25,.8);ball(.15,ks,kb,0,.56,0);var hr=ball(.158,kh,kb,0,.585,-.025);hr.scale.set(1,.9,.95);
+  [-1,1].forEach(function(s){ball(.032,wht,kb,s*.055,.56,.13);ball(.017,blk,kb,s*.055,.56,.156)});ball(.035,blk,kb,0,.48,.128).scale.set(1,1.1,.4);
+  function limb(x,y,c,e,l){var g=new THREE.Group();g.position.set(x,y,0);kb.add(g);tube(.036,.036,l,c,g,0,-l/2,0);ball(.045,e,g,0,-l,.01);return g}
+  var kl=[limb(-.06,.2,pj,wht,.18),limb(.06,.2,pj,wht,.18)],ka=[limb(-.12,.4,pj,ks,.2),limb(.12,.4,pj,ks,.2)];
+  cloud(w,-3,1,-1,.95);cloud(w,3,-.4,.5,.8);cloud(w,2.7,1.7,-1.5,.9);
+  var y=0,vy=0,shk=0;
+  w.poke=function(){if(y<.02)vy=4};
+  w.tick=function(t,dt){
+    roll.rotation.x=-t*.4;if(vy>0||y>0){y+=vy*dt;vy-=10*dt;if(y<=0){y=vy=0;shk=1}}shk*=Math.pow(.08,dt);
+    hops.forEach(function(h){h.o.position.y=Math.abs(Math.sin(t*11+h.p))*.28*shk;h.o.rotation.z=Math.sin(t*17+h.p)*.16*shk});
+    var g=t*6.5,s=Math.sin(g)*.65,air=y>.02;m.position.set(0,R+.02+y,-.12);lL.rotation.x=air?-.7:s;lR.rotation.x=air?.7:-s;b.position.y=Math.abs(Math.cos(g))*.07;b.rotation.set(.1,0,Math.sin(g)*.05);
+    aL.rotation.set(-1.25+s*.4,0,.2);aR.rotation.set(-2.55+Math.sin(t*8)*.4,0,-.15);aR.f.rotation.x=-.45+Math.sin(t*8)*.2;hd.rotation.set(.12,-.15+Math.sin(t*1.1)*.15,Math.sin(g)*.05);
+    var ang=.47+Math.sin(t*.9)*.05;kid.position.set(Math.sin(t*1.3)*.12,Math.cos(ang)*(R+.02),Math.sin(ang)*(R+.02));kid.rotation.x=ang;var k=Math.sin(t*14);kb.position.y=Math.abs(k)*.05+(shk>.3?shk*.12:0);
+    kl[0].rotation.x=k;kl[1].rotation.x=-k;ka[0].rotation.set(-2.7+k*.3,0,-.35);ka[1].rotation.set(-2.7-k*.3,0,.35);
+    eyes.forEach(function(e,i){e.scale.y=Math.sin(t*1.3+(i>>1)*2)>.94?.1:1});
+  };
+  return w}
+
 // ---- the last planet: still being built, pieces click into place
 function building(){
   var w=new THREE.Group(),ball0=new THREE.Group();w.add(ball0);
@@ -348,7 +412,7 @@ function screen(card){
   cloud(w,-3,.9,-.8,.9);cloud(w,2.9,-1.2,.8,.8);
   var k=0;w.poke=function(){k=6};w.tick=function(t,dt){k*=Math.pow(.2,dt);sp.rotation.y+=dt*(.2+k)};return w}
 
-var kinds={rails:rails,kitty:kitty,building:building};
+var kinds={rails:rails,kitty:kitty,mom:mom,building:building};
 var worlds=cards.map(function(c,i){var w=(kinds[c.dataset.world]||screen)(c),h=new THREE.Group();h.add(w);h.position.x=i*GAP;scene.add(h);
   w.yaw=w.yaw0=c.dataset.world==='rails'?-.42:-.2;w.pitch=0;w.vel=0;w.holder=h;return w});
 
