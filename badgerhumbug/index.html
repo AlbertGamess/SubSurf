@@ -328,7 +328,7 @@ let last=0,snore=0;function loop(n){const dt=Math.min(.04,(n-last)/1000||0);last
  if(mode==='play')update(dt);else if(mode==='won'&&(snore-=dt)<0){snore=2.8;S.snore()}
  parts=parts.filter(p=>{p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(!p.fl)p.vz-=420*dt;if(p.z<0){p.z=0;p.vx*=.8;p.vy*=.8}return p.t>0});
  scene();requestAnimationFrame(loop)}
-function start(d){d=d||{};lang=d.lang||store('lang')||((navigator.language||'').startsWith('es')?'es':'en');if(!T[lang])lang='en';lvl=Math.max(0,Math.min(LV.length-1,+(d.lvl??store('lvl'))||0));lives=3;size();build(lvl);menu(true);requestAnimationFrame(loop)}
+function start(d){d=d||{};lang=gameLang;if(!T[lang])lang='en';lvl=Math.max(0,Math.min(LV.length-1,+(d.lvl??store('lvl'))||0));lives=3;size();build(lvl);menu(true);requestAnimationFrame(loop)}
 const hot=window.agHot;hot?.snapshot?.(()=>({lang,lvl}));
 hot?.ready?hot.ready(start):start(hot?.data);
 window.badgerTest={get s(){return{P,things,mobs,den,lives,mode,lvl}},update};
