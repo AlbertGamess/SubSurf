@@ -7,6 +7,7 @@ The cows ran away! Bring them home and save the lettuces.¦¡Las vacas se han es
 Drive, race and throw paint on a volcano island.¦Conduce, corre y lanza pintura en una isla con volcán.
 The sea keeps rising. Be the last one standing!¦El mar no deja de subir. ¡Sé la última persona en pie!
 Go into the old house, find the coins and get out. A little scary!¦Entra en la casa vieja, busca las monedas y sal. ¡Da un poco de miedo!
+Ride the Christmas train with Pip the bear and bring back the lost bell chimes.¦Sube al tren de Navidad con el osito Pip y recupera las campanitas perdidas.
 Wrap presents, buy toys and bring them to the children before midnight.¦Envuelve regalos, compra juguetes y llévalos a los niños antes de medianoche.
 Buy the gifts, fly the sleigh and find the right chimneys.¦Compra los regalos, vuela en el trineo y busca las chimeneas buenas.
 Ski down the mountain alone or with a friend on the same screen.¦Baja esquiando por la montaña, solo o con un amigo en la misma pantalla.

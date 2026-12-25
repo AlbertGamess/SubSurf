@@ -588,3 +588,13 @@ A free piano game. Coloured notes fall and you play them. Four songs, three leve
 - `pianoparty/index.html` is the page; plain HTML and JavaScript, no libraries
 - Records and progress are saved only on your device. The keys start with `pianoparty`
 - `pianoparty/fonts/`: free fonts (SIL Open Font License)
+
+## Pip's Parcel Run
+
+![Pip's Parcel Run](christmas/cover.jpg)
+
+A free five-chapter Christmas train story.
+
+- `christmas/` holds the ready-made game, copied without changes. Do not add `play.js` or edit its files; only `cover.jpg` and `small.jpg` were added for the home page
+- English only. Progress is saved only on your device. The keys start with `pip.1.`
+- three.js (MIT) and the fonts Fraunces and Nunito (SIL Open Font License); the licenses are in the folder

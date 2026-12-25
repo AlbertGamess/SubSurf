@@ -101,6 +101,14 @@ nav button[aria-current=true]{background:#fff;color:var(--ink)}
 <a class="game play" href="subsurf/">Play</a>
 </div>
 </article>
+<article class="world two" data-world="pip" style="--tall:9.7" data-label="Pip's Parcel Run" data-letters="13.5" data-sky="#0c2350" data-name="#ffd98a">
+<h2><span>Pip's</span> <span>Parcel Run</span></h2>
+<div class="info">
+<img class="cover" src="christmas/cover.jpg" alt="A red Christmas train with a teddy bear next to a carousel in the snow" width="1200" height="630" loading="lazy">
+<p>Ride the Christmas train with Pip the bear and bring back the lost bell chimes.</p>
+<a class="game play" href="christmas/">Play</a>
+</div>
+</article>
 <article class="world" data-world="kitty" data-label="Bad Kitty" data-sky="#08796a" data-name="#ffb52e">
 <h2><span>Bad</span> <span>Kitty</span></h2>
 <div class="info">
@@ -1024,6 +1032,31 @@ nighthouse:function(){function dead(){var g=G3(),m=m1('#3a2a30',.95);tube(.03,.0
 room:function(){function bear(){var g=G3(),c='#b9743f';egg(g,c,0,.14,0,.12,.14,.1);ball(.1,m1(c,.9),g,0,.34,0);[-1,1].forEach(function(s){ball(.04,m1(c,.9),g,s*.08,.43,0)});eyes(g,.035,.36,.09,.015);return g}function book(i){var g=G3();box(.3,.08,.22,m1(['#2fb8a6','#ef4444','#7a5cf0'][i%3]),g,0,.05,0);box(.26,.06,.2,m1('#ffffff'),g,.03,.05,.01);return g}function balls(i){var g=G3();ball(.13,m1(['#ffd23f','#5b8def','#ff7ab8'][i%3],.3),g,0,.14,0);return g}return quick('#e59a5b',[bear,book,balls],function(g){var b=G3();b.position.set(-.55,0,.1);g.add(b);box(.75,.5,.55,m1('#e8414f',.5),b,0,.25,0);var lid=G3();lid.position.set(0,.5,-.27);b.add(lid);box(.78,.08,.58,m1('#b82a3a',.5),lid,0,.04,.28);var be=bear();be.position.set(-.05,.42,0);b.add(be);be.scale.setScalar(1.2);var p=person({shirt:'#ffd23f',pants:'#5b8def',hair:'#6b3518'});p.position.set(.5,0,.1);p.scale.setScalar(1.2);g.add(p);var o=balls(0);g.add(o);return function(t){lid.rotation.x=-1.1+Math.sin(t*3)*.35;be.position.y=.42+Math.abs(Math.sin(t*3))*.12;var q=(t*.9)%1;o.position.set(.5-q*1,1.35+Math.sin(q*3.14)*.75-q*.75,.3);o.visible=q<.95;p.arms.forEach(function(a,i){a.rotation.z=(i?1:-1)*2.3});p.b.position.y=Math.abs(Math.sin(t*3))*.05;p.rotation.y=-.35}})},
 tall:function(){function key(){var g=G3(),m=m1('#ffd977',.25,.3);mesh(new THREE.TorusGeometry(.08,.025,8,20),m,g,0,.34,0);tube(.02,.02,.24,m,g,0,.16,0);box(.08,.03,.03,m,g,.04,.07,0);return g}function rob(){var g=G3();box(.34,.56,.24,m1('#4a2f26',.7),g,0,.28,0);[-1,1].forEach(function(s){ball(.02,m1('#ffd977'),g,s*.04,.3,.13)});return g}function cand(){var g=G3();tube(.04,.05,.2,m1('#f0ead2'),g,0,.1,0);ball(.04,m1('#ffb93b',.4,1.6),g,0,.25,0).scale.y=1.7;return g}return quick('#1f4a4c',[key,rob,cand],function(g){var p=G3(),k=m1('#0c1013',.6);g.add(p);[-1,1].forEach(function(s){tube(.055,.045,1.1,k,p,s*.12,.55,0)});egg(p,'#0c1013',0,1.4,0,.24,.42,.17);tube(.05,.06,.25,k,p,0,1.85,0);var h=G3();h.position.y=2.12;p.add(h);egg(h,'#0c1013',0,0,0,.2,.26,.19);[-1,1].forEach(function(s){ball(.055,m1('#ffffff',.4,1.6),h,s*.08,.04,.16)});for(var i=0;i<5;i++)cone(.018,.07,m1('#f0ead2',.4,.5),h,(i-2)*.045,-.11,.17).rotation.x=3.14;var A=[-1,1].map(function(s){var a=G3();a.position.set(s*.22,1.68,0);p.add(a);tube(.035,.03,1.25,k,a,0,-.62,0);for(var i=0;i<3;i++)cone(.02,.2,k,a,(i-1)*.04,-1.32,0).rotation.x=3.14;return a});return function(t){p.rotation.y=Math.sin(t*.6)*.6;h.rotation.z=Math.sin(t*1.7)*.35;A.forEach(function(a,i){a.rotation.z=(i?1:-1)*(.12+Math.abs(Math.sin(t*1.2))*.5)});p.rotation.z=Math.sin(t*1.1)*.05}})},
 pparty:function(){return quick('#8e1730',[note,note,star5('#ffd166')],function(g){var K=keysT(2.1,.95);K.position.y=.35;K.scale.y=1.6;K.rotation.x=.18;g.add(K);box(2.25,.35,1.05,m1('#4a0d1c',.4),g,0,.15,0);var C=['#ff6b6b','#ff9f43','#ffd93d','#6bd66b','#4fd1c5','#5db2ff','#b18cff'],N=C.map(function(c,i){return box(.24,.36,.16,m1(c,.3,.25),g,(i-3)*.3,1,.15)});return function(t){N.forEach(function(n,i){var q=(t*.55+[0,.45,.2,.7,.35,.85,.6][i])%1;n.position.y=2.35-q*1.7;n.scale.y=q>.9?(1-q)*10:1;n.visible=q<.985})}})}
+});
+// ---- Pip's Parcel Run
+Object.assign(more29,{
+pip:function(){return quick('#e9f0fb',[pine(1),gift,pine(1),home('#c8434a'),pine(1),gift],function(g){
+  var c=G3(),gold=m1('#ffc94d',.3,.15);g.add(c);c.scale.setScalar(1.18);c.position.y=.1;
+  tube(.5,.54,.14,m1('#c8232c',.4),c,0,.07,0,28);tube(.51,.51,.03,gold,c,0,.15,0,28);tube(.1,.1,.85,m1('#fff3dc',.5),c,0,.55,0,18);
+  var top=G3();top.position.y=1;c.add(top);
+  for(var i=0;i<14;i++){var q=mesh(new THREE.ConeGeometry(.68,.5,3,1,false,i*Math.PI/7,Math.PI/7),m1(i%2?'#fff6e6':'#d8232f',.45),top,0,.25,0);q.castShadow=true}
+  tube(.68,.68,.09,gold,top,0,0,0,28);ball(.08,m1('#ffe08a',.3,1),top,0,.56,0);
+  for(i=0;i<8;i++)ball(.035,m1('#fff0b8',.4,1.3),top,Math.sin(i*.785)*.69,-.02,Math.cos(i*.785)*.69);
+  var H=[0,1,2,3].map(function(i){var h=G3(),a=i*1.571;h.position.set(Math.sin(a)*.36,.45,Math.cos(a)*.36);h.rotation.y=a+1.571;top.add(h);h.position.y=-.5;tube(.013,.013,.85,gold,h,0,.1,0,8);var k=['#ffffff','#e0a35c','#ffd45e','#8a5a3c'][i];egg(h,k,0,0,0,.07,.08,.15);egg(h,k,0,.13,.13,.05,.1,.06);egg(h,k,0,.2,.19,.04,.04,.07);[-1,1].forEach(function(s){[-1,1].forEach(function(z){tube(.016,.016,.13,m1(k),h,s*.04,-.11,z*.09,7)})});return h});
+  // the train goes round the carousel
+  tube(1.52,1.4,.2,m1('#ffffff',.95),g,0,0,0,48);tube(1.42,1.3,.1,m1('#c8232c',.4),g,0,-.12,0,48);
+  var ring=mesh(new THREE.TorusGeometry(1.12,.035,8,60),m1('#7a5236',.8),g,0,.1,0);ring.rotation.x=1.571;
+  function wheels(o,n){for(var i=0;i<n;i++)[-1,1].forEach(function(s){var w=tube(.07,.07,.05,m1('#2a2230',.5),o,s*.13,.07,(i-(n-1)/2)*.19,16);w.rotation.z=1.571})}
+  function car(b){var o=G3(),p=G3();o.add(p);o.scale.setScalar(1.75);g.add(o);o.b=p;b(p);return o}
+  var red=m1('#d2202c',.35),gr=m1('#155c42',.45),puffs=[];
+  var L=car(function(p){wheels(p,3);box(.24,.08,.56,gr,p,0,.13,0);var t=tube(.12,.12,.36,red,p,0,.28,.09,20);t.rotation.x=1.571;var f=tube(.1,.1,.03,gold,p,0,.28,.28,20);f.rotation.x=1.571;ball(.045,m1('#fff2b0',.3,1.4),p,0,.28,.3);tube(.065,.04,.18,m1('#2a2230',.5),p,0,.45,.18,14);ball(.06,gold,p,0,.41,.03);box(.27,.3,.2,red,p,0,.32,-.17);box(.31,.05,.26,gr,p,0,.5,-.17);[-1,1].forEach(function(s){box(.01,.12,.1,m1('#ffe39a',.4,.9),p,s*.14,.38,-.17)});for(var i=0;i<3;i++)puffs.push(ball(.08,m1('#ffffff',.95),p,0,.6,.18))});
+  var bear;var T=car(function(p){wheels(p,2);box(.26,.18,.36,gr,p,0,.2,0);box(.28,.03,.38,gold,p,0,.3,0);bear=G3();bear.position.y=.3;p.add(bear);var k='#b8753c';egg(bear,k,0,.12,0,.13,.15,.11);var h=G3();h.position.y=.36;bear.add(h);egg(h,k,0,0,0,.15,.14,.13);[-1,1].forEach(function(s){ball(.055,m1(k,.7),h,s*.11,.12,0)});egg(h,'#f0cfa0',0,-.04,.11,.07,.055,.05);eyes(h,.06,.03,.115,.022);egg(h,'#3a2018',0,-.02,.16,.02,.016,.014);var sc=mesh(new THREE.TorusGeometry(.09,.03,8,20),m1('#e8283a',.7),bear,0,.24,0);sc.rotation.x=1.571;bear.a=[-1,1].map(function(s){var a=G3();a.position.set(s*.12,.2,0);bear.add(a);egg(a,k,0,-.07,.02,.045,.1,.045);return a})});
+  var W=car(function(p){wheels(p,2);box(.25,.24,.4,red,p,0,.25,0);box(.29,.05,.45,m1('#b8693a',.5),p,0,.4,0);box(.26,.04,.41,m1('#ffffff',.9),p,0,.44,0);[-1,1].forEach(function(s){[-1,0,1].forEach(function(z){box(.01,.1,.08,m1('#ffe39a',.4,.9),p,s*.13,.27,z*.12)})})});
+  var R=1.12,tr=[[L,0],[T,.76],[W,1.46]];
+  return function(t){top.rotation.y=t*.7;H.forEach(function(h,i){h.position.y=-.5+Math.sin(t*3+i*1.6)*.07});
+    tr.forEach(function(q){var a=t*.75-q[1];q[0].position.set(Math.sin(a)*R,.1,Math.cos(a)*R);q[0].rotation.y=a+1.571});
+    puffs.forEach(function(p,i){var q=(t*1.1+i/3)%1;p.position.set(0,.56+q*.5,.18-q*.35);p.scale.setScalar(.35+q*1.1)});
+    bear.a[1].rotation.z=2.5+Math.sin(t*8)*.35;bear.position.y=.3+Math.abs(Math.sin(t*4))*.03}},{})}
 });
 
 // ---- the last planet: still being built, pieces click into place
