@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#071327"><title>Pip’s Parcel Run</title>
+<meta name="description" content="A five-chapter Christmas adventure on a miniature railway. Help Pip return three lost chimes to the village church.">
+<link rel="icon" type="image/png" href="red.png">
+<link rel="preload" href="fraunces.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="game.css">
+</head>
+<body data-mode="home">
+<main id="game" aria-label="Pip’s Parcel Run">
+ <div id="world"><canvas id="board" aria-label="Hold to rise and release to drop. Collect parcels and avoid the coal."></canvas></div>
+ <div id="loading" role="status">Winding up the railway…</div>
+ <div id="hud" hidden>
+  <div id="story" hidden>
+   <div id="chapter"><small id="number"></small><strong id="place"></strong></div>
+   <section id="message">
+    <div id="objective"></div><p id="prompt" aria-live="polite"></p>
+    <div id="notes" hidden><span id="echo"></span><button id="repeat" aria-label="Replay the bell pattern">↻ Replay</button></div>
+    <div id="ending" hidden><button class="main" id="replay">Play again</button><button id="menu">Main menu</button></div>
+   </section>
+   <div id="targets" hidden><button></button><button></button><button></button></div>
+  </div>
+  <div id="lives"></div>
+  <div class="points"><span id="score">0</span><small id="multi"></small></div>
+  <div id="bottom">
+   <div id="lap">Lap 1</div>
+   <div id="gauge"><div id="charge"></div><span id="magic">Golden horse</span></div>
+  </div>
+  <div id="tip"></div><div id="flash" aria-live="polite"></div>
+ </div>
+ <div id="scrim"></div>
+ <section id="home">
+  <h1><span class="topline"><b>✦</b>Pip’s<b>✦</b></span><span class="second">Parcel Run</span></h1>
+  <div class="panel">
+   <p class="best" hidden>Best <span></span></p>
+   <button id="play" class="main"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 3Q2 0 5 1L18 9Q21 11 18 13L5 21Q2 22 2 19Z"/></svg><span>Play story</span></button>
+   <p class="how" id="book">The Silent Bell <i>✦</i> 5 chapters</p>
+   <div id="options"><button id="endless" class="minor"><svg width="23" height="22" viewBox="0 0 24 22"><path d="M12 11C10 8 8 6 6 6a5 5 0 0 0 0 10c4 0 8-10 12-10a5 5 0 0 1 0 10c-2 0-4-2-6-5Z"/></svg>Endless</button>
+   <button id="explore" class="minor"><svg width="25" height="23" viewBox="0 0 25 23" aria-hidden="true"><path d="m12.5 2 7 3.6v8L12.5 17l-7-3.4v-8zM6 6l6.5 3.5L19 6M12.5 9.5V17M3 11c-5 5.3 2 9.5 10 9.5s14-5 9-9.5M10 18l3 2.5L10 22"/></svg>Explore 3D</button></div>
+   <button id="fresh" hidden>Start story over</button>
+  </div>
+ </section>
+ <div id="viewer" hidden>
+  <button id="return" class="round" aria-label="Main menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+  <div class="exploreTools">
+   <button id="reset" class="round" aria-label="Reset view"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v6h6M5 9a8 8 0 1 1-.3 5.8"/></svg></button>
+   <button id="spin" class="round" aria-label="Pause animation"><svg width="21" height="21" viewBox="0 0 22 22"><path class="stop" d="M4 3h5v16H4zm9 0h5v16h-5z"/><path class="begin" d="M5 3l14 8-14 8z"/></svg></button>
+  </div>
+  <p id="caption">Drag to turn <i>✦</i> <span>Pinch</span> to zoom</p>
+ </div>
+ <div id="toolbar">
+  <button class="round" id="camera" aria-label="Switch to chase camera" hidden><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-3h7L17 7h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+  <button class="round" id="sound" aria-label="Mute sound"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 9H7L12 4V20L7 15H3Z"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="on" d="M16 8Q20 12 16 16M19 4Q26 12 19 20"/><path id="off" d="M16 9L22 15M16 15L22 9"/></g></svg></button>
+  <button id="pause" class="round" aria-label="Pause" hidden><svg width="21" height="21" viewBox="0 0 22 22"><rect x="4" y="3" rx="1" width="5" height="16"/><rect x="13" y="3" rx="1" width="5" height="16"/></svg></button>
+ </div>
+ <section id="dialog" hidden>
+  <p class="ribbon"></p><h2></h2>
+  <div class="results" hidden><p id="stat"></p><p id="record"></p></div>
+  <p id="help" hidden></p>
+  <div id="rules"><p>Hold to rise. Release to drop.</p><p><img src="red.png" alt="">Collect parcels <img src="coal.png" alt=""> Dodge coal</p><p>Fill the meter to ride the golden horse.<br>It collects gifts and breaks through coal.</p></div>
+  <button class="main" id="again"></button>
+  <div class="links"><button id="restart">Restart</button><button id="back">Main menu</button></div>
+ </section>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
