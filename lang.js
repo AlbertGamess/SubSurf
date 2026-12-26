@@ -37,8 +37,8 @@ You are a very hungry frog. Eat every mosquito!¦Eres una rana con mucha hambre.
 Build a raft, scare the sharks and sail home.¦Construye una balsa, espanta tiburones y vuelve a casa.
 Clear every room, find bigger guns and beat the Oni King.¦Limpia cada sala, busca armas mejores y vence al Rey Oni.
 Every day you wake up as somebody else.¦Cada día te despiertas siendo otra persona.
-Fly a young dragon, breathe fire and beat four giant bosses.¦Vuela con un dragón joven, echa fuego y vence a cuatro jefes gigantes.
-Roll down the mountain, swallow everything and eat the moon!¦Rueda montaña abajo, trágatelo todo ¡y cómete la Luna!
+Hatch eight dragons, breathe fire and beat five giant bosses.¦Consigue ocho dragones, echa fuego y vence a cinco jefes gigantes.
+Roll down four mountains, swallow everything and eat the moon!¦Rueda por cuatro montañas, trágatelo todo ¡y cómete la Luna!
 49 games in one! Fly through all of them and beat the giant bosses.¦¡49 juegos en uno! Vuela por todos y vence a los jefes gigantes.
 Play famous songs on the piano with a cat that sings.¦Toca canciones famosas al piano con un gato que canta.
 A pretend phone. Type any number and a funny robot person answers!¦Un teléfono de mentira. ¡Marca un número y te contesta un robot muy gracioso!

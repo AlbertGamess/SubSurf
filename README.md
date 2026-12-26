@@ -472,7 +472,7 @@ A free funny life game. Every day you wake up as somebody else and do their job,
 
 ![Dragon Storm](dragonstorm/cover.jpg)
 
-A free 3D flying game. Fly a young dragon, breathe fire, collect gems to grow and beat the giant bosses of four worlds.
+A free 3D flying game. Fly a young dragon, breathe fire, collect gems to grow and beat the giant bosses of five worlds. There are eight dragons to hatch, each with its own power, upgrades, a daily chest and an endless storm.
 
 - Works on computers and on phones and tablets, in English and Spanish
 - `dragonstorm/index.html` is the page; `dragonstorm/lib/three.min.js` is three.js r128 (MIT)
@@ -483,7 +483,7 @@ A free 3D flying game. Fly a young dragon, breathe fire, collect gems to grow an
 
 ![Snowball to the Moon](snowball/cover.jpg)
 
-A free 3D rolling game. Roll down the mountain, swallow penguins, cabins and castles, get bigger and eat the moon!
+A free 3D rolling game. Four mountains (snow, sweets, dinosaurs and ghosts) with bosses, coins, hats and balls to buy, missions and a daily challenge. Swallow everything, get bigger and eat the moon!
 
 - Works on computers and on phones and tablets, in English and Spanish
 - `snowball/index.html` is the page; `snowball/lib/three.min.js` is three.js r128 (MIT)
