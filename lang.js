@@ -12,7 +12,7 @@ Get the right toys and bring them to every house before midnight!¦¡Consigue lo
 Buy the gifts, fly the sleigh and find the right chimneys.¦Compra los regalos, vuela en el trineo y busca las chimeneas buenas.
 Ski down, jump and collect presents, alone or with a friend!¦¡Baja esquiando, salta y recoge regalos, solo o con un amigo!
 Do what Susi says, but only when she says: Susi says!¦¡Haz lo que Susi dice, pero solo si dice: Susi dice!
-Swim, ride and run to beat three rivals.¦Nada, pedalea y corre para ganar a tres rivales.
+Swim, ride and run! Be one of the first three.¦¡Nada, pedalea y corre! Llega entre los tres primeros.
 Dad is running! Change lanes, jump and catch him.¦¡Papá corre! Cambia de carril, salta y píllalo.
 Chop, fry and stack! Beat the cat, the robot and the dragon chef!¦¡Corta, fríe y monta! ¡Gana al gato, al robot y al chef dragón!
 Find the keys, hide and escape from your sister!¦¡Encuentra las llaves, escóndete y escapa de tu hermana!
