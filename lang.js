@@ -22,7 +22,7 @@ Learn to drive a car and pass the test.¦Aprende a conducir y aprueba el examen.
 Run on the floor and the ceiling of a very crazy school!¦¡Corre por el suelo y por el techo de una escuela muy loca!
 Run in the tunnel and don't bump into your own echoes!¦¡Corre por el túnel y no choques con tus propios ecos!
 Build in the sky and beat the cloud dragon, alone or with friends.¦Construye en el cielo y vence al dragón de nubes, solo o con amigos.
-Fly on farts, dodge plungers and eat beans.¦Vuela a pedos, esquiva desatascadores y come alubias.
+Hold to fly on farts, eat 6 beans and go completely crazy!¦¡Mantén pulsado para volar a pedos, come 6 alubias y vuélvete loco!
 Hippos, robots and dragons are ill! Poke their bums and cure them.¦¡Hipopótamos, robots y dragones están malitos! Pínchales el culete y cúralos.
 A fluffy 3D cloud that talks! Feed her, dress her, dance and catch stars.¦¡Una nube esponjosa en 3D que habla! Dale galletas, vístela, baila y coge estrellas.
 A funny 3D cloud that talks! Make it storm, dress him and grow flowers.¦¡Una nube graciosa en 3D que habla! Haz tormentas, vístelo y cultiva flores.
