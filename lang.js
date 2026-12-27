@@ -92,7 +92,7 @@ You are the detective. Find the clues and catch the right guest!¦Eres el detect
 Somebody stole grandma's purse! Find the thief and throw a pie.¦¡Han robado el bolso de la abuela! Busca al ladrón y tírale una tarta.
 Do naughty things in town and run before they catch you!¦¡Haz trastadas en el pueblo y corre antes de que te pillen!
 He is lost in the crowd! Look at the photo and find your penguin.¦¡Se ha perdido entre la gente! Mira la foto y busca a tu pingüino.
-Hit the moves at the right time and go viral!¦¡Haz los pasos a tiempo y hazte viral!
+Dance to the beat, get likes and win dance battles in 3D!¦¡Baila al ritmo, consigue likes y gana duelos de baile en 3D!
 Little kittens are ill! Listen to them and make them purr again.¦¡Los gatitos están malitos! Escúchalos y haz que ronroneen.
 Grab flowers with your tongue and swing over the pond!¦¡Agarra flores con la lengua y columpíate sobre el estanque!
 Hop from sweet to sweet and unlock funny friends!¦¡Salta de dulce en dulce y consigue amigos graciosos!
