@@ -80,7 +80,7 @@ Grab the keys, hide from the evil doll and get out! A little scary.¦¡Coge las 
 You are the twister. Swallow cows, cars and whole houses!¦Eres el tornado. ¡Trágate vacas, coches y casas enteras!
 Steal the cheese, hide from the cat and bring it home!¦¡Roba el queso, escóndete del gato y llévalo a casa!
 You are home alone. Set traps and save the presents!¦Estás solo en casa. ¡Pon trampas y salva los regalos!
-Take care of ten tiny babies. They all want something!¦Cuida de diez bebés pequeñitos. ¡Todos quieren algo!
+Adopt ten babies! Now with new rooms, clothes, bubbles and dance parties.¦¡Adopta diez bebés! Ahora con habitaciones, ropa, burbujas y fiestas de baile.
 Eat sweets, then cars, then whole houses. Grow, grow, grow!¦Come dulces, luego coches y luego casas enteras. ¡Crece, crece y crece!
 Three funny stories with dice on the Moon. Jump and catch the cupcakes!¦Tres cuentos divertidos con dados en la Luna. ¡Salta y pilla los pastelitos!
 Charge your aura, dodge and win the duel!¦¡Carga tu aura, esquiva y gana el duelo!
