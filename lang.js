@@ -28,7 +28,7 @@ A fluffy 3D cloud that talks! Feed her, dress her, dance and catch stars.¦¡Una
 A funny 3D cloud that talks! Make it storm, dress him and grow flowers.¦¡Una nube graciosa en 3D que habla! Haz tormentas, vístelo y cultiva flores.
 You are a bird. Fly far and bring food to your baby.¦Eres un pájaro. Vuela lejos y trae comida a tu bebé.
 Cook ramen for ghosts, dragons and grandmas on a rainy night.¦Cocina ramen para fantasmas, dragones y abuelas una noche de lluvia.
-Catch every pizza before it hits the floor!¦¡Coge todas las pizzas antes de que toquen el suelo!
+It rains pizza! Run and jump with your hungry dino and catch them all.¦¡Llueven pizzas! Corre y salta con tu dino hambriento y píllalas todas.
 Drive around a sunny city and deliver packages in time.¦Conduce por una ciudad soleada y reparte paquetes a tiempo.
 Seven crazy mini fights for one or two players.¦Siete combates locos para uno o dos jugadores.
 Pull, aim and let gravity bend your comet around the planets!¦¡Tira, apunta y deja que la gravedad curve tu cometa entre planetas!

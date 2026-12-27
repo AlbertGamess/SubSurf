@@ -1,65 +1,68 @@
 // one text per line: English¦Spanish, § stands for anything that changes
 LANG('en',String.raw`
 All games¦Todos los juegos
-Game screen¦Pantalla del juego
-Run left¦Correr a la izquierda
-Run right¦Correr a la derecha
+Best:¦Récord:
+Play¦Jugar
+Level §¦Nivel §
+Levels¦Niveles
+Endless¦Sin fin
+Shop¦Tienda
+Back¦Volver
+Before¦Anterior
+Next¦Siguiente
+Hearts¦Corazones
+Pause¦Pausa
 Music¦Música
 Sounds¦Sonidos
-Pause¦Pausa
-Catch every pizza!¦¡Coge todas las pizzas!
-You're a hungry dino. Pizzas fall faster and faster. Let one hit the floor and it's game over.¦Eres un dino con hambre. Las pizzas caen cada vez más rápido. Si una toca el suelo, se acabó.
-Play¦Jugar
-or¦o
-to run ·¦para correr ·
-Space¦Espacio
-to jump (press again in the air for a double jump) ·¦para saltar (otra vez en el aire, doble salto) ·
-pause ·¦pausa ·
-music · catch pizzas quickly in a row to build a combo¦música · coge pizzas seguidas y rápido para hacer combo
-Use the arrow buttons to run and Jump to jump. Tap Jump again in the air for a double jump. Catch pizzas quickly in a row to build a combo.¦Usa las flechas para correr y Saltar para saltar. Toca Saltar otra vez en el aire para el doble salto. Coge pizzas seguidas y rápido para hacer combo.
-Pizza storm¦Tormenta de pizzas
-Wind¦Viento
-Meteors¦Meteoritos
-Night¦Noche
-Earthquake¦Terremoto
-Ice¦Hielo
-Reversed¦Al revés
-Shrink ray¦Rayo encogedor
-Splat!¦¡Chof!
-A pizza hit the floor.¦Una pizza ha tocado el suelo.
-Best: §¦Récord: §
-Best §¦Récord §
-Level § · Best §¦Nivel § · Récord §
-New best!¦¡Nuevo récord!
+Keep playing¦Seguir jugando
+Start again¦Empezar de nuevo
+Menu¦Menú
+Next level¦Siguiente nivel
 Play again¦Otra vez
-Change difficulty¦Cambiar dificultad
-Paused¦En pausa
-Take a breath, dino.¦Respira, dino.
-Resume¦Seguir
-Quit to menu¦Salir al menú
-Jump¦Saltar
-Easy¦Fácil
-Normal¦Normal
-Hard¦Difícil
-Insane¦Locura
+This device can't show 3D games.¦Este aparato no puede mostrar juegos en 3D.
+One more heart¦Un corazón más
+Chosen¦Elegido
+Choose¦Elegir
+New record!¦¡Nuevo récord!
+Game over¦Fin del juego
+Level done!¦¡Nivel hecho!
+Oh no!¦¡Oh, no!
+Volcano jungle¦La selva del volcán
+Palm beach¦La playa de palmeras
+Ice age¦La edad de hielo
+Lava land¦La tierra de lava
+Not one pizza is left in the sky!¦¡No queda ni una pizza en el cielo!
+Captain Ptero ran away!¦¡El Capitán Ptero ha huido!
+Rexy¦Rexy
+A very hungry dino¦Un dino con mucha hambre
+Blue runner¦Corredor azul
+Runs much faster¦Corre mucho más rápido
+Pink three-horn¦Tres cuernos rosa
+A wider mouth¦Una boca más grande
+Golden dino¦Dino de oro
+Two times more coins¦El doble de monedas
+Lava dino¦Dino de lava
+The first splat does not count¦El primer fallo no cuenta
+Slide to run. Tap to jump!¦Desliza para correr. ¡Toca para saltar!
 Pizza storm!¦¡Tormenta de pizzas!
-Gusty winds!¦¡Mucho viento!
-Meteor shower!¦¡Lluvia de meteoritos!
-Night falls...¦Cae la noche...
+Strong wind!¦¡Mucho viento!
+Meteors! Watch out!¦¡Meteoritos! ¡Cuidado!
+Night falls…¦Cae la noche…
 Earthquake!¦¡Terremoto!
-Icy floor!¦¡Suelo helado!
-Controls reversed!¦¡Mandos al revés!
+Icy floor!¦¡Suelo de hielo!
 Shrink ray!¦¡Rayo encogedor!
-Catch them all!¦¡Cógelas todas!
-Legendary dino!¦¡Dino de leyenda!
-So close!¦¡Por poco!
-Difficulty: §¦Dificultad: §
-Difficulty:¦Dificultad:
-Best:¦Récord:
-On fire! x§¦¡En llamas! x§
-Combo x§¦Combo x§
-Level §¦Nivel §
-Level¦Nivel
-Best¦Récord
-Ouch!¦¡Ay!
+Giant dino!¦¡Dino gigante!
+Captain Ptero! Eat and spit!¦¡El Capitán Ptero! ¡Come y escupe!
+How many can you eat?¦¿Cuántas puedes comer?
+Catch every pizza!¦¡Pilla todas las pizzas!
+Jump over the coconuts!¦¡Salta los cocos!
+Yum!¦¡Ñam!
+Pizza magnet!¦¡Imán de pizzas!
+Slow pizzas!¦¡Pizzas lentas!
+Bonk!¦¡Toc!
+Too hot!¦¡Quema!
+Phew! That one was free.¦¡Uf! Esa era gratis.
+Splat!¦¡Chof!
+10 in a row! One heart back!¦¡10 seguidas! ¡Un corazón más!
+The oven is getting hot…¦El horno se está calentando…
 `);
