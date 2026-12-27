@@ -7,10 +7,10 @@
 <script src="lib/three.min.js"></script>
 <script src="shine.js" data-air="star" data-glow=".7" data-light=".3"></script>
 <title>Aura Dice</title>
-<meta name="description" content="Aura Dice: a free lucky dice game. Roll the dice and collect 27 auras, from Faint to The Universe.">
+<meta name="description" content="Aura Dice: a free lucky dice game. Roll the dice and collect 27 auras, from Faint to The Universe. With a shop, potions, missions and a daily gift.">
 <meta name="theme-color" content="#1a1040">
 <meta property="og:title" content="Aura Dice">
-<meta property="og:description" content="a free lucky dice game. Roll the dice and collect 27 auras, from Faint to The Universe.">
+<meta property="og:description" content="a free lucky dice game. Roll the dice and collect 27 auras, from Faint to The Universe. With a shop, potions, missions and a daily gift.">
 <meta property="og:image" content="https://albertgames.com/auradice/cover.jpg">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -162,7 +162,7 @@ const load=async(tries=0)=>{try{
 const found=()=>S.n.filter(Boolean).length,bestI=()=>S.n.findLastIndex(Boolean),worn=()=>S.wear>=0&&S.n[S.wear]?S.wear:bestI(),
  base=()=>1+found()*.25+S.rolls/200,
  kind=()=>(S.rolls+1)%120===0?3:(S.rolls+1)%50===0?2:(S.rolls+1)%10===0?1:0,
- luck=()=>base()*[1,5,100,500][kind()]*(S.star?3:1),
+ luck=()=>base()*[1,5,100,500][kind()]*(S.star?3:1)*(window.auraLuck?auraLuck():1),
  pick=k=>{const u=Math.random();let a=0;for(let i=T.length-1;i;i--){a+=k/T[i][1];if(u<a)return i}return 0};
 // ---- hud
 const pt=(a,q)=>[105+q*Math.sin(a),105-q*Math.cos(a)].map(v=>v.toFixed(1)).join(' ');
@@ -204,7 +204,7 @@ const buildS=(a,b)=>{tone(60,0,a+b,'sine',.25,42);for(let i=0,x=.1,g=.62;x<a+b-.
  tone(70,a*.6,a*.4+b,'sawtooth',.09,880,a*.4+b-.1);tone(140,a,b,'triangle',.09,1760,b-.1);hiss(a*.6,a*.4+b,.3,200,8000,a*.4+b-.1)};
 // ======================== 3D ========================
 const G=(()=>{
-const none={set(){},star(){},kind(){},roll(){},charge(){},cine:async()=>{},end(){},thumb(){},puff(){}};
+const none={set(){},skin(){},star(){},kind(){},roll(){},charge(){},cine:async()=>{},end(){},thumb(){},puff(){}};
 if(!window.THREE)return none;
 let R;try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:false,powerPreference:'high-performance'})}catch{return none}
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),L=h=>new THREE.Color(h).convertSRGBToLinear(),{sin,cos,PI,min,max,exp,abs,random:rnd}=Math,
@@ -393,7 +393,7 @@ const set=i=>{if(i===cur)return;use(i);U.P.value=.05};
 // ---- the cutscene clock
 let C=null,cw=0,ang=0,clock=0,last=performance.now(),sm=1;
 const cv=V(),ct=V(),bs=V();
-const frame=now=>{requestAnimationFrame(frame);let dt=min(.05,(now-last)/1000);last=now;if($('dlg').open||document.hidden)return;slowF=mix(slowF,dt,.05);if(++seen>90&&slowF>.03&&Q>.5&&!C){Q*=.8;seen=0;fit()}step(dt);draw()};
+const frame=now=>{requestAnimationFrame(frame);let dt=min(.05,(now-last)/1000);last=now;if($('dlg').open||$('mdlg')?.open||document.hidden)return;slowF=mix(slowF,dt,.05);if(++seen>90&&slowF>.03&&Q>.5&&!C){Q*=.8;seen=0;fit()}step(dt);draw()};
 const step=dt=>{let b=-1,pre=0,ch=0;
  if(C){C.t+=dt*C.sp;b=C.t-C.A-C.B;pre=ss(0,C.A,C.t);ch=min(1,max(0,(C.t-C.A)/C.B));if(b>=0&&!C.hit){C.hit=1;use(C.i);U.P.value=2;boomS(C.k);C.go()}}
  const slow=b>=0&&b<.9?mix(.18,1,ss(.15,.9,b)):1;sm=slow;clock+=dt*slow;U.T.value=clock;uW.value=clock*(1+ch*2);uWk.value=mix(uWk.value,C?(b<0?1+ch*2:2.2+3*exp(-b)):1,.1);
@@ -431,11 +431,11 @@ const step=dt=>{let b=-1,pre=0,ch=0;
  dg.position.y=dg.userData.y-cw*3.5;let hop=0;if(rl){rl.t+=dt;const k=min(1,rl.t/rl.d),e=1-Math.pow(1-k,3);cube.quaternion.copy(qa.setFromAxisAngle(ax,(1-e)*PI*2*rl.n));cube.quaternion.multiply(step.r=(step.r||new THREE.Quaternion()).copy(q0).slerp(q1,ss(0,.8,k)));hop=.34*sin(PI*min(1,k*1.05))*(1-k*.3);if(k>=1)rl=null}
  dg.position.y+=hop+.02*sin(clock*1.8);dg.scale.setScalar(dg.userData.s*(1+.05*chg*sin(clock*40)+(held&&!rl?-.05:0)));dg.rotation.z=.04*sin(clock*.9);
  if(dk===3){dM.color.setHSL(clock*.22%1,.95,.5).convertSRGBToLinear()}dM.emissive.copy(tcol);dM.emissiveIntensity=chg*.7;dl.color.copy(dk>1?dM.color:tcol);dl.intensity=chg*3+(dk>1?.8+.4*sin(clock*5):0);chg=max(0,chg-dt*(rl?.4:3))};
-let now0=0;
+let now0=0,skn=null;
 addEventListener('resize',fit);fit();requestAnimationFrame(frame);
-return{set,
+return{set,skin(d,c,w){skn=d;this.kind(dk);cl.color.copy(L(c[2]));cl2.color.copy(L(c[3]));wM.color.copy(L(w[2]))},
  star(v){stars=v?1:0},
- kind(k){dk=k;dM.color.copy(L(['#c4141f','#1450d8','#ffb52e','#ff3040'][k]));dM.metalness=k>1?1:0;dM.roughness=k>1?.2:.16;dM.iridescence=k===3?1:0;pipM.color.copy(L(k>1?'#1a1206':'#f4f1ea'))},
+ kind(k){dk=k;dM.color.copy(L([skn?skn[2]:'#c4141f','#1450d8','#ffb52e','#ff3040'][k]));dM.metalness=k>1?1:!k&&skn?skn[4]:0;dM.roughness=k>1?.2:!k&&skn?skn[5]:.16;dM.iridescence=k===3?1:0;pipM.color.copy(L(k>1?'#1a1206':!k&&skn?skn[3]:'#f4f1ea'))},
  roll(v,ms){q0.copy(cube.quaternion);q1.setFromUnitVectors(FD[v],V(0,0,1));ax.set(rnd()-.5,rnd()-.5,(rnd()-.5)*.5).normalize();rl={t:0,d:ms/1000,n:max(1,Math.round(ms/480))}},
  charge(h){tcol=L(h);chg=1},
  puff(){kick=1.1},
@@ -462,11 +462,11 @@ const show=async(i,skip)=>{const t=tier(T[i][1]),x=$('txt'),s=$('show');clearTim
  document.body.classList.remove('cine');x.className='';G.end()};
 const roll=async()=>{
  if(busy){queued=true;return}busy=true;clearTimeout(back);
- const i=pick(luck()),t=tier(T[i][1]),isNew=!S.n[i],ms=calm?200:DUR[t];
+ const kd=kind(),i=pick(luck()),t=tier(T[i][1]),isNew=!S.n[i],ms=calm?200:DUR[t];
  // the find is saved before the animation, so closing the page never loses it
  S.n[i]++;S.rolls++;S.last=[i,...S.last].slice(0,6);if(isNew&&i===bestI())S.wear=-1;let fell=false;
  if(S.star)S.star--;else if(Math.random()<1/60){S.star=15;fell=true}
- save();if(t>3)push();
+ save();window.auraRolled&&auraRolled(i,T[i][1],isNew,kd,fell);if(t>3)push();
  G.roll(Math.min(6,t+1),ms);rattle(ms);ring();
  if(t>1&&!calm){for(let k=1;k<=t;k++){await wait(ms/(t+1));ring(COL[k]);G.charge(COL[k]);tone(N[k*2-1],0,.3,'triangle',.16);try{navigator.vibrate?.(15*k)}catch{}}await wait(ms/(t+1))}
  else await wait(ms);
@@ -479,7 +479,7 @@ const roll=async()=>{
  if(wantBook){wantBook=false;openBook()}else next()
 };
 // ---- auto roll: keeps going until it is pressed again, and waits while the collection is open
-const next=()=>{const h=held||queued;if(!h&&!auto)return;queued=false;setTimeout(()=>{if(!busy&&!$('dlg').open&&(h||auto))roll()},h?90:450)};
+const next=()=>{const h=held||queued;if(!h&&!auto)return;queued=false;setTimeout(()=>{if(!busy&&!$('dlg').open&&!$('mdlg')?.open&&(h||auto))roll()},h?90:450)};
 let lock=null;const awake=async()=>{try{if(auto&&!document.hidden)lock=await navigator.wakeLock.request('screen');else{lock?.release();lock=null}}catch{}};
 document.addEventListener('visibilitychange',awake);
 $('auto').onclick=()=>{wake();auto=!auto;$('auto').setAttribute('aria-pressed',auto);tone(auto?880:440,0,.2,'triangle',.12);awake();if(auto&&!busy)roll()};
@@ -497,7 +497,8 @@ const openBook=async()=>{const w=worn();
 $('grid').onclick=async ev=>{const b=ev.target.closest('button');if(!b||b.disabled||busy)return;const i=+b.dataset.i;wake();$('dlg').close();S.wear=i===bestI()?-1:i;save();busy=true;await show(i,true);busy=false;paint();next()};
 $('dlg').addEventListener('close',()=>{if(!busy)next()});
 $('shut').onclick=()=>$('dlg').close();
-paint();G.set(worn());load();
+window.auraX={skin:(a,b,c)=>G.skin(a,b,c),tone,wake,next:()=>{if(!busy)next()},paint,G,roll};paint();G.set(worn());load();
 }
 </script>
+<script src="more.js"></script>
 </body></html>

@@ -84,7 +84,7 @@ Take care of ten tiny babies. They all want something!¦Cuida de diez bebés peq
 You are a very hungry monster. Eat everything and burp!¦Eres un monstruo con mucha hambre. ¡Cómetelo todo y eructa!
 A talking dice story for one to four players. Find the birthday cake!¦Un cuento hablado con dados, de uno a cuatro jugadores. ¡Busca la tarta de cumpleaños!
 Charge your aura, dodge and win the duel!¦¡Carga tu aura, esquiva y gana el duelo!
-Roll the dice and collect 27 auras. Can you get The Universe?¦Tira el dado y consigue 27 auras. ¿Te saldrá El universo?
+Roll the dice and collect 27 auras! Now with a shop, potions and missions.¦¡Tira el dado y colecciona 27 auras! Ahora con tienda, pociones y misiones.
 Drag, let go, and land it standing up. Real physics!¦Arrastra, suelta y haz que caiga de pie. ¡Con física de verdad!
 Fly with whales through pink clouds and grow your family.¦Vuela con ballenas entre nubes rosas y haz crecer tu familia.
 Dive deep, leap high and collect pearls!¦¡Bucea hondo, salta alto y coge perlas!
