@@ -85,7 +85,7 @@ You are a very hungry monster. Eat everything and burp!¦Eres un monstruo con mu
 A talking dice story for one to four players. Find the birthday cake!¦Un cuento hablado con dados, de uno a cuatro jugadores. ¡Busca la tarta de cumpleaños!
 Charge your aura, dodge and win the duel!¦¡Carga tu aura, esquiva y gana el duelo!
 Roll the dice and collect 27 auras. Can you get The Universe?¦Tira el dado y consigue 27 auras. ¿Te saldrá El universo?
-Flip the bottle and land it on the next thing!¦¡Lanza la botella y haz que caiga de pie!
+Drag, let go, and land it standing up. Real physics!¦Arrastra, suelta y haz que caiga de pie. ¡Con física de verdad!
 Fly with whales through pink clouds and grow your family.¦Vuela con ballenas entre nubes rosas y haz crecer tu familia.
 Dive deep, leap high and collect pearls!¦¡Bucea hondo, salta alto y coge perlas!
 Somebody turns the guests into ghosts. Find the clues and catch the right one!¦Alguien convierte a los invitados en fantasmas. ¡Encuentra las pistas y atrápalo!
