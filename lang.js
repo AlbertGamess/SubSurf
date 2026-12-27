@@ -94,7 +94,7 @@ Do naughty things in town and run before they catch you!¦¡Haz trastadas en el 
 He is lost in the crowd! Look at the photo and find your penguin.¦¡Se ha perdido entre la gente! Mira la foto y busca a tu pingüino.
 Hit the moves at the right time and go viral!¦¡Haz los pasos a tiempo y hazte viral!
 Little kittens are ill! Listen to them and make them purr again.¦¡Los gatitos están malitos! Escúchalos y haz que ronroneen.
-Hold to grab a flower, let go to fly!¦¡Mantén pulsado para agarrar una flor y suelta para volar!
+Grab flowers with your tongue and swing over the pond!¦¡Agarra flores con la lengua y columpíate sobre el estanque!
 Hop from sweet to sweet and unlock funny friends!¦¡Salta de dulce en dulce y consigue amigos graciosos!
 Pop silly balloons in five places and beat five giant bosses!¦¡Explota globos locos en cinco sitios y gana a cinco jefes gigantes!
 Hop over the ice, ride whales and escape from the hungry seal!¦¡Salta por el hielo, sube a orcas y escapa de la foca con hambre!
