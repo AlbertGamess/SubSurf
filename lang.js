@@ -25,7 +25,7 @@ Build in the sky and beat the cloud dragon, alone or with friends.¦Construye en
 Fly on farts, dodge plungers and eat beans.¦Vuela a pedos, esquiva desatascadores y come alubias.
 Hippos, robots and dragons are ill! Poke their bums and cure them.¦¡Hipopótamos, robots y dragones están malitos! Pínchales el culete y cúralos.
 A fluffy 3D cloud that talks! Feed her, dress her, dance and catch stars.¦¡Una nube esponjosa en 3D que habla! Dale galletas, vístela, baila y coge estrellas.
-Your fluffiest friend knows jokes, riddles and games.¦Tu amigo más esponjoso se sabe chistes, adivinanzas y juegos.
+A funny 3D cloud that talks! Make it storm, dress him and grow flowers.¦¡Una nube graciosa en 3D que habla! Haz tormentas, vístelo y cultiva flores.
 You are a bird. Fly far and bring food to your baby.¦Eres un pájaro. Vuela lejos y trae comida a tu bebé.
 Cook ramen for ghosts, dragons and grandmas on a rainy night.¦Cocina ramen para fantasmas, dragones y abuelas una noche de lluvia.
 Catch every pizza before it hits the floor!¦¡Coge todas las pizzas antes de que toquen el suelo!

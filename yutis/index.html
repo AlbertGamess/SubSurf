@@ -3,11 +3,12 @@
 <title>Yutis</title>
 <script src="play.js"></script>
 <script src="lang.js"></script>
-<script src="shine.js" data-air="dust" data-page data-glow="0" data-light=".35"></script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="lib/three.min.js"></script>
+<script src="shine.js" data-glow=".18" data-from=".85" data-sat="1.06" data-vig=".12"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Yutis: a free game with a fluffy cloud that talks. Ask for jokes, riddles, stories and games. The answers are made by the game, and nothing you write leaves your device. Plays in your browser, no account needed.">
 <meta property="og:title" content="Yutis"><meta property="og:description" content="Your fluffiest friend tells jokes!"><meta property="og:image" content="https://albertgames.com/yutis/cover.jpg">
-<meta name="theme-color" content="#cfeaff"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#3aa4dc"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
 @font-face{font-family:"Fredoka";font-weight:200 1000;src:url(fonts/fredoka.woff2) format("woff2");font-display:swap}
 </style>
@@ -38,10 +39,11 @@ header .tag{font-size:14px;opacity:.9;flex:1}
 .tab[aria-selected=true]{background:#fff;color:#0d2a47}
 .tab.new{background:var(--sun);color:#0d2a47;font-weight:600}
 </style>
+<canvas id="c" role="img" aria-label="Yutis, a blue fluffy cloud with goggles over the sea"></canvas>
 <header>
   <h1>Yutis</h1>
   <span class="tag">your fluffiest friend</span>
-  <button class="ib" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+  <span id="hr"><svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0110-1.5A5 5 0 0122 8c0 4-3 7-10 13z"/></svg><span id="hn">0</span></span><button class="ib" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
 </header>
 <nav id="tabs" role="tablist" aria-label="Conversations"></nav><div class="ag"><a href="../">All games</a><div data-langs></div></div>
 
@@ -96,27 +98,15 @@ header .tag{font-size:14px;opacity:.9;flex:1}
 <section id="stage">
   <button id="cloudBtn" aria-label="Tap Yutis to talk">
     <span class="ring"></span><span class="ring"></span>
-    <svg id="cloud" viewBox="0 0 290 200" aria-hidden="true">
-      <g id="cloudBody" fill="#fff">
-        <circle cx="80" cy="120" r="55"/><circle cx="140" cy="80" r="62"/><circle cx="205" cy="105" r="52"/>
-        <circle cx="240" cy="140" r="40"/><circle cx="50" cy="150" r="38"/>
-        <rect x="50" y="120" width="195" height="68" rx="34"/>
-      </g>
-      <ellipse class="eye" cx="112" cy="112" rx="11" ry="15" fill="#0d2a47"/>
-      <ellipse class="eye" cx="178" cy="112" rx="11" ry="15" fill="#0d2a47"/>
-      <circle cx="116" cy="106" r="4" fill="#fff"/><circle cx="182" cy="106" r="4" fill="#fff"/>
-      <ellipse cx="90" cy="140" rx="13" ry="8" fill="#ff9cc2"/><ellipse cx="200" cy="140" rx="13" ry="8" fill="#ff9cc2"/>
-      <path id="mouth" d="M128 138 Q145 166 162 138 Z" fill="#ff6fa5" stroke="#0d2a47" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M140 22 q6 -14 18 -10" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
-    </svg>
+    
     <span class="drops"><i></i><i></i><i></i></span>
   </button>
   <div id="sun"><svg viewBox="0 0 120 120" aria-hidden="true"><g class="rays" stroke="#ffb800" stroke-width="7" stroke-linecap="round"><path d="M60 6v16M60 98v16M6 60h16M98 60h16M22 22l11 11M87 87l11 11M98 22 87 33M33 87 22 98"/></g><circle cx="60" cy="60" r="28" fill="#ffd23f" stroke="#ffb800" stroke-width="4"/><circle cx="51" cy="56" r="3.5" fill="#0d2a47"/><circle cx="69" cy="56" r="3.5" fill="#0d2a47"/><path d="M50 67q10 9 20 0" stroke="#0d2a47" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
   <div id="rain" aria-hidden="true"></div>
   <div id="bolts" aria-hidden="true"><i><svg viewBox="0 0 40 80"><path d="M24 0 L6 44 H20 L12 80 L36 30 H22 L30 0 Z" fill="#ffe14d" stroke="#f5a300" stroke-width="2" stroke-linejoin="round"/></svg></i><i><svg viewBox="0 0 40 80"><path d="M24 0 L6 44 H20 L12 80 L36 30 H22 L30 0 Z" fill="#ffe14d" stroke="#f5a300" stroke-width="2" stroke-linejoin="round"/></svg></i></div>
   <div id="flash" aria-hidden="true"></div>
-  <p id="hint">Tap me to say hi!</p>
-  <div id="bubble" aria-live="polite"><span id="say">Hi! I'm Yutis, a cloud with opinions and zero umbrella. Tap me, or ask me for a joke, a riddle, a story or a game!</span> <span id="partial"></span></div>
+  <p id="toysay" hidden></p><p id="hint">Tap me to say hi!</p>
+  <div id="toys"><button type="button" data-t="stars">Play in the garden</button><button type="button" data-t="cookie">Ice cream</button><button type="button" data-t="dress">Clothes</button><button type="button" data-t="dance">Dance</button><button type="button" data-t="sun" data-w="sun" aria-pressed="false">Sun</button><button type="button" data-t="rain" data-w="rain" aria-pressed="false">Rain</button><button type="button" data-t="storm" data-w="storm" aria-pressed="false">Storm</button><button type="button" data-t="snow" data-w="snow" aria-pressed="false">Snow</button><button type="button" data-t="night" data-w="night" aria-pressed="false">Night</button></div><div id="bubble" aria-live="polite"><span id="say">Hi! I'm Yutis, a cloud with opinions and zero umbrella. Tap me, or ask me for a joke, a riddle, a story or a game!</span> <span id="partial"></span></div>
 </section>
 
 <style>
@@ -379,6 +369,7 @@ btn.onclick=async()=>{
 };
 function micPress(){if(!dict){noMic();return}if(listening){dict.stop().catch(()=>{});return}if(!micOK){openMic();return}if(speaking&&tts)tts.stop();listen()}
 $('#mic').onclick=micPress;
+window.yutiSay=t=>{if(listening||btn.classList.contains('think'))return;if(speaking&&tts)tts.stop();say.textContent=t;partial.textContent='';speak(t)};
 
 /* ---------- chat ---------- */
 function system(){return''}
@@ -460,5 +451,19 @@ $('#del').onclick=()=>{if(cur){removeChat(cur);say.textContent="Poof! That chat 
 .ag [data-langs] button[aria-pressed=true]{background:rgba(10,22,64,.86)!important;color:#fff!important}
 body>.ag{margin:6px 0 0}#cam,#prev,.off{display:none!important}#tabs{flex:none}body>.ag{color:#0d2a47;flex:none}body>.ag a,body>.ag [data-langs]{background:#fff}#stage{flex:none}@media(max-height:620px){#cloudBtn{width:min(56vw,240px)}#stage{min-height:0}#tabs{padding-bottom:4px}}@media(orientation:landscape) and (max-height:480px){#tabs{position:absolute;left:150px;top:6px;right:70px;padding:6px 0}header .tag{visibility:hidden}body>.ag{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:62px;flex-direction:column;align-items:flex-start;z-index:3}#cloudBtn{width:125px}#stage{padding-top:0}header{padding-top:8px}#bubble{padding:8px 14px;font-size:15px}#hint{margin:0;font-size:14px}}@keyframes agw{0%,99%{pointer-events:none}}.ag a,.ag button{animation:agw .7s}@media(max-width:440px){.ag{gap:8px 6px}.ag a{padding:0 9px;font-size:13px}.ag [data-langs] button{padding:0 8px!important;font-size:13px!important}}
 </style>
+<style>
+:root,:root[data-theme]{color-scheme:light;--card:#ffffffee;--soft:#e4f5fb;--ink:#12305a;--line:#bfe0ee}
+body{background:#6ad0e8!important}#c{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}header,#tabs,body>.ag,#stage,#log,#prev,form{position:relative;z-index:1}form{position:sticky;z-index:3}#sheet,#micSheet{z-index:9}
+header h1{text-shadow:0 3px 0 #12305a,0 0 16px #12305a90;font-size:40px}header .tag,#hint,#empty{text-shadow:0 1px 3px #12305a,0 0 10px #12305aa0;opacity:1}.ib{background:#12305ad0}.tab{background:#12305aa8}.tab[aria-selected=true]{background:#fff}.tab.new{background:var(--sun)}
+#cloudBtn{width:min(94vw,440px);aspect-ratio:1.28;touch-action:none;cursor:grab}#sun,#rain,#bolts,#flash,.drops{display:none!important}#stage{padding-top:0;min-height:0;grid-template-columns:minmax(0,1fr)}@media(max-width:480px){header .tag{visibility:hidden}}.ring{inset:14% 12%}
+#toys{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:8px 4px 6px;scrollbar-width:none;justify-content:safe center}#toys::-webkit-scrollbar{display:none}#toys button{flex:none;border:0;border-radius:20px;height:42px;padding:0 15px;font-weight:600;background:var(--sun);color:#12305a;box-shadow:0 3px 0 #12305a50}#toys [data-w]{background:#fff}#toys button[aria-pressed=true]{background:#12305a;color:#fff}
+#toysay{position:absolute;left:0;right:0;top:0;margin:0;text-align:center;font-weight:600;font-size:26px;line-height:1.1;color:#fff;text-shadow:0 2px 0 #12305a,0 0 12px #12305a;pointer-events:none;padding:0 16px;z-index:2}
+#hr{display:flex;align-items:center;gap:6px;background:#fff;color:#e83a6a;border-radius:22px;padding:0 13px;height:42px;font-weight:700;font-size:18px;flex:none}#hr svg{width:20px;height:20px;fill:currentColor}
+#bubble{color:var(--ink)}#txt{color:var(--ink)}
+@media(max-height:620px){#cloudBtn{width:min(66vw,240px)!important}#hint{display:none}#toys{padding:4px}#log{padding-bottom:20px}body>.ag{margin:0}#bubble{padding:10px 14px;font-size:16px;margin-top:6px}}
+@media(orientation:landscape) and (max-height:480px){#tabs{left:170px!important;right:140px!important;position:absolute!important}body>.ag{position:absolute!important}#stage{display:grid;grid-template-columns:minmax(230px,44%) 1fr;column-gap:14px;align-items:center;padding-left:max(16px,env(safe-area-inset-left,0px))}#cloudBtn{width:min(40vw,300px)!important;grid-row:1/4;justify-self:end}#bubble{margin:4px 0}#bubble::before{display:none}#toys{justify-content:flex-start}#hint{text-align:left;justify-self:start}#toysay{font-size:22px}}
+@media(orientation:landscape) and (min-width:900px) and (min-height:481px){#cloudBtn{width:min(46vw,560px,54vh)}body>.ag{position:absolute!important;left:16px;top:112px}}
+</style>
+<p id="fail" hidden style="position:fixed;inset:auto 0 40%;text-align:center;z-index:9">This device can't show 3D games.</p><i id="load" hidden></i><script src="look.js"></script><script src="base.js"></script><script src="props.js"></script><script src="sound.js"></script><script src="yutis.js"></script>
 </body>
 </html>

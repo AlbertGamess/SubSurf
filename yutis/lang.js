@@ -65,4 +65,40 @@ Whoa, too many questions at once — give me a few seconds to rain down!¦¡Uy, 
 Oops, I got a bit foggy. Try again?¦Uy, se me ha puesto niebla. ¿Otra vez?
 I went completely blank. Very cloud of me. Try again?¦Me he quedado en blanco. Muy de nube. ¿Otra vez?
 Poof! That chat evaporated.¦¡Puf! Esa charla se ha evaporado.
+Play in the garden¦Jugar en el jardín
+Ice cream¦Helado
+Clothes¦Ropa
+Dance¦Bailar
+Sun¦Sol
+Rain¦Lluvia
+Storm¦Tormenta
+Snow¦Nieve
+Night¦Noche
+Drag Yutis and rain on the flowers!¦¡Arrastra a Yutis y riega las flores!
+Get me more hearts and I will open my wardrobe!¦¡Consígueme más corazones y abriré mi armario!
+How do I look? Be honest. But not too honest.¦¿Qué tal estoy? Sé sincero. Pero no mucho.
+Fancy, right?¦Elegante, ¿eh?
+A cloud with style!¦¡Una nube con estilo!
+Oops, I needed that!¦¡Uy, qué ganas tenía!
+Free shower for everybody!¦¡Ducha gratis para todos!
+My friend the sun is here! Put on some cream.¦¡Ha venido mi amigo el sol! Ponte crema.
+Finally, some light for my good side!¦¡Por fin un poco de luz para mi lado bueno!
+Boom! I am not angry, I am just loud.¦¡Bum! No estoy enfadado, solo soy ruidoso.
+Thunder is only my tummy. I am hungry.¦El trueno es mi barriga. Tengo hambre.
+Brrr! Who left the fridge open?¦¡Brrr! ¿Quién ha dejado la nevera abierta?
+Snowball fight! You start.¦¡Guerra de bolas de nieve! Empieza tú.
+Good night, sea. Good night, whale.¦Buenas noches, mar. Buenas noches, ballena.
+Shhh. The whale is sleeping.¦Chis. La ballena está durmiendo.
+This is my song! Move, move!¦¡Esta es mi canción! ¡Muévete, muévete!
+I dance like nobody has an umbrella!¦¡Bailo como si nadie tuviera paraguas!
+New best! § flowers!¦¡Nuevo récord! ¡§ flores!
+We grew § flowers!¦¡Hemos cultivado § flores!
+Hee hee! That tickles!¦¡Jijiji! ¡Qué cosquillas!
+Careful, you will squeeze the rain out!¦¡Cuidado, que me sacas la lluvia!
+Look! Something new to wear!¦¡Mira! ¡Tengo algo nuevo que ponerme!
+Yum! It tastes like snow, but better!¦¡Ñam! ¡Sabe a nieve, pero mejor!
+Three scoops! You know me so well.¦¡Tres bolas! Qué bien me conoces.
+One more? For science?¦¿Otro más? ¿Por la ciencia?
+This device can't show 3D games.¦Este aparato no puede mostrar juegos en 3D.
+Hi! I'm Yutis, a cloud with opinions and zero umbrella. Tap me and say something!¦¡Hola! Soy Yutis, una nube con opiniones y sin paraguas. ¡Tócame y dime algo!
 `);
