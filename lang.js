@@ -24,7 +24,7 @@ Run in the tunnel and don't bump into your own echoes!¦¡Corre por el túnel y 
 Build in the sky and beat the cloud dragon, alone or with friends.¦Construye en el cielo y vence al dragón de nubes, solo o con amigos.
 Fly on farts, dodge plungers and eat beans.¦Vuela a pedos, esquiva desatascadores y come alubias.
 Hippos, robots and dragons are ill! Poke their bums and cure them.¦¡Hipopótamos, robots y dragones están malitos! Pínchales el culete y cúralos.
-A cloud that tells you jokes, riddles and stories.¦Una nube que te cuenta chistes, adivinanzas y cuentos.
+A fluffy 3D cloud that talks! Feed her, dress her, dance and catch stars.¦¡Una nube esponjosa en 3D que habla! Dale galletas, vístela, baila y coge estrellas.
 Your fluffiest friend knows jokes, riddles and games.¦Tu amigo más esponjoso se sabe chistes, adivinanzas y juegos.
 You are a bird. Fly far and bring food to your baby.¦Eres un pájaro. Vuela lejos y trae comida a tu bebé.
 Cook ramen for ghosts, dragons and grandmas on a rainy night.¦Cocina ramen para fantasmas, dragones y abuelas una noche de lluvia.

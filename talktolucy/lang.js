@@ -34,4 +34,36 @@ Tell me a fun fact¦Dime algo curioso
 I'm listening¦Te escucho
 The microphone has no permission. You can write to Lucy.¦El micrófono no tiene permiso. Puedes escribirle a Lucy.
 The microphone is not available now. You can write to Lucy.¦El micrófono no está disponible ahora. Puedes escribirle a Lucy.
+Stars¦Estrellas
+Cookie¦Galleta
+Clothes¦Ropa
+Dance¦Bailar
+Rainbow¦Arcoíris
+Rain¦Lluvia
+Snow¦Nieve
+Night¦Noche
+Drag Lucy and catch stars!¦¡Arrastra a Lucy y coge estrellas!
+Look, I have new clothes! They look great on me!¦¡Mira, tengo ropa nueva! ¡Me queda genial!
+Get me hearts and I will have more clothes!¦¡Consígueme corazones y tendré más ropa!
+I look so pretty!¦¡Qué guapa estoy!
+Do you like how it looks on me?¦¿Te gusta cómo me queda?
+I'm so stylish!¦¡Voy a la moda!
+Oh, that tickles! I'm raining!¦¡Uy, qué cosquillas! ¡Estoy lloviendo!
+Here comes the water! Do you have an umbrella?¦¡Agua va! ¿Tienes paraguas?
+Brrr! Fresh snowflakes!¦¡Brrr! ¡Copos de nieve recién hechos!
+It's snowing today! Shall we make a snowman?¦¡Hoy nieva! ¿Hacemos un muñeco?
+A rainbow! It's the best slide in the sky.¦¡Un arcoíris! Es el mejor tobogán del cielo.
+Look at those colours!¦¡Mira qué colores!
+Good night, moon. So many stars!¦Buenas noches, luna. ¡Cuántas estrellas!
+So many stars! Shall we count them?¦¡Cuántas estrellas! ¿Las contamos?
+Let's dance! Shake your bones! Well, I don't have any.¦¡A bailar! ¡Mueve el esqueleto! Bueno, yo no tengo.
+I love this song!¦¡Esta canción me encanta!
+New best! § stars!¦¡Nuevo récord! ¡§ estrellas!
+We caught § stars!¦¡Hemos cogido § estrellas!
+Hee hee! That tickles!¦¡Jijiji! ¡Qué cosquillas!
+I love cuddles!¦¡Me encantan los mimos!
+Yum! So good!¦¡Ñam! ¡Qué rica!
+Mmm! Chocolate, my favourite!¦¡Mmm! ¡De chocolate, mi favorita!
+Another one, another one!¦¡Otra, otra!
+This device can't show 3D games.¦Este aparato no puede mostrar juegos en 3D.
 `);
