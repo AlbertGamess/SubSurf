@@ -60,7 +60,8 @@ You are the naughty cat. Smash it all and don't get caught!¦Eres el gato travie
 Get out before Mom catches you with her slipper! A little scary.¦¡Escapa antes de que mamá te pille con la zapatilla! Da un poco de miedo.
 You are a poo! Slide down the pipes and pop up in the neighbour's loo.¦¡Eres una caca! Baja por las tuberías y sal en el váter del vecino.
 Buy funny creatures, lock your base and steal from the others!¦¡Compra criaturas locas, cierra tu base y róbales a los demás!
-Fly the little plane, land in the snow and explore two countries.¦Pilota la avioneta, aterriza en la nieve y explora dos países.
+Ride your snowboard, jump, do flips and run from the avalanche!¦¡Baja en tu tabla, salta, haz piruetas y huye de la avalancha!
+Fly the little plane, play in the snow and sleep in your mountain house.¦Pilota la avioneta, juega en la nieve y duerme en tu casa de la montaña.
 Hide in a big house, or look for everybody else!¦¡Escóndete en una casa grande o busca a todos los demás!
 Wake up in a strange place, free your friends and escape. Scary!¦Despiertas en un sitio raro. ¡Libera a tus amigos y escapa! ¡Da miedo!
 Look for keys in a dark house with candles. A little scary!¦Busca llaves en una casa oscura con velas. ¡Da un poco de miedo!

@@ -5,12 +5,12 @@
 <script src="play.js"></script>
 <script src="lang.js"></script>
 <script src="shine.js" data-post="off" data-air="snow"></script>
-<title>Fly to Sweden and Switzerland</title>
-<meta name="description" content="Fly to Sweden and Switzerland: a free 3D flying game. Fly the little plane, land in the snow and explore Sweden and Switzerland.">
+<title>Fly to Switzerland</title>
+<meta name="description" content="Fly to Switzerland: a free 3D flying game. Fly the little plane to Switzerland, play in the snow and sleep in your mountain house.">
 <meta name="theme-color" content="#7fa6d6">
-<meta property="og:title" content="Fly to Sweden and Switzerland">
-<meta property="og:description" content="a free 3D flying game. Fly the little plane, land in the snow and explore Sweden and Switzerland.">
-<meta property="og:image" content="https://albertgames.com/flytosweden/cover.jpg">
+<meta property="og:title" content="Fly to Switzerland">
+<meta property="og:description" content="a free 3D flying game. Fly the little plane to Switzerland, play in the snow and sleep in your mountain house.">
+<meta property="og:image" content="https://albertgames.com/flytoswitzerland/cover.jpg">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -41,15 +41,13 @@ svg{display:block;width:100%;height:100%}
 </head><body>
 <style>
 #menu{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:max(26px,env(safe-area-inset-top)) 18px max(26px,env(safe-area-inset-bottom));background:linear-gradient(#0b5fa5cc,#0b5fa500 38%,#0a254000 62%,#0a2540aa)}
-#menu h1{margin:0;font-weight:900;font-size:clamp(36px,10vmin,76px);line-height:.95;text-align:center;text-shadow:0 3px 18px #0a254088}
+#menu h1{margin:0;font-weight:900;font-size:clamp(42px,12vmin,88px);line-height:.95;text-align:center;text-shadow:0 3px 18px #0a254088}
 #langs{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 #langs button{min-width:158px;height:66px;border-radius:33px;background:var(--yel);color:var(--ink);font-size:22px;font-weight:900;box-shadow:0 6px 0 #b98f00}
 #langs button:active{transform:translateY(4px);box-shadow:0 2px 0 #b98f00}
-#dest{display:flex;gap:16px}#dest button{width:150px;padding:12px 10px 10px;border-radius:24px;background:#fff;color:var(--ink);font-size:21px;font-weight:900;box-shadow:0 6px 0 #0a254066}#dest button i{display:block;width:74px;height:74px;margin:0 auto 7px;border-radius:14px;overflow:hidden}#dest button:active{transform:translateY(4px)}
-@media(max-height:480px){#dest button i{width:52px;height:52px}#dest button{padding:8px}}
 #load{font-size:20px;min-height:66px;display:grid;place-items:center;text-shadow:0 1px 6px #0a2540}
 </style>
-<div id="menu"><div class="ag agt"><a href="../">All games</a><div data-langs></div></div><h1>Fly to Sweden<br>&amp; Switzerland</h1><div><div id="load">…</div><div id="langs" hidden><button id="es">Español</button><button id="en">English</button></div><div id="dest" hidden><button id="d0"><i></i><span></span></button><button id="d1"><i></i><span></span></button></div></div></div>
+<div id="menu"><div class="ag agt"><a href="../">All games</a><div data-langs></div></div><h1>Fly to<br>Switzerland</h1><div><div id="load">…</div><div id="langs" hidden><button id="es">Español</button><button id="en">English</button></div></div></div>
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;z-index:3}
 #hud button{pointer-events:auto;position:absolute;border-radius:50%;background:#0a2540a6;border:3px solid #ffffffd9;display:grid;place-items:center}
@@ -59,7 +57,8 @@ svg{display:block;width:100%;height:100%}
 #top{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
 #stars{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;height:50px;padding:0 16px 0 10px;border-radius:25px;background:var(--yel);color:var(--ink);font-size:24px;font-weight:900}
 #stars svg{width:30px;height:30px}
-#bMute{right:0;top:0}#bCam{right:60px;top:0}#bSun{right:120px;top:0}#bWho{right:60px;top:0}#bFlag{right:180px;top:0;overflow:hidden}#hud #bFlag svg{width:100%;height:100%}
+#bMute{right:0;top:0}#bCam{right:60px;top:0}#bSun{right:120px;top:0}#bWho{right:60px;top:0}#hud #bHome{right:180px;top:0;background:#fff;color:#c8202a}#hud #bHome.pul{animation:pul 1s infinite alternate}
+#rm{position:absolute;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px}#hud #rm button{position:static;width:clamp(56px,16vmin,78px);height:clamp(56px,16vmin,78px);background:#fff;color:var(--ink)}#hud #rm button:first-child{background:var(--yel)}
 #say{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 64px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(88vw,560px);padding:9px 18px;border-radius:20px;background:#0a2540cc;font-size:18px;text-align:center;opacity:0;transition:opacity .3s}
 #stick{position:absolute;left:max(24px,env(safe-area-inset-left));bottom:max(28px,env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;border:3px solid #ffffffb0;background:#0a254055}
 #knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff;box-shadow:0 3px 10px #0006}
@@ -84,10 +83,10 @@ svg{display:block;width:100%;height:100%}
 <div id="hud" hidden>
  <div id="stick"><div id="knob"></div></div>
  <button id="mark"><b></b><span></span><em></em></button>
- <div id="top"><div id="stars"></div><button class="sm" id="bFlag"></button><button class="sm" id="bWho"></button><button class="sm" id="bSun"></button><button class="sm" id="bCam"></button><button class="sm" id="bMute"></button></div>
+ <div id="top"><div id="stars"></div><button class="sm" id="bHome"></button><button class="sm" id="bWho"></button><button class="sm" id="bSun"></button><button class="sm" id="bCam"></button><button class="sm" id="bMute"></button></div>
  <div id="say" role="status"></div><div id="prog"></div>
  <div id="bar" hidden><div id="zone"></div><div id="pin"></div></div>
- <button id="bA" hidden></button><button id="bB" hidden></button><button id="bGas"></button><button id="bBrk"></button><div id="thr"><i></i></div>
+ <div id="rm" hidden></div><button id="bA" hidden></button><button id="bB" hidden></button><button id="bGas"></button><button id="bBrk"></button><div id="thr"><i></i></div>
 </div><div id="flash"></div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}</script>
 <script type="module" src="game.js"></script>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <script src="play.js"></script>
 <script src="lang.js"></script>
-<script src="shine.js" data-glow=".3"></script>
 <script src="lib/peerjs.min.js"></script>
 <script src="lib/party.js"></script>
 <script src="lib/friends.js"></script>
+<script src="shine.js" data-glow=".3"></script>
 <title>Brainrot Heist</title>
 <meta name="description" content="Brainrot Heist: a free 3D game. Buy funny creatures, earn coins, lock your base and steal from the others.">
 <meta name="theme-color" content="#8fd0ee">
@@ -54,10 +54,12 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 #mode button{width:min(42vw,190px);min-width:0;padding:16px 10px;font-size:27px;line-height:1.05}#mode button+button{background:#7a3ff0;box-shadow:0 6px 0 #43209a}#mode svg{display:block;width:84px;height:84px;margin:0 auto 8px}#mode small{display:block;font-size:16px;margin-top:5px}
 #pin{width:min(100%,330px);background:#1d1230e6;border-radius:24px;padding:16px;text-align:center}#pin p{margin:14px 0 8px;font-size:18px}#pin>button{width:100%}#pin output{display:block;font-size:40px;letter-spacing:.3em;text-indent:.3em;min-height:48px;line-height:48px;color:var(--y)}
 #pin #pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#menu #pad button{min-width:0;min-height:54px;padding:0;font-size:26px;background:#4a3a78;box-shadow:0 4px 0 #2a1f4c;touch-action:manipulation}
+#people{width:min(100%,420px);background:#1d1230e6;border-radius:24px;padding:16px}#people h2{margin:0 0 12px;text-align:center;font-size:28px;font-weight:400}#menu #people button{min-width:0;width:calc(50% - 7px);padding:10px 6px 12px;font-size:20px;line-height:1.15;background:#4a3a78;box-shadow:0 5px 0 #2a1f4c}#people svg{display:block;width:62px;height:70px;margin:0 auto 6px}#people small{display:block;font-size:16px;color:#7dff8e}#people em{display:block;font-style:normal;font-size:14px;color:#ffd21f}
 #gift{width:100%;max-width:760px;max-height:62vh;overflow-y:auto;touch-action:pan-y;background:#1d1230e6;border-radius:22px;padding:14px}#gift h2{margin:0 0 12px;text-align:center;font-size:26px;font-weight:400}#gift div{gap:10px}#menu #gift button{min-width:0;width:calc(50% - 5px);max-width:170px;padding:8px;font-size:16px;line-height:1.1;background:#5a30d0;box-shadow:0 5px 0 #341a86;touch-action:manipulation}#gift canvas{width:100%;display:block}
 </style>
 <section id="menu"><div class="ag agt"><a href="../">All games</a><div data-langs></div></div><h1 class="out">Brainrot<br>Heist</h1><p id="load" class="out" role="status">Loading… 0%</p>
 <div id="langs" hidden><button id="en" lang="en">English</button><button id="es" lang="es">Español</button></div>
+<div id="peopleW" hidden><section id="people"><h2 class="out"></h2><div></div></section></div>
 <div id="mode" hidden><button id="pub"><svg viewBox="0 0 84 84" fill="none" stroke="#1d1230" stroke-width="4" stroke-linejoin="round"><path d="M42 20V9" stroke="#fff" stroke-width="5"/><circle cx="42" cy="8" r="5" fill="#ffd21f"/><rect x="14" y="20" width="56" height="42" rx="12" fill="#fff"/><rect x="23" y="31" width="38" height="17" rx="8" fill="#1d1230"/><circle cx="33" cy="39.500" r="4.500" fill="#ff4a5c" stroke="none"/><circle cx="51" cy="39.500" r="4.500" fill="#ff4a5c" stroke="none"/><path d="M24 62v14h36V62" fill="#c8ccd4"/><path d="M6 34v16M78 34v16" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg><span></span><small></small></button><button id="prv"><svg viewBox="0 0 84 84" stroke="#1d1230" stroke-width="4"><path d="M25 38V26a17 17 0 0134 0v12" fill="none" stroke="#fff" stroke-width="9"/><rect x="14" y="36" width="56" height="40" rx="10" fill="#ffd21f"/><circle cx="42" cy="53" r="6" fill="#1d1230" stroke="none"/><path d="M42 54v11" stroke-width="6" stroke-linecap="round"/></svg><span></span><small></small></button></div>
 <div id="pinW" hidden><section id="pin"><button id="mk"></button><p></p><output id="pinO"></output><div id="pad"></div></section></div>
 <section id="gift" hidden><h2 class="out"></h2><div></div></section></section>
@@ -143,8 +145,8 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), pick=a=>a[R()*a.length|0], dist2
 const step=async p=>{$('load').textContent=`Loading… ${p}%`;await new Promise(r=>setTimeout(r,20))};
 
 /* ---------- words ---------- */
-const TX={en:{buy:'Buy',steal:'Steal!',sell:'Sell',full:'Base full',got:'Yours!',thief:'Thief! Slap him!',lost:'They stole it!',caught:'Caught!',run:'Run home!',all:'You got them all!',safe:'Saved!',join:'Joining…',shop:'Shop',max:'MAX',neu:'New!',pub:['Public','With robots'],prv:['Private','Alone or with friends'],mk:'New server',cd:'Or type your friend’s code',code:'Code',back:'Your brainrots are back!',wait:'Loading…',sure:'Are You Sure?',ask:['Do you want to sell this ','?'],yes:'Yes',no:'No',rar:['Common','Uncommon','Rare','Epic','Legendary','Mythic','Divine','Secret'],box:'Lucky box',evs:['','Gold rush!','Galaxy night!','Rush hour!','Lava time!','Coin rain!'],it:['Fast shoes','Bat','Long lasers','Guard robot','Money machine','Invisible cloak','Coin magnet','Crown','Lucky clover','Rebirth'],de:['Run faster','Hit harder and further','Lasers stay on longer','Zaps thieves','More coins','12 seconds, one use','Coins come by themselves','Just to show off','Rarer ones appear','Everything earns more, forever']},
-es:{buy:'Comprar',steal:'¡Robar!',sell:'Vender',full:'Base llena',got:'¡Es tuyo!',thief:'¡Ladrón! ¡Pégale!',lost:'¡Te lo han robado!',caught:'¡Te han pillado!',run:'¡Corre a tu base!',all:'¡Los tienes todos!',safe:'¡Salvado!',join:'Entrando…',shop:'Tienda',max:'MÁX',neu:'¡Nuevo!',pub:['Público','Con robots'],prv:['Privado','Solo o con amigos'],mk:'Servidor nuevo',cd:'O escribe el código de tu amigo',code:'Código',back:'¡Tus brainrots han vuelto!',wait:'Cargando…',sure:'¿Estás seguro?',ask:['¿Quieres vender este ','?'],yes:'Sí',no:'No',rar:['Común','Poco común','Raro','Épico','Legendario','Mítico','Divino','Secreto'],box:'Caja sorpresa',evs:['','¡Fiebre del oro!','¡Noche galaxia!','¡Hora punta!','¡Lava!','¡Lluvia de monedas!'],it:['Zapatillas veloces','Bate','Láser largo','Robot guardián','Máquina de dinero','Capa invisible','Imán de monedas','Corona','Trébol de la suerte','Renacer'],de:['Corres más','Pegas más fuerte y lejos','El láser dura más','Dispara a los ladrones','Más monedas','12 segundos, un uso','Las monedas vienen solas','Para presumir','Salen más raros','Todo gana más, para siempre']}};
+const TX={en:{buy:'Buy',steal:'Steal!',sell:'Sell',full:'Base full',got:'Yours!',thief:'Thief! Slap him!',lost:'They stole it!',caught:'Caught!',run:'Run home!',all:'You got them all!',safe:'Saved!',join:'Joining…',shop:'Shop',max:'MAX',neu:'New!',who:'Who is playing?',pl:'Player',nw:'New game',now:'Playing now',pub:['Public','With robots'],prv:['Private','Alone or with friends'],mk:'New server',cd:'Or type your friend’s code',code:'Code',back:'Your brainrots are back!',wait:'Loading…',sure:'Are You Sure?',ask:['Do you want to sell this ','?'],yes:'Yes',no:'No',rar:['Common','Uncommon','Rare','Epic','Legendary','Mythic','Divine','Secret'],box:'Lucky box',evs:['','Gold rush!','Galaxy night!','Rush hour!','Lava time!','Coin rain!'],it:['Fast shoes','Bat','Long lasers','Guard robot','Money machine','Invisible cloak','Coin magnet','Crown','Lucky clover','Rebirth'],de:['Run faster','Hit harder and further','Lasers stay on longer','Zaps thieves','More coins','12 seconds, one use','Coins come by themselves','Just to show off','Rarer ones appear','Everything earns more, forever']},
+es:{buy:'Comprar',steal:'¡Robar!',sell:'Vender',full:'Base llena',got:'¡Es tuyo!',thief:'¡Ladrón! ¡Pégale!',lost:'¡Te lo han robado!',caught:'¡Te han pillado!',run:'¡Corre a tu base!',all:'¡Los tienes todos!',safe:'¡Salvado!',join:'Entrando…',shop:'Tienda',max:'MÁX',neu:'¡Nuevo!',who:'¿Quién juega?',pl:'Jugador',nw:'Partida nueva',now:'Jugando ahora',pub:['Público','Con robots'],prv:['Privado','Solo o con amigos'],mk:'Servidor nuevo',cd:'O escribe el código de tu amigo',code:'Código',back:'¡Tus brainrots han vuelto!',wait:'Cargando…',sure:'¿Estás seguro?',ask:['¿Quieres vender este ','?'],yes:'Sí',no:'No',rar:['Común','Poco común','Raro','Épico','Legendario','Mítico','Divino','Secreto'],box:'Caja sorpresa',evs:['','¡Fiebre del oro!','¡Noche galaxia!','¡Hora punta!','¡Lava!','¡Lluvia de monedas!'],it:['Zapatillas veloces','Bate','Láser largo','Robot guardián','Máquina de dinero','Capa invisible','Imán de monedas','Corona','Trébol de la suerte','Renacer'],de:['Corres más','Pegas más fuerte y lejos','El láser dura más','Dispara a los ladrones','Más monedas','12 segundos, un uso','Las monedas vienen solas','Para presumir','Salen más raros','Todo gana más, para siempre']}};
 let T=TX.en;
 
 /* ---------- renderer ---------- */
@@ -522,7 +524,7 @@ function fill(b,sv){(Array.isArray(sv)?sv:[]).slice(0,8).forEach((q,i)=>{if(Arra
 function bot(i){const a=agents[i];if(a.carry)drop(a);clearBase(bases[i]);a.human=a.net=false;a.cash=150;a.up=cleanUp();a.cloak=0;a.state='idle';a.t=4;a.w=null;toBase(a);if(!robots())return;give(bases[i],pick(byTier[0]));give(bases[i],pick(byTier[0]));give(bases[i],pick(byTier[1]))}
 const SEATS=bases.map((b,i)=>i);SEATS.slice(1).forEach(bot);
 for(let i=0;i<8;i++){const e=spawn(i<6?[0,3,byTier[1][4],6,byTier[2][9],byTier[5][3]][i]:pick(byTier[i%3]),0,'carpet');e.p.set(-30+i*8,.03,0)}
-const KEY='brainrot-heist-1';
+let prof=1;const keyOf=n=>'brainrot-heist-1'+(n>1?'-p'+n:'');let KEY=keyOf(1);
 /* progress stays on each player's own device and travels with them into whichever base they get */
 /* t: when it was last played, c: 1 once it has been compared with the account copy, g: presents already given, o: brainrots still owed because the base was full */
 let meta={t:0,c:0,g:{},o:[]};
@@ -723,7 +725,7 @@ function net(dt){if(!room||!playing||(netT-=dt)>0)return;netT=.08;const D=.08,no
     if(gone[i]>(p&&q.to==self?40:q?.to?.5:4)){pe[i]=null;bot(i);return}if(!p)return;
     const c=q.p;if(Array.isArray(c)&&c[3]===i){a.tx=clamp(num(c[0]),-46,46);a.tz=clamp(num(c[1]),-21,21);a.tf=num(c[2]);a.fc=clamp(num(q.fc)|0,0,NB)}
     if(Array.isArray(q.q)&&c?.[3]===i)for(const k of q.q.slice(0,12))if(k[0]>ack[i]){ack[i]=k[0];exec(a,k[1],k[1]=='u'||k[1]=='m'?{id:k[2]}:ents.find(e=>e.id===k[2]))}})
-   room.presence({v:srv,w:pack(),to:null,p:null,q:null,sv:null}).catch(()=>{});return}}
+   room.presence({k:prof,v:srv,w:pack(),to:null,p:null,q:null,sv:null}).catch(()=>{});return}}
  const H=P.find(p=>p.peer==to);
  if(H&&ok(H)&&H.presence.w){lost=0;try{unpack(H.presence.w)}catch{}
   const i=pe.indexOf(self);if(i<0)seated=false;else if(!seated||i!=seat){seated=true;queue=[];setSeat(i)}
@@ -731,7 +733,7 @@ function net(dt){if(!room||!playing||(netT-=dt)>0)return;netT=.08;const D=.08,no
  else{const h=H?.presence.to&&H.presence.to!=self?H.presence.to:hosts.find(p=>p.presence.w.pe.includes(self))?.peer;
   if(h){const keep=!!hosts.find(p=>p.peer==h&&p.presence.w.pe.includes(self));if(keep&&seated){to=h;lastB=null;lost=0}else follow(h)}
   else{lost+=D;const c=P.filter(p=>p.presence.to==to&&ok(p)).map(p=>p.peer);if((lost>.4&&c.every(q=>self<q))||lost>5)lead(self)}}
- if(!host())room.presence({v:srv,w:null,to,p:[r2(me.p.x),r2(me.p.z),r2(me.face),seated?seat:-1,++tick],q:queue,sv:mine,fc:me.fc||0}).catch(()=>{})}
+ if(!host())room.presence({k:prof,v:srv,w:null,to,p:[r2(me.p.x),r2(me.p.z),r2(me.face),seated?seat:-1,++tick],q:queue,sv:mine,fc:me.fc||0}).catch(()=>{})}
 $('who').innerHTML=BC.map(c=>`<svg viewBox="0 0 26 30"><path d="M2 28c0-9 4-12 11-12s11 3 11 12z" fill="#${c.toString(16).padStart(6,'0')}" stroke="#1d1230" stroke-width="2.5"/><circle cx="13" cy="9" r="6.5" fill="#ffd9b0" stroke="#1d1230" stroke-width="2.5"/></svg>`).join('');
 
 /* ---------- main loop ---------- */
@@ -801,25 +803,32 @@ await step(95);
 function start(l){lang=l;T=TX[l];document.documentElement.lang=l;audio();$('menu').hidden=true;for(const e of ents)if(e.lab){e.lab.material.ref--;e.g.remove(e.lab);e.lab=null}me.fc=Object.keys(st.found).length;draw();$('hud').hidden=false;playing=true;time=0;setSeat(0);if(!home.slots.some(Boolean))spawn(0,0,'carpet').p.set(-19,.03,0);say('Brainrot!')}
 /* ---------- the account copy: the same base on every device ----------
    Kept in this artifact's own database, in a private place only that person can read. */
-const cloud={ref:null,ok:false,last:'',busy:false,owner:false,done:false};
+const cloud={refs:{},datas:{},ok:false,last:'',busy:false,owner:false,done:false};
 const worth=d=>(+d.m||0)+(Array.isArray(d.s)?d.s:[]).reduce((a,q)=>a+(q&&TYPES[q[0]]?TYPES[q[0]].p*(MUT[q[1]]?.x||1):0),0);
 cloud.ready=(async()=>{const c=window.claude;if(!c?.use)return;const[db,user]=await Promise.all([c.use('db'),c.use('user')]);
  cloud.owner=(await user?.isOwner())||false;const id=await user?.id();if(!db||!id)return;
- const ref=db.doc('data/users/'+id+'/save');const snap=await ref.get();cloud.ref=ref;cloud.data=snap.exists?snap.data():null;cloud.ok=!snap.metadata?.fromCache||snap.exists})().catch(()=>{});
+ const refs={},data={};await Promise.all([1,2,3,4].map(async n=>{const ref=db.doc('data/users/'+id+'/save'+(n>1?n:'')),q=await ref.get();refs[n]=ref;data[n]=q.exists?q.data():null}));cloud.refs=refs;cloud.datas=data;cloud.ok=true})().catch(()=>{});
 /* before playing: take the newer copy; a device that was never compared before only wins if it holds more */
-function merge(){if(cloud.done)return;cloud.done=true;if(!cloud.ok)return;const d=cloud.data;
+function merge(){if(cloud.done)return;cloud.done=true;if(!cloud.ok)return;const d=cloud.datas[prof];
  if(d&&(meta.c?(+d.t||0)>meta.t:worth(d)>=worth(mine))){const g=meta.g,f=st.found;adopt(d);Object.assign(meta.g,g);if(!meta.c)Object.assign(st.found,f);clearBase(bases[0]);fill(bases[0],mine.s);me.cash=mine.m;me.up=cleanUp(mine.u)}
  meta.c=1;save(1)}
-async function push(){if(!cloud.ok||!cloud.done||cloud.busy)return;const d=full(),{t,...x}=d,j=JSON.stringify(x);if(j==cloud.last)return;cloud.busy=true;try{await cloud.ref.set(JSON.parse(JSON.stringify(d)));cloud.last=j}catch(e){if(e?.code=='invalid_argument')cloud.ok=false}cloud.busy=false}
+async function push(){if(!cloud.ok||!cloud.done||cloud.busy)return;save();const d=full(),{t,...x}=d,j=JSON.stringify(x);if(j==cloud.last)return;cloud.busy=true;try{await cloud.refs[prof].set(JSON.parse(JSON.stringify(d)));cloud.last=j}catch(e){if(e?.code=='invalid_argument')cloud.ok=false}cloud.busy=false}
 setInterval(()=>{if(playing&&seated)push()},12000);
 /* brainrots owed to somebody are handed over as soon as there is a free place */
 function giveOwed(){if(!meta.o.length||!host()||!seated)return;let n=0;while(meta.o.length&&free(home)>=0){const[ty,mu]=meta.o.shift();place(spawn(ty,mu,'slot'),home,free(home));st.found[ty]=1;n++}if(n){save(1);setTimeout(()=>{msg(T.back,'#7dff8e',3);sfx.win()},1200)}}
 /* 27 December: the owner's base was lost; this puts back what stood in it, once */
-function rescue(){if(!cloud.owner||meta.g.rescue1)return;meta.g.rescue1=1;for(const q of GK)meta.g[q]=1;
+function rescue(){if(prof!=1||!cloud.owner||meta.g.rescue1)return;meta.g.rescue1=1;for(const q of GK)meta.g[q]=1;
  const have=home.slots.filter(Boolean).map(e=>e.ty+'/'+e.mut);for(const q of[[194,5],[155,5],[161,5],[183,4],[172,3],[197,1],[167,1],[163,1]]){const i=have.indexOf(q.join('/'));if(i>=0)have.splice(i,1);else meta.o.push(q)}
  me.cash=Math.max(num(me.cash),7034640475113);me.up=me.up.map((v,i)=>Math.max(v,[3,2,2,2,3,0,1,1,2,1][i]));save(1)}
+/* several people can share one Claude account: each picks their own player, with their own base, money and book */
+function useProfile(n){prof=n;KEY=keyOf(n);cloud.done=false;cloud.last='';adopt({});try{adopt(JSON.parse(localStorage[KEY]))}catch{}if(n==1)try{for(const q of GK)if(localStorage[q])meta.g[q]=1}catch{}
+ clearBase(bases[0]);fill(bases[0],mine.s);me.cash=mine.m;me.up=cleanUp(mine.u)}
+function choosePlayer(){return new Promise(done=>{const w=$('peopleW'),box=w.querySelector('div');w.querySelector('h2').textContent=T.who;const live=new Set((room?.peers()||[]).filter(p=>!p.sameTab&&p.isMe&&p.presence.k&&Date.now()-p.updatedAt<4000).map(p=>p.presence.k));
+ box.replaceChildren(...[1,2,3,4].map(n=>{let d=cloud.datas[n],q=null;try{q=JSON.parse(localStorage[keyOf(n)])}catch{}if(!d||(q&&q.c&&(+q.t||0)>(+d.t||0))||(q&&!q.c&&worth(q)>worth(d)))d=q||d;
+  const b=document.createElement('button'),sm=document.createElement('small'),num=d&&d.f?Object.keys(d.f).length:0;b.id='player'+n;b.innerHTML=$('who').children[n-1].outerHTML;b.append(T.pl+' '+n,sm);sm.textContent=d&&(num||d.s?.some(Boolean))?money(+d.m||0)+'  '+num+'/'+NB:T.nw;if(live.has(n)){const e=document.createElement('em');e.textContent=T.now;b.append(e)}
+  b.onclick=()=>{w.hidden=true;done(n)};return b}));w.hidden=false})}
 async function enter(l){if(enter.on)return;enter.on=true;T=TX[l];audio();$('langs').hidden=true;$('load').hidden=false;$('load').textContent=T.wait;
- await Promise.race([cloud.ready,new Promise(q=>setTimeout(q,9000))]);$('load').hidden=true;merge();rescue();giveOwed();
+ await Promise.race([cloud.ready,new Promise(q=>setTimeout(q,9000))]);$('load').hidden=true;useProfile(await choosePlayer());merge();rescue();giveOwed();
  for(const[id,w]of[['pub',T.pub],['prv',T.prv]]){$(id).querySelector('span').textContent=w[0];$(id).querySelector('small').textContent=w[1]}$('mode').hidden=false;
  const go=v=>{srv=v;$('mode').hidden=$('pinW').hidden=true;if(!robots()){agents.forEach((a,i)=>{if(!a.human)bot(i)});$('room').textContent=T.code+' '+room.code;$('room').hidden=false}begin(l)};
  $('pub').onclick=()=>go('pub');$('prv').onclick=async()=>{const f=await window.claude.use('room').catch(()=>null);if(!f)return;room=f;return go('p0000');$('mode').hidden=true;$('pinW').hidden=false;$('mk').textContent=T.mk;$('pin').querySelector('p').textContent=T.cd;let n='';const show=()=>$('pinO').textContent=n.padEnd(4,'·');show();
@@ -832,10 +841,10 @@ const GIFT='brainrot-heist-gift-elephant';
 /* one-time present: the galaxy crocodile castle that was stolen */
 const GIFT2='brainrot-heist-gift-croc',CROC=TYPES.findIndex(t=>t.n=='Coccodrillelli Castellelli');
 /* given on the menu, or while playing as soon as there is a free place */
-function giveCroc(){try{if(meta.g[GIFT2]||!host()||!seated||!(me.up[9]>0)||!(st.found[CROC]||me.cash>=1e10)||free(home)<0)return;meta.g[GIFT2]=1}catch{return}
+function giveCroc(){try{if(prof!=1||meta.g[GIFT2]||!host()||!seated||!(me.up[9]>0)||!(st.found[CROC]||me.cash>=1e10)||free(home)<0)return;meta.g[GIFT2]=1}catch{return}
  place(spawn(CROC,5,'slot'),home,free(home));save(1);setTimeout(()=>{msg(T.got+' '+TYPES[CROC].n,'#b48cff',3);say(TYPES[CROC].n);sfx.win()},1200)}
 function begin(l){giveCroc();
- let due=false;try{due=!meta.g[GIFT]&&me.up[9]>0&&free(home)>=0}catch{}
+ let due=false;try{due=prof==1&&!meta.g[GIFT]&&me.up[9]>0&&free(home)>=0}catch{}
  if(!due)return start(l);
  const all=TYPES.map((t,i)=>i).filter(i=>i<NB&&TYPES[i].n.startsWith('Elefant')).sort((a,b)=>TYPES[a].p-TYPES[b].p),had=all.filter(i=>st.found[i]),list=had.length?had:all;
  const take=i=>{meta.g[GIFT]=1;place(spawn(i,5,'slot'),home,free(home));st.found[i]=1;save(1);$('gift').hidden=true;start(l)};
