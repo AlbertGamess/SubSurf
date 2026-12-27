@@ -88,7 +88,7 @@ Roll the dice and collect 27 auras. Can you get The Universe?¦Tira el dado y co
 Flip the bottle and land it on the next thing!¦¡Lanza la botella y haz que caiga de pie!
 Fly with whales through pink clouds and grow your family.¦Vuela con ballenas entre nubes rosas y haz crecer tu familia.
 Dive deep, leap high and collect pearls!¦¡Bucea hondo, salta alto y coge perlas!
-You are the detective. Find the clues and catch the right guest!¦Eres el detective. ¡Busca pistas y atrapa al invitado correcto!
+Somebody turns the guests into ghosts. Find the clues and catch the right one!¦Alguien convierte a los invitados en fantasmas. ¡Encuentra las pistas y atrápalo!
 Somebody stole grandma's purse! Find the thief and throw a pie.¦¡Han robado el bolso de la abuela! Busca al ladrón y tírale una tarta.
 Do naughty things in town and run before they catch you!¦¡Haz trastadas en el pueblo y corre antes de que te pillen!
 He is lost in the crowd! Look at the photo and find your penguin.¦¡Se ha perdido entre la gente! Mira la foto y busca a tu pingüino.
