@@ -31,7 +31,7 @@ Cook ramen for ghosts, dragons and grandmas on a rainy night.¦Cocina ramen para
 Catch every pizza before it hits the floor!¦¡Coge todas las pizzas antes de que toquen el suelo!
 Drive around a sunny city and deliver packages in time.¦Conduce por una ciudad soleada y reparte paquetes a tiempo.
 Seven crazy mini fights for one or two players.¦Siete combates locos para uno o dos jugadores.
-Fling your comet from planet to planet.¦Lanza tu cometa de planeta en planeta.
+Pull, aim and let gravity bend your comet around the planets!¦¡Tira, apunta y deja que la gravedad curve tu cometa entre planetas!
 Fly your rocket from planet to planet and beat the giant UFO!¦¡Vuela con tu cohete de planeta en planeta y vence al ovni gigante!
 You are a very hungry frog. Eat every mosquito!¦Eres una rana con mucha hambre. ¡Cómete todos los mosquitos!
 Build a raft, scare the sharks and sail home.¦Construye una balsa, espanta tiburones y vuelve a casa.
