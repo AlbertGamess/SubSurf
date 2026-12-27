@@ -11,7 +11,7 @@ Ride the Christmas train with Pip the bear and bring back the lost bell chimes.�
 Get the right toys and bring them to every house before midnight!¦¡Consigue los juguetes y llévalos a cada casa antes de medianoche!
 Buy the gifts, fly the sleigh and find the right chimneys.¦Compra los regalos, vuela en el trineo y busca las chimeneas buenas.
 Ski down, jump and collect presents, alone or with a friend!¦¡Baja esquiando, salta y recoge regalos, solo o con un amigo!
-Only move when Susi says so. A little scary!¦Muévete solo si lo dice Susi. ¡Da un poco de miedo!
+Do what Susi says, but only when she says: Susi says!¦¡Haz lo que Susi dice, pero solo si dice: Susi dice!
 Swim, ride and run to beat three rivals.¦Nada, pedalea y corre para ganar a tres rivales.
 Dad is running! Change lanes, jump and catch him.¦¡Papá corre! Cambia de carril, salta y píllalo.
 Chop, fry and stack! Beat the cat, the robot and the dragon chef!¦¡Corta, fríe y monta! ¡Gana al gato, al robot y al chef dragón!
