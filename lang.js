@@ -10,7 +10,7 @@ Go into the old house, find the coins and get out. A little scary!¦Entra en la 
 Ride the Christmas train with Pip the bear and bring back the lost bell chimes.¦Sube al tren de Navidad con el osito Pip y recupera las campanitas perdidas.
 Wrap presents, buy toys and bring them to the children before midnight.¦Envuelve regalos, compra juguetes y llévalos a los niños antes de medianoche.
 Buy the gifts, fly the sleigh and find the right chimneys.¦Compra los regalos, vuela en el trineo y busca las chimeneas buenas.
-Ski down the mountain alone or with a friend on the same screen.¦Baja esquiando por la montaña, solo o con un amigo en la misma pantalla.
+Ski down, jump and collect presents, alone or with a friend!¦¡Baja esquiando, salta y recoge regalos, solo o con un amigo!
 Only move when Susi says so. A little scary!¦Muévete solo si lo dice Susi. ¡Da un poco de miedo!
 Swim, ride and run to beat three rivals.¦Nada, pedalea y corre para ganar a tres rivales.
 Dad is running! Change lanes, jump and catch him.¦¡Papá corre! Cambia de carril, salta y píllalo.
