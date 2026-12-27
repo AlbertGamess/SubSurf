@@ -43,7 +43,7 @@ Roll down four mountains, swallow everything and eat the moon!¦Rueda por cuatro
 The cat plays, you repeat! Learn 20 famous songs.¦¡El gato toca y tú repites! Aprende 20 canciones famosas.
 Call cats, robots, ghosts and pirates in 3D. Everybody is weird!¦¡Llama a gatos, robots, fantasmas y piratas en 3D! ¡Todos son raros!
 They woke him up with Christmas. Chew the lights and dodge the hugs!¦Le han despertado con la Navidad. ¡Muerde las luces y esquiva los abrazos!
-Escape from a giant poop toy with teeth, alone or with a friend. Scary!¦Escapa de un peluche gigante de caca con dientes, solo o con un amigo. ¡Da miedo!
+Shoot your plunger and run from the giant poop toy, alone or with a friend. Now 18 floors, little poops and a shop! Scary.¦Dispara tu desatascador y huye del juguete caca gigante, solo o con un amigo. ¡Ahora 18 pisos, caquitas y tienda! Da miedo.
 Search a dark house for five nights, alone or with a friend. Very scary!¦Busca en una casa a oscuras durante cinco noches, solo o con un amigo. ¡Da mucho miedo!
 Tidy up before Mum opens the door with her frying pan!¦¡Ordena tu cuarto antes de que mamá abra la puerta con la sartén!
 Find the keys and hide from him in a dark old house. Scary!¦Busca las llaves y escóndete de él en una casa vieja y oscura. ¡Da miedo!
