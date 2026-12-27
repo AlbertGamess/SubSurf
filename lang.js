@@ -42,7 +42,7 @@ Roll down four mountains, swallow everything and eat the moon!¦Rueda por cuatro
 49 games in one! Fly through all of them and beat the giant bosses.¦¡49 juegos en uno! Vuela por todos y vence a los jefes gigantes.
 Play famous songs on the piano with a cat that sings.¦Toca canciones famosas al piano con un gato que canta.
 Call cats, robots, ghosts and pirates in 3D. Everybody is weird!¦¡Llama a gatos, robots, fantasmas y piratas en 3D! ¡Todos son raros!
-You are a grumpy badger. Wreck Christmas and run from the hugs!¦Eres un tejón gruñón. ¡Arruina la Navidad y huye de los abrazos!
+They woke him up with Christmas. Chew the lights and dodge the hugs!¦Le han despertado con la Navidad. ¡Muerde las luces y esquiva los abrazos!
 Escape from a giant poop toy with teeth, alone or with a friend. Scary!¦Escapa de un peluche gigante de caca con dientes, solo o con un amigo. ¡Da miedo!
 Search a dark house for five nights, alone or with a friend. Very scary!¦Busca en una casa a oscuras durante cinco noches, solo o con un amigo. ¡Da mucho miedo!
 Tidy up before Mum opens the door with her frying pan!¦¡Ordena tu cuarto antes de que mamá abra la puerta con la sartén!
