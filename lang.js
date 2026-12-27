@@ -48,7 +48,7 @@ Search a dark house for five nights, alone or with a friend. Very scary!¦Busca 
 Tidy up before Mum opens the door with her frying pan!¦¡Ordena tu cuarto antes de que mamá abra la puerta con la sartén!
 Find the keys and hide from him in a dark old house. Scary!¦Busca las llaves y escóndete de él en una casa vieja y oscura. ¡Da miedo!
 You are a little fox. Find the glowing seeds and wake six giant trees!¦Eres un pequeño zorro. ¡Busca las semillas que brillan y despierta seis árboles gigantes!
-Coloured notes fall. Hit the right keys at the right time!¦Caen notas de colores. ¡Toca la tecla buena a tiempo!
+Play 20 famous songs in front of a dancing crowd!¦¡Toca 20 canciones famosas delante de un público que baila!
 All games¦Todos los juegos
 Close¦Cerrar
 Next game¦Próximo juego
