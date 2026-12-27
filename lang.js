@@ -89,7 +89,7 @@ Flip the bottle and land it on the next thing!¦¡Lanza la botella y haz que cai
 Fly with whales through pink clouds and grow your family.¦Vuela con ballenas entre nubes rosas y haz crecer tu familia.
 Dive deep, leap high and collect pearls!¦¡Bucea hondo, salta alto y coge perlas!
 You are the detective. Find the clues and catch the right guest!¦Eres el detective. ¡Busca pistas y atrapa al invitado correcto!
-Read the clues, find the thief and get grandma's money back!¦¡Lee las pistas, busca al ladrón y recupera el dinero de la abuela!
+Somebody stole grandma's purse! Find the thief and throw a pie.¦¡Han robado el bolso de la abuela! Busca al ladrón y tírale una tarta.
 Do naughty things in town and run before they catch you!¦¡Haz trastadas en el pueblo y corre antes de que te pillen!
 He is lost in the crowd! Look at the photo and find your penguin.¦¡Se ha perdido entre la gente! Mira la foto y busca a tu pingüino.
 Hit the moves at the right time and go viral!¦¡Haz los pasos a tiempo y hazte viral!
