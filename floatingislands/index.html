@@ -76,6 +76,7 @@ addEventListener('pagehide',save);document.addEventListener('visibilitychange',f
 return{data:d,snapshot:function(x){f=x},ready:function(b){b(d||{})}}})();
 </script>
 <script src="lib/peerjs.min.js"></script><script src="lib/party.js"></script><script src="lib/three.min.js"></script>
+<script src="shine.js" data-glow=".3" data-contrast=".45"></script>
 <script>
 {
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),R=Math.random,TAU=Math.PI*2;

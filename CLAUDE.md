@@ -26,6 +26,7 @@ The owner is young. Use short, simple sentences and explain new words. Say what 
 
 - **English and Spanish.** `play.js` (the same file in every folder) translates the page, the canvas and the voice. The texts are in `<game>/lang.js`, one per line: `English¦Spanish`, with `§` for anything that changes. On the website the two buttons only show on the home page, never inside a game: the owner wants it tidy. `<div data-langs></div>` stays in each game's menu, because in Claude the games have no home page and show the buttons there. The choice is saved in `albertgames-lang` for the whole website.
 - **Sound on iPhone.** `play.js` wakes the sound after a touch and plays it with the silent switch on. Load `play.js` and `lang.js` first in `<head>`, before the game.
+- **Light and effects.** `shine.js` (the same file in every folder, loaded after `play.js` and after `three.min.js`) adds glow, light, floating dust or snow, button sparkles and confetti. Each game sets its own look on the script tag. It switches itself off on slow devices. `play.js` also sends all sound through one mixer. `christmas/` uses neither.
 - **iPhone screens.** Test 375 x 553, 390 x 664, 390 x 844 and 750 x 342 (sideways, with the notch). Nothing may be covered or cut off.
 - **The same changes in Claude.** When a game changes here, update its artifact in Claude too, and the other way round.
 

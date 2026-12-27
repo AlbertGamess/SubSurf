@@ -60,6 +60,7 @@ addEventListener('pagehide',save);document.addEventListener('visibilitychange',f
 return{data:d,snapshot:function(x){f=x},ready:function(b){b(d||{})}}})();
 </script>
 <script src="lib/three.min.js"></script>
+<script src="shine.js" data-glow=".35"></script>
 <script>
 {
 const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;

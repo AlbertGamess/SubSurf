@@ -14,6 +14,17 @@ if(Real){
   var P=Real.prototype,sus=P.suspend,res=P.resume;
   if(sus)P.suspend=function(){this.__off=true;return sus.apply(this,arguments)};
   if(res)P.resume=function(){this.__off=false;return res.apply(this,arguments)};
+  /* everything a game plays goes through one mixer: warmer, a little echo, and nothing too loud or too quiet */
+  var N=W.AudioNode&&AudioNode.prototype,cn=N&&N.connect,dc=N&&N.disconnect,Out=W.AudioDestinationNode;
+  if(cn&&Out){
+    var mixer=function(c){if(c.__mix!==undefined)return c.__mix;c.__mix=null;try{
+      var i=c.createGain(),lo=c.createBiquadFilter(),hi=c.createBiquadFilter(),cp=c.createDynamicsCompressor(),up=c.createGain(),cv=c.createConvolver(),cut=c.createBiquadFilter(),wet=c.createGain(),n=c.sampleRate*1.3|0,b=c.createBuffer(2,n,c.sampleRate);
+      for(var k=0;k<2;k++){var d=b.getChannelData(k),f=0;for(var j=0;j<n;j++){var q=j/n;f+=(Math.random()*2-1-f)*(.75-.6*q);d[j]=f*Math.pow(1-q,3.2)*Math.min(1,j/260)}}
+      cv.buffer=b;lo.type='lowshelf';lo.frequency.value=170;lo.gain.value=2.5;hi.type='highshelf';hi.frequency.value=5200;hi.gain.value=1.8;cut.type='highpass';cut.frequency.value=260;wet.gain.value=.2;
+      cp.threshold.value=-15;cp.knee.value=14;cp.ratio.value=3.2;cp.attack.value=.004;cp.release.value=.18;up.gain.value=1.08;
+      cn.call(i,lo);cn.call(lo,hi);cn.call(hi,cp);cn.call(i,cut);cn.call(cut,cv);cn.call(cv,wet);cn.call(wet,cp);cn.call(cp,up);cn.call(up,c.destination);c.__mix=i}catch(e){}return c.__mix};
+    N.connect=function(d){if(d instanceof Out&&!this.context.startRendering){var m=mixer(this.context);if(m){cn.call(this,m);return d}}return cn.apply(this,arguments)};
+    N.disconnect=function(d){if(d instanceof Out&&this.context.__mix)return dc.call(this,this.context.__mix);return dc.apply(this,arguments)}}
 }
 var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function session(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
