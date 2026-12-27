@@ -1,0 +1,5 @@
+'use strict';
+const mkS=(top,mid,hor,sun,fog,o={})=>({k:'day',top,mid,hor,sun,si:1.7,az:.55,el:.65,cloud:.5,cC:'#fff4f0',cD:hor,fog,fd:.004,deep:top,shal:hor,hs:'#fff4f0',hg:fog,hi:.68,wave:0,snow:.05,ex:.86,glow:1.6,...o}),SAVE='sugarorbit3-',PFLOOR=-1e5,GY=0,PLACES=[mkS('#ff6a8a','#ff9a8a','#ffe4b0','#fff4dc','#ffc8a8'),mkS('#2a9ad8','#7adcf0','#d8ffe8','#fff4d8','#a8f0dc'),mkS('#8a4ae0','#d08af8','#ffd0f4','#fff0fa','#e0a8f4'),mkS('#1a0c3e','#4a2a8a','#d85ab0','#ffe0f4','#6a3a98',{ex:.95,star:1,cloud:.3,cC:'#8a5ac0',cD:'#3a1a6a',glow:3})],
+ SONG={n:8,s:'pluck',bpm:[112,138,170],key:[0,4,-1,5],p:[[0,4,7],[5,9,12],[2,5,9],[7,11,14]],m:[[24,,19,16,19,,24,],[21,24,21,17,21,,,],[17,,21,17,14,,17,],[23,21,19,17,19,,,]]},
+ CFG={worlds:['Donut sky','Fruit sea','Lollipop clouds','Candy galaxy'],oldBest:'',keepCombo:1,comboTime:9,final:'The sweetest jumper ever!',bossWin:'The giant jelly melted!',
+ shop:[{n:'Chick',p:0,d:'Tiny and brave'},{n:'Cat',p:120,d:'It shows where it will jump'},{n:'Frog',p:300,d:'It saves itself once in every run'},{n:'Golden bear',p:700,d:'Two times more coins'},{n:'Unicorn',p:1400,d:'It jumps faster'}]};
