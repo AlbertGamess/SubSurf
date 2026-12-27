@@ -47,6 +47,7 @@ Escape from a giant poop toy with teeth, alone or with a friend. Scary!¦Escapa 
 Search a dark house for five nights, alone or with a friend. Very scary!¦Busca en una casa a oscuras durante cinco noches, solo o con un amigo. ¡Da mucho miedo!
 Tidy up before Mum opens the door with her frying pan!¦¡Ordena tu cuarto antes de que mamá abra la puerta con la sartén!
 Find the keys and hide from him in a dark old house. Scary!¦Busca las llaves y escóndete de él en una casa vieja y oscura. ¡Da miedo!
+You are a little fox. Find the glowing seeds and wake six giant trees!¦Eres un pequeño zorro. ¡Busca las semillas que brillan y despierta seis árboles gigantes!
 Coloured notes fall. Hit the right keys at the right time!¦Caen notas de colores. ¡Toca la tecla buena a tiempo!
 All games¦Todos los juegos
 Close¦Cerrar

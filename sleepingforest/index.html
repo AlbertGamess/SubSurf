@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The sleeping forest</title>
+<meta name="claude:search" content="A long 3D forest adventure game played with pictures and music, no reading needed. You are a furry fox crossing six forests: autumn, glowing mushrooms, snow, embers and stars. Solve mazes, ride rafts, copy crystal songs, bring glowing seeds to each great tree, beat its guardian and open the path to the next forest. Double jump, hop from monster to monster, ride a deer, glide, become a giant fox, win golden races and collect silly hats. Works with touch or keyboard. A Zelda-like action adventure.">
+<script src="play.js"></script>
+<script src="lang.js"></script>
+<meta name="description" content="The Sleeping Forest: a free 3D adventure. You are a little fox. Find the glowing seeds, wake six giant trees and beat their guardians. Plays in your browser, no account needed.">
+<meta property="og:title" content="The Sleeping Forest"><meta property="og:description" content="A little fox wakes up six magic forests. A free 3D adventure."><meta property="og:image" content="https://albertgames.com/sleepingforest/cover.jpg">
+<meta name="theme-color" content="#17353a"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:Grandstander;font-weight:100 900;src:url(fonts/grandstander.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#17353a;color:#fff3cf;font:700 18px Grandstander,"Trebuchet MS",sans-serif;overflow:hidden;overscroll-behavior:none}
+body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#h{touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;padding:0;display:grid;place-items:center}
+button:focus-visible{outline:4px solid #fff3cf;outline-offset:3px}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(66px,9vh) 20px 8vh;pointer-events:none}
+#title h1{margin:0;font-size:clamp(42px,11.5vw,84px);font-weight:800;line-height:.98;text-align:center;max-width:8em;text-shadow:0 3px 0 #0b2324,0 0 34px #0b2324cc}
+.ag{position:fixed;left:12px;top:12px;display:flex;gap:8px;align-items:center;pointer-events:auto}.ag a{color:#fff3cf;background:#07141ab0;border-radius:22px;padding:0 16px;height:44px;display:grid;place-items:center;text-decoration:none;font-size:16px}.ag [data-langs]{background:#07141ab0}.ag a:focus-visible{outline:4px solid #fff3cf;outline-offset:3px}
+#title.end h1{visibility:hidden}
+#play{pointer-events:auto;width:104px;height:104px;border-radius:50%;background:#ffc94d;box-shadow:0 8px 0 #b86a1f,0 16px 30px #0008;animation:p 1.6s ease-in-out infinite}
+#play:active{translate:0 6px;box-shadow:0 2px 0 #b86a1f}
+@keyframes p{50%{scale:1.07}}
+#load{width:min(240px,60vw);height:14px;border-radius:9px;background:#0b2324;padding:3px;margin-bottom:44px}#bar{height:100%;width:4%;border-radius:6px;background:#ffc94d;transition:width .3s}
+#fail{max-width:20em;text-align:center;background:#0b2324;padding:14px 18px;border-radius:14px}
+#hit,#leap{position:fixed;border-radius:50%;background:#ffc94de6;box-shadow:0 6px 0 #b86a1f}
+#hit{right:max(20px,env(safe-area-inset-right,0px));bottom:max(30px,env(safe-area-inset-bottom,0px));width:92px;height:92px}
+#leap{right:max(112px,calc(env(safe-area-inset-right,0px) + 92px));bottom:max(92px,calc(env(safe-area-inset-bottom,0px) + 62px));width:72px;height:72px;background:#7fe0d2e6;box-shadow:0 5px 0 #23786e}
+#leap.new{animation:p .7s ease-in-out infinite;outline:5px solid #fff3cf}
+#hit:active,#leap:active{translate:0 5px;box-shadow:0 1px 0 #0006}
+#snd{position:fixed;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:#07141ab0}
+#star{--f:0deg;position:fixed;right:max(34px,env(safe-area-inset-right,0px));bottom:max(142px,calc(env(safe-area-inset-bottom,0px) + 112px));width:66px;height:66px;border-radius:50%;background:radial-gradient(circle,#24343a 58%,transparent 60%),conic-gradient(#ffc23a var(--f),#0b1c22c0 0)}#star svg{opacity:.4}#star.full svg{opacity:1}#star.full{background:radial-gradient(circle,#b83a1e 58%,transparent 60%),conic-gradient(#ffe27a 360deg,#0000 0);animation:p .7s ease-in-out infinite;box-shadow:0 0 26px #ffc23a}
+#hat{position:fixed;right:12px;top:96px;width:44px;height:44px;border-radius:50%;background:#07141ab0}
+#snd.off path:last-child{display:none}
+#fade{position:fixed;inset:0;background:#fffaf0;opacity:0;pointer-events:none;transition:opacity .55s}#fade.on{opacity:1}
+#ask{position:fixed;right:64px;top:12px;width:44px;height:44px;border-radius:50%;background:#07141ab0;font-size:26px;line-height:1;z-index:3}
+#help{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#06141acc;padding:14px}
+#box{position:relative;width:min(680px,100%);max-height:100%;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;background:#12333a;border-radius:24px;padding:22px 22px 26px;box-shadow:0 20px 60px #000a}
+#box h2{margin:0 52px 12px 0;font-size:28px;line-height:1.1}#box h2+*{margin-top:0}#box h2:not(:first-of-type){margin-top:24px;font-size:24px}
+#shut{position:sticky;float:right;margin-bottom:-46px;top:0;width:46px;height:46px;border-radius:50%;background:#ffc94d;z-index:1}
+#goal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0}#goal li{background:#0b2329;border-radius:16px;padding:12px 8px;text-align:center;font-size:16px;line-height:1.25}#goal svg{width:58px;height:58px;display:block;margin:0 auto 6px}
+#keys,#good{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:8px 18px;margin:0;padding:0;list-style:none}
+#keys li,#good li{display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px;line-height:1.25}#keys span:first-child{flex:none;width:122px;display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+kbd{font:inherit;font-size:16px;color:#3a1c0c;background:#fff3cf;border-radius:9px;padding:6px 10px;box-shadow:0 4px 0 #b59a68;min-width:34px;text-align:center}
+#good svg{flex:none;width:42px;height:42px}#keys svg{width:46px;height:46px}
+@media(max-width:420px){#goal li{font-size:14px}#box{padding:18px 16px 22px}#keys span:first-child{width:104px}#keys svg{width:42px;height:42px}}
+@media(max-height:430px){#title{padding:52px 20px 12px}#title h1{font-size:46px}#play{width:84px;height:84px}#star{right:206px;bottom:24px}#hat{top:12px;right:116px}#hit{bottom:18px}#leap{bottom:62px}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" role="img" aria-label="A little fox in a deep forest"></canvas><canvas id="h"></canvas>
+<div id="title"><div class="ag"><a href="../">All games</a><div data-langs></div></div><h1>The sleeping forest</h1>
+<div id="load" role="progressbar" aria-label="Loading"><div id="bar"></div></div><p id="fail" hidden>This game needs 3D graphics. Try reloading.</p>
+<button id="play" aria-label="Play" hidden><svg width="46" height="46" viewBox="0 0 46 46"><path d="M13 6 L39 23 L13 40Z" fill="#5a2a12" stroke="#5a2a12" stroke-width="5" stroke-linejoin="round"/></svg></button></div>
+<button id="hit" aria-label="Tail spin" hidden><svg width="58" height="58" viewBox="0 0 58 58" fill="none" stroke="#5a2a12" stroke-width="6" stroke-linecap="round"><path d="M46 17A21 21 0 1 0 50 32"/><path d="M48 6v12H36"/><circle cx="29" cy="29" r="5" fill="#5a2a12"/></svg></button>
+<button id="leap" aria-label="Leap" hidden><svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="#0f4a43" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 34Q20 4 38 26"/><path d="M39 13v14H26"/></svg></button>
+<button id="snd" aria-label="Sound on or off"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff3cf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v6h4l6 5V5L7 10Z" fill="#fff3cf"/><path d="M17 9q3 4 0 8M20 6q6 7 0 14"/></svg></button>
+<button id="star" aria-label="Giant fox" hidden><svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 3l5 11.500 12.500 1.200-9.400 8.300 2.700 12.200L20 29.800 9.200 36.200l2.700-12.200L2.500 15.700 15 14.500Z" fill="#ffd24a" stroke="#5a2a12" stroke-width="2.4" stroke-linejoin="round"/></svg></button>
+<button id="hat" aria-label="Change hat" hidden><svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="#fff3cf" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8 19V5q7-3 14 0v14" fill="#b8324a"/><path d="M2 20q13 5 26 0"/></svg></button>
+<button id="ask" aria-label="Help">?</button>
+<div id="help" hidden><div id="box" role="dialog" aria-modal="true" aria-labelledby="ht">
+<button id="shut" aria-label="Close help"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#5a2a12" stroke-width="5" stroke-linecap="round"><path d="M4 4l14 14M18 4L4 18"/></svg></button>
+<h2 id="ht">What to do</h2>
+<ol id="goal">
+<li><svg viewBox="0 0 58 58"><path d="M29 6C46 24 44 50 29 50S12 24 29 6Z" fill="#5fd4ff"/><ellipse cx="23" cy="32" rx="3.500" ry="8" fill="#fff" opacity=".8"/></svg>Find the glowing seeds</li>
+<li><svg viewBox="0 0 58 58"><path d="M25 32h8l4 22H21Z" fill="#8a5d3c"/><circle cx="18" cy="26" r="12" fill="#ff9dbd"/><circle cx="40" cy="26" r="12" fill="#ff9dbd"/><circle cx="29" cy="17" r="14" fill="#ffc3d6"/></svg>Bring them to the big tree</li>
+<li><svg viewBox="0 0 58 58" fill="none" stroke="#7dffd0" stroke-width="4" stroke-linecap="round"><path d="M22 28C8 24 8 14 9 6M14 20l-8-3M36 28c14-4 14-14 13-22M44 20l8-3"/><path d="M20 27h18l-4 20q-5 6-10 0Z" fill="#2c5a50"/><path d="M25 34v2M33 34v2" stroke="#fff"/></svg>Beat the guardian to open the next forest</li></ol>
+<h2 id="kt">Keys</h2><ul id="keys"></ul>
+<h2>Good things</h2><ul id="good"></ul></div></div>
+<div id="fade"></div>
+<script src="lib/three.min.js"></script>
+<script src="shine.js" data-post="off"></script>
+<script src="gfx.js"></script><script src="creatures.js"></script><script src="world.js"></script><script src="audio.js"></script><script src="fun.js"></script><script src="more.js"></script><script src="help.js"></script><script src="game.js"></script>
+</body></html>

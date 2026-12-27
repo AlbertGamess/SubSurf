@@ -589,6 +589,18 @@ A free piano game. Coloured notes fall and you play them. Four songs, three leve
 - Records and progress are saved only on your device. The keys start with `pianoparty`
 - `pianoparty/fonts/`: free fonts (SIL Open Font License)
 
+## The Sleeping Forest
+
+![The Sleeping Forest](sleepingforest/cover.jpg)
+
+A free 3D adventure. You are a little fox. Find the glowing seeds, wake six giant trees and beat their guardians.
+
+- Works on computers and on phones and tablets, in English and Spanish
+- `sleepingforest/index.html` is the page; the game is in `gfx.js`, `creatures.js`, `world.js`, `audio.js`, `fun.js`, `more.js`, `help.js` and `game.js`; `lib/three.min.js` is three.js r159 (MIT)
+- `shine.js` runs with `data-post="off"`, because the game has its own light and glow
+- Progress is saved only on your device. The keys start with `sleeping-forest`
+- `sleepingforest/fonts/`: Grandstander (SIL Open Font License)
+
 ## Pip's Parcel Run
 
 ![Pip's Parcel Run](christmas/cover.jpg)
