@@ -97,5 +97,5 @@ The kitten is ill. Give it what it asks for!¦El gatito está malito. ¡Dale lo 
 Hold to grab a flower, let go to fly!¦¡Mantén pulsado para agarrar una flor y suelta para volar!
 Hop from sweet to sweet and unlock funny friends!¦¡Salta de dulce en dulce y consigue amigos graciosos!
 Pop the balloons before they fly away, but not the bombs!¦¡Pincha los globos antes de que se escapen, pero no las bombas!
-One tap! Hop over the ice with a little penguin.¦¡Un toque! Salta sobre el hielo con un pingüinito.
+Hop over the ice, ride whales and escape from the hungry seal!¦¡Salta por el hielo, sube a orcas y escapa de la foca con hambre!
 We are still building this planet. Come back soon and see what lands here!¦Todavía estamos construyendo este planeta. ¡Vuelve pronto!`);
