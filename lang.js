@@ -6,7 +6,7 @@ Look after five babies for a day. Now with a shop, new rooms, helpers and balloo
 The cows ran away! Bring them home and save the lettuces.¦¡Las vacas se han escapado! Llévalas a casa y salva las lechugas.
 Drive, race and throw paint on a volcano island.¦Conduce, corre y lanza pintura en una isla con volcán.
 The sea keeps rising. Be the last one standing!¦El mar no deja de subir. ¡Sé la última persona en pie!
-Go into the old house, find the coins and get out. A little scary!¦Entra en la casa vieja, busca las monedas y sal. ¡Da un poco de miedo!
+Go into the dark house with your flashlight. Now in spooky 3D! A little scary.¦Entra en la casa oscura con tu linterna. ¡Ahora en 3D! Da un poco de miedo.
 Ride the Christmas train with Pip the bear and bring back the lost bell chimes.¦Sube al tren de Navidad con el osito Pip y recupera las campanitas perdidas.
 Get the right toys and bring them to every house before midnight!¦¡Consigue los juguetes y llévalos a cada casa antes de medianoche!
 Buy the gifts, fly the sleigh and find the right chimneys.¦Compra los regalos, vuela en el trineo y busca las chimeneas buenas.
