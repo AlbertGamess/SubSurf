@@ -14,7 +14,7 @@ Ski down, jump and collect presents, alone or with a friend!¦¡Baja esquiando, 
 Only move when Susi says so. A little scary!¦Muévete solo si lo dice Susi. ¡Da un poco de miedo!
 Swim, ride and run to beat three rivals.¦Nada, pedalea y corre para ganar a tres rivales.
 Dad is running! Change lanes, jump and catch him.¦¡Papá corre! Cambia de carril, salta y píllalo.
-Chop, fry and stack burgers to beat a cat and a robot.¦Corta, fríe y monta hamburguesas para ganar a un gato y a un robot.
+Chop, fry and stack! Beat the cat, the robot and the dragon chef!¦¡Corta, fríe y monta! ¡Gana al gato, al robot y al chef dragón!
 Find the keys, hide and escape from your sister!¦¡Encuentra las llaves, escóndete y escapa de tu hermana!
 Shine your light, save the boats and beat the giant kraken!¦¡Ilumina el mar, salva los barcos y vence al kraken gigante!
 Baby bears, lions and pigs have stinky diapers! Be quick!¦¡Bebés osos, leones y cerditos tienen pañales apestosos! ¡Date prisa!
