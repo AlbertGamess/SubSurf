@@ -106,4 +106,57 @@ Use the left indicator¦Pon el intermitente izquierdo
 Nice and slow¦Despacito
 Pedestrian crossing: let them pass¦Peatón cruzando: déjalo pasar
 Zebra crossing ahead¦Paso de cebra cerca
+Do the five lessons, then take the test. Earn coins for the garage!¦Haz las cinco lecciones y luego el examen. ¡Gana monedas para el garaje!
+Night drive¦Conducir de noche
+At night you see less, so go slower.¦De noche se ve menos, así que ve más despacio.
+Your headlights show the road in front of you.¦Tus faros enseñan la calle que tienes delante.
+Watch the traffic lights: they are easy to see at night.¦Mira los semáforos: de noche se ven muy bien.
+Rainy day¦Día de lluvia
+The road is wet: the car needs more metres to stop.¦La calle está mojada: el coche necesita más metros para parar.
+Brake early and softly.¦Frena pronto y con suavidad.
+Leave more space to the car in front.¦Deja más espacio con el coche de delante.
+Snow day¦Día de nieve
+Snow is very slippery. Do everything slowly.¦La nieve resbala mucho. Hazlo todo despacio.
+Turn the wheel gently, or the car slides.¦Gira el volante con cuidado, o el coche patina.
+Brake long before the junction.¦Frena mucho antes del cruce.
+Rush hour¦Hora punta
+There are many cars. Be patient.¦Hay muchos coches. Ten paciencia.
+Keep looking far ahead.¦Mira siempre lejos, hacia delante.
+Tap the middle of the wheel to use the horn, only if you need it.¦Toca el centro del volante para pitar, solo si hace falta.
+The big trip¦El gran viaje
+Drive all around the city without faults.¦Da la vuelta a toda la ciudad sin faltas.
+This trip has everything: lights, STOP signs and zebra crossings.¦Este viaje lo tiene todo: semáforos, STOP y pasos de cebra.
+Expert test¦Examen de experto
+It is night and it rains. This is the hardest test.¦Es de noche y llueve. Este es el examen más difícil.
+Taxi driver¦Taxista
+Follow the blue arrows and stop in the yellow box.¦Sigue las flechas azules y para en el cuadro amarillo.
+Pick people up and take them where they want to go.¦Recoge a la gente y llévala adonde quiera ir.
+You have 4 minutes. Drive well and you earn more coins!¦Tienes 4 minutos. ¡Si conduces bien, ganas más monedas!
+Pick up the passenger¦Recoge al pasajero
+Drop off the passenger¦Deja al pasajero
+Garage¦Garaje
+School car¦Coche de autoescuela
+Red¦Rojo
+Ocean blue¦Azul mar
+Pink¦Rosa
+Taxi¦Taxi
+Night black¦Negro noche
+Police¦Policía
+Gold¦Oro
+Thank you! +§¦¡Gracias! +§
+Try to drive without faults.¦Intenta conducir sin faltas.
+Perfect drive!¦¡Viaje perfecto!
+Good morning!¦¡Buenos días!
+Take me to the park, please.¦Llévame al parque, por favor.
+Take me to the bakery, please.¦Llévame a la panadería, por favor.
+Take me to the school, please.¦Llévame al colegio, por favor.
+Take me to the cinema, please.¦Llévame al cine, por favor.
+Take me to the toy shop, please.¦Llévame a la juguetería, por favor.
+Take me to the beach bus, please.¦Llévame al autobús de la playa, por favor.
+Take me to the museum, please.¦Llévame al museo, por favor.
+Take me to the pool, please.¦Llévame a la piscina, por favor.
+Taxi shift done¦Turno de taxi terminado
+Passengers: §¦Pasajeros: §
+Best shift: §¦Mejor turno: §
+Again¦Otra vez
 `);
