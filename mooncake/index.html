@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="play.js"></script>
+<script src="lang.js"></script>
+<script src="lib/three.min.js"></script>
+<script src="shine.js" data-glow=".35" data-air="star"></script>
+<title>The Moon's Lost Cake</title>
+<meta name="description" content="The Moon's Lost Cake: a free spoken story game with dice, for one to four players. Find the birthday cake of the Moon.">
+<meta name="theme-color" content="#0a0c1c">
+<meta property="og:title" content="The Moon's Lost Cake">
+<meta property="og:description" content="a free spoken story game with dice, for one to four players. Find the birthday cake of the Moon.">
+<meta property="og:image" content="https://albertgames.com/mooncake/cover.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:100 900;font-style:normal;src:url(fonts/baloo-2.woff2) format("woff2");font-display:swap}
+</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:light;--ice:#ffe6ec;--ink:#36101f;--red:#d3194b;--white:#fff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#000;color:var(--ink);font:600 17px/1.25 "Baloo 2",ui-rounded,"Trebuchet MS",sans-serif;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #1b7bd6;outline-offset:2px}
+svg{display:block}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>
+.ag{display:flex;gap:8px 10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ag[hidden]{display:none!important}
+.ag a{display:grid;place-items:center;min-height:42px;padding:0 13px;border:2px solid currentColor;border-radius:12px;color:inherit;background:none;text-decoration:none;font:800 14px/1 system-ui,sans-serif;touch-action:manipulation}
+.ag a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ag [data-langs] button{min-height:38px!important;min-width:0!important;width:auto!important;height:auto!important;padding:0 11px!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;font:800 14px/1 system-ui,sans-serif!important;color:inherit!important}
+.ag [data-langs] button[aria-pressed=true]{background:rgba(10,22,64,.86)!important;color:#fff!important}
+.agt{position:absolute;margin:0;z-index:40;justify-content:flex-start;gap:8px;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 12px);color:#fff;pointer-events:none;text-shadow:none;letter-spacing:0;transform:none;width:auto;height:auto;padding:0;background:none}.agt>*{pointer-events:auto}.agt a,.agt [data-langs]{background:#0b1230b8;border-color:#ffffffb0!important}.agt a{font-size:14px!important;min-height:42px;color:#fff;box-shadow:none}
+body:has(#hud:not([hidden])) .agt{display:none}@media(orientation:portrait) and (max-height:600px){#title{top:calc(env(safe-area-inset-top,0px) + 58px)!important}}
+</style>
+</head><body>
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%}
+#top{position:fixed;top:max(12px,env(safe-area-inset-top,0px));left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
+#hud{display:flex;gap:6px}#hud svg{width:24px;height:44px;opacity:.6}#hud svg.on{opacity:1}#hud .fl{display:none}#hud .on .fl{display:block}
+#mute{width:46px;height:46px;border-radius:50%;background:var(--ice);display:grid;place-items:center}#mute svg{width:26px}
+#mute.off .w{display:none}
+#title{position:fixed;top:max(66px,calc(env(safe-area-inset-top,0px) + 58px));left:0;right:0;margin:0;text-align:center;color:#fff;font-weight:800;font-size:clamp(38px,11vw,68px);line-height:.95;text-wrap:balance;text-shadow:0 3px 18px #000}
+#panel{position:fixed;left:0;right:0;bottom:0;background:var(--ice);padding:12px max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#drip{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:20px;transform:scaleY(-1)}
+#in{max-width:640px;margin:auto}
+#say{margin:0 0 10px;font-size:17px;text-align:center;min-height:2.5em;display:grid;place-items:center;text-wrap:balance}
+#g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#g button{background:var(--white);border-radius:18px;min-height:66px;padding:8px 10px;display:flex;align-items:center;gap:9px;text-align:left;line-height:1.1;box-shadow:0 4px 0 #f0b3c3}
+#g button:active,#big:active{transform:translateY(3px)}
+#g svg{width:38px;height:38px;flex:none}#g small{display:block;font-size:14px;opacity:.8}
+#g .best{background:#ffd34d;box-shadow:0 4px 0 #d79a00}#g .pick{background:var(--red);color:#fff;box-shadow:0 4px 0 #86092b}
+#big{display:block;width:100%;margin-top:10px;min-height:62px;border-radius:20px;background:var(--red);color:#fff;font-size:25px;font-weight:800;box-shadow:0 5px 0 #86092b}
+#big:disabled{background:#c9a3ae;box-shadow:none}
+@media(min-width:700px){#g.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-height:560px){#g{grid-template-columns:repeat(4,minmax(0,1fr))}#say{min-height:0}#title{font-size:34px;top:12px}}
+</style>
+<canvas id="c" aria-label="The Moon, seen from behind your heroes"></canvas>
+<div class="ag agt"><a href="../">All games</a><div data-langs></div></div><h1 id="title">The Moon's lost cake</h1>
+<div id="top"><div id="hud" aria-label="Candles found" hidden></div><span></span>
+<button id="mute" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 9q2 3 0 6M19 6.500q4 5.500 0 11"/></svg></button></div>
+<div id="panel"><svg id="drip" viewBox="0 0 400 20" preserveAspectRatio="none"><path fill="#ffe6ec" d="M0 0H400V8Q385 22 370 9T335 9Q318 24 300 9T262 8Q245 18 228 9T190 9Q172 25 155 9T118 8Q100 19 82 9T45 9Q25 24 0 8Z"/></svg>
+<div id="in"><p id="say" aria-live="polite">Getting the rocket ready…</p><div id="g"></div><button id="big" disabled>Play</button></div></div>
+<script src="lines.js"></script>
+<script src="world.js"></script>
+<script src="game.js"></script>
+</body></html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="play.js"></script>
+<script src="lang.js"></script>
+<script src="shine.js" data-air="ember" data-glow=".5" data-light=".3"></script>
+<title>Aura Farm Battle</title>
+<meta name="description" content="Aura Farm Battle: a free 3D duel. Charge your aura, dodge and win the aura points.">
+<meta name="theme-color" content="#0b0d18">
+<meta property="og:title" content="Aura Farm Battle">
+<meta property="og:description" content="a free 3D duel. Charge your aura, dodge and win the aura points.">
+<meta property="og:image" content="https://albertgames.com/aurabattle/cover.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;src:url(fonts/barlow-condensed-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:italic;src:url(fonts/barlow-condensed-800-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:900;font-style:italic;src:url(fonts/barlow-condensed-900-italic.woff2) format("woff2");font-display:swap}
+</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+:root{color-scheme:dark;--a:#ffb52e;--e:#4aa8ff;--ink:#fff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#07080b;color:var(--ink);font:600 17px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+svg{display:block}
+[hidden]{display:none!important}
+.big{font-weight:900;font-style:italic;line-height:.86}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.ag{display:flex;gap:8px 10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ag[hidden]{display:none!important}
+.ag a{display:grid;place-items:center;min-height:42px;padding:0 13px;border:2px solid currentColor;border-radius:12px;color:inherit;background:none;text-decoration:none;font:800 14px/1 system-ui,sans-serif;touch-action:manipulation}
+.ag a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ag [data-langs] button{min-height:38px!important;min-width:0!important;width:auto!important;height:auto!important;padding:0 11px!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;font:800 14px/1 system-ui,sans-serif!important;color:inherit!important}
+.ag [data-langs] button[aria-pressed=true]{background:rgba(10,22,64,.86)!important;color:#fff!important}
+.agt{position:absolute;margin:0;z-index:40;justify-content:flex-start;gap:8px;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 12px);color:#fff;pointer-events:none;text-shadow:none;letter-spacing:0;transform:none;width:auto;height:auto;padding:0;background:none}.agt>*{pointer-events:auto}.agt a,.agt [data-langs]{background:#0b1230b8;border-color:#ffffffb0!important}.agt a{font-size:14px!important;min-height:42px;color:#fff;box-shadow:none}
+@media(orientation:portrait){#title{padding-top:calc(env(safe-area-inset-top,0px) + 62px)!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<style>
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7vh 20px 5vh;pointer-events:none;background:linear-gradient(#0008,#0000 32%,#0000 62%,#000b)}
+#title>*{pointer-events:auto}
+#title h1{margin:0;font-size:clamp(76px,min(27vw,17vh),170px);text-align:center;text-shadow:0 4px 40px #000a}
+#foot{display:grid;justify-items:center;gap:18px}
+#sw{display:flex;gap:6px}
+#sw button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+#sw i{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:0 0 16px var(--c);transition:transform .2s}
+#sw [aria-pressed=true] i{transform:scale(1.25);box-shadow:0 0 0 3px #000,0 0 0 6px #fff,0 0 30px var(--c)}
+.go{height:72px;min-width:200px;padding:0 34px;border-radius:12px;background:var(--a);color:#0a0703;font-size:36px;display:flex;align-items:center;justify-content:center;gap:12px;transform:skewX(-8deg);box-shadow:0 0 50px -8px var(--a)}
+.go>*{transform:skewX(8deg)}
+.go:active{filter:brightness(1.2)}
+#load{width:200px;height:8px;border-radius:4px;background:#fff3;overflow:hidden}
+#load i{display:block;height:100%;width:2%;background:#fff}
+#total{font-size:22px;min-height:26px;text-shadow:0 1px 8px #000}
+</style>
+<section id="title"><div class="ag agt"><a href="../">All games</a><div data-langs></div></div>
+  <h1 class="big" data-same>Aura<br>farm</h1>
+  <div id="foot">
+    <div id="total"></div>
+    <div id="sw" role="group" aria-label="Aura colour"></div>
+    <div id="load" role="progressbar" aria-label="Loading"><i></i></div>
+    <button class="go big" id="play" hidden><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M5 2l17 10L5 22z"/></svg><span>Fight</span></button>
+  </div>
+</section>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;transition:opacity .3s}
+#hud.off{opacity:0}
+#top{position:absolute;top:10px;left:12px;right:62px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.who{font-size:21px;font-style:italic;font-weight:800;text-shadow:0 1px 6px #000;white-space:nowrap}
+.bar{height:14px;background:#000a;transform:skewX(-18deg);overflow:hidden;margin-top:3px;position:relative;box-shadow:0 0 0 1.5px #fff6}
+.bar i,.bar b{position:absolute;inset:0;transform-origin:left;background:#fff}
+.bar b{background:#ff3b30;transition:transform .5s .25s}
+.r{text-align:right}.r .bar{transform:skewX(18deg)}.r .bar i,.r .bar b{transform-origin:right}
+.au{height:7px;margin-top:4px}
+.au i{background:var(--a)}.r .au i{background:var(--e)}
+.pips{display:flex;gap:5px;margin-top:6px}
+#pts{position:absolute;top:74px;left:14px;font-size:30px;text-shadow:0 2px 10px #000}
+#mute{position:fixed;right:8px;top:8px;width:46px;height:46px;display:grid;place-items:center;filter:drop-shadow(0 1px 4px #000)}
+#ctl{position:absolute;left:0;right:0;bottom:18px;height:240px;max-width:900px;margin:auto}
+#ctl button{position:absolute;pointer-events:auto;border-radius:50%;display:grid;place-items:center;align-content:center;gap:1px;background:radial-gradient(circle at 35% 25%,#fff3,#0009 65%);box-shadow:inset 0 0 0 2px #fff7,0 6px 20px #0008;font-size:17px;transition:transform .08s,opacity .2s}
+#ctl button.dn{transform:scale(.9);box-shadow:inset 0 0 0 3px #fff,0 0 34px var(--a)}
+#farm{left:16px;bottom:8px;width:128px;height:128px;font-size:20px!important}
+#hit{right:14px;bottom:8px;width:104px;height:104px}
+#dodge{right:112px;bottom:78px;width:84px;height:84px}
+#beam{right:20px;bottom:130px;width:88px;height:88px;opacity:.4}
+#beam.on{opacity:1;color:#0a0703;background:var(--a);animation:pul .5s infinite alternate}
+#dodge.now{background:#ff2d20;animation:pul .16s infinite alternate}
+#ctl .hint::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:4px solid var(--a);animation:ring 1s infinite}
+@keyframes pul{to{box-shadow:inset 0 0 0 3px #fff,0 0 46px 8px var(--a);transform:scale(1.07)}}
+@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(1.35);opacity:0}}
+#ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.fl{position:fixed;left:0;top:0;font-size:36px;white-space:nowrap;text-shadow:0 2px 12px #000,0 0 26px currentColor;pointer-events:none;animation:fl 1s forwards cubic-bezier(.1,.8,.3,1)}
+.fl.s{font-size:23px}
+@keyframes fl{0%{margin-top:20px;opacity:0}15%{opacity:1}70%{opacity:1}100%{margin-top:-80px;opacity:0}}
+#shout{position:fixed;left:0;right:0;top:27%;text-align:center;font-size:clamp(58px,17vw,130px);pointer-events:none;text-shadow:0 4px 40px #000}
+#shout.go2{animation:sh 1.3s forwards}
+@keyframes sh{0%{transform:scale(2.4);opacity:0}14%{transform:scale(1);opacity:1}75%{opacity:1}100%{transform:scale(.96);opacity:0}}
+#clash{position:absolute;inset:0;pointer-events:auto;display:grid;place-items:center;align-content:end;padding-bottom:60px}
+#clash div{width:min(86vw,560px);height:22px;background:var(--e);transform:skewX(-18deg);box-shadow:0 0 0 2px #fff;overflow:hidden}
+#clash i{display:block;height:100%;background:var(--a);transform-origin:left}
+#clash span{font-size:92px;margin-bottom:22px;animation:tap .14s infinite alternate;text-shadow:0 0 40px var(--a)}
+@keyframes tap{to{transform:scale(1.16)}}
+@media(max-height:520px){#ctl{bottom:4px}#pts{top:66px}#beam{right:126px;bottom:-2px}#dodge{right:20px;bottom:120px}}
+</style>
+<section id="hud" class="off">
+  <div id="top">
+    <div><div class="who">You</div><div class="bar"><b id="h0b"></b><i id="h0"></i></div><div class="bar au"><i id="a0"></i></div></div>
+    <div class="r"><div class="who" id="en">Blank</div><div class="bar"><b id="h1b"></b><i id="h1"></i></div><div class="bar au"><i id="a1"></i></div></div>
+  </div>
+  <div id="pts" class="big" aria-label="Aura points">0</div>
+  <div id="ctl">
+    <button id="farm" aria-label="Hold to farm aura"><svg id="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="var(--a)" stroke-width="5" stroke-dasharray="0 400" id="rc"/></svg><svg width="54" height="54" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c1 4 6 6 6 12.500A6 6.500 0 0 1 12 23a6 6.500 0 0 1-6-6.500C6 13 8 11.500 8.500 8c1.500 1 2 2 2 3.500C12.500 9 13 5 12 1zm0 13c-1.500 1.500-2.500 2.500-2.500 4a2.500 2.700 0 0 0 5 0c0-1.500-1-2.500-2.500-4z" fill-rule="evenodd"/></svg>Farm</button>
+    <button id="dodge" aria-label="Dodge"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-7 7 7 7M20 5l-7 7 7 7"/></svg>Dodge</button>
+    <button id="hit" aria-label="Hit"><svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9.500C4 8 5 7.500 6 7.500V6.300C6 5 8.500 5 8.800 6.200 9 4.700 11.700 4.700 12 6c.4-1.200 2.800-1.100 3 .3.8-1 3-.7 3 1V10c1.500.2 2 1.200 2 2.500 0 3.500-2 5-3 6V21H8v-2.500C5.500 17 4 14 4 12z"/></svg>Hit</button>
+    <button id="beam" aria-label="Beam"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M14 1L4 14h6l-2 9 12-14h-7z"/></svg>Beam</button>
+  </div>
+  <div id="clash" hidden><span class="big">TAP!</span><div><i></i></div></div>
+</section>
+<div id="shout" class="big" aria-live="polite"></div>
+<button id="mute" aria-label="Sound" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 5V4L8 9z" fill="#fff"/><path id="wv" d="M17 8.500a5 5 0 0 1 0 7M19.500 6a9 9 0 0 1 0 12"/></svg></button>
+
+<style>
+#end{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8vh 20px 6vh;background:linear-gradient(#0008,#0000 35%,#0000 65%,#000b)}
+#end h2{margin:0;font-size:clamp(60px,18vw,140px);text-align:center;text-shadow:0 4px 40px #000}
+#end p{margin:6px 0 0;font-size:clamp(34px,10vw,60px);text-align:center;color:var(--a);text-shadow:0 0 30px var(--a),0 2px 10px #000}
+@media(max-height:520px){#end{padding:8px 20px 12px}#end h2{font-size:50px}#end p{font-size:30px}#title{padding:10px 20px}#title h1{font-size:64px}#foot{gap:8px}.go{height:56px}}
+</style>
+<section id="end" hidden>
+  <div><h2 class="big"></h2><p class="big"></p></div>
+  <button class="go big" id="next"><span>Next</span></button>
+</section>
+
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

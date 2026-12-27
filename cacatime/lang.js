@@ -133,4 +133,18 @@ Hello, neighbour!¦¡Hola, vecino!
 Uh oh!¦¡Uy!
 Let's dance, little poos!¦¡A bailar, caquitas!
 Continue: level §¦Seguir: nivel §
-Start over¦Desde el 1`);
+Start over¦Desde el 1
+Shhh… did you hear that?¦Shhh… ¿has oído eso?
+BOO!!¦¡¡BUUU!!
+Got any loo roll?¦¿Tienes papel?
+QUAAACK!!¦¡¡CUAAAC!!
+It's only me, the duck!¦¡Que soy yo, el patito!
+WHO FARTED?!¦¡¿Y ESE PEDO?!
+It was you, wasn't it?¦Has sido tú, ¿verdad?
+YUCKY YUCK!!¦¡¡PUAAAJ!!
+Brush my teeth, please!¦¡Lávame los dientes, porfa!
+BOO HOO HOO!!¦¡¡UUUUUH!!
+I got tangled in the loo roll!¦¡Me he liado con el papel!
+PEEKABOO!!¦¡¡CUCÚ, TRAS!!
+Tickle, tickle!¦¡Cosquillitas!
+HA!¦¡JA!`);

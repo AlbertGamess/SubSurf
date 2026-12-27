@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="play.js"></script>
+<script src="lang.js"></script>
+<script src="shine.js" data-air="snow" data-glow=".3" data-light=".4"></script>
+<title>Penguin Hop</title>
+<meta name="description" content="Penguin Hop: a free one-tap game. Jump over the ice with a little penguin.">
+<meta name="theme-color" content="#6a5aa8">
+<meta property="og:title" content="Penguin Hop">
+<meta property="og:description" content="a free one-tap game. Jump over the ice with a little penguin.">
+<meta property="og:image" content="https://albertgames.com/penguinhop/cover.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#f7a58b}
+canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
+</style><style>
+.ag{display:flex;gap:8px 10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ag[hidden]{display:none!important}
+.ag a{display:grid;place-items:center;min-height:42px;padding:0 13px;border:2px solid currentColor;border-radius:12px;color:inherit;background:none;text-decoration:none;font:800 14px/1 system-ui,sans-serif;touch-action:manipulation}
+.ag a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ag [data-langs] button{min-height:38px!important;min-width:0!important;width:auto!important;height:auto!important;padding:0 11px!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;font:800 14px/1 system-ui,sans-serif!important;color:inherit!important}
+.ag [data-langs] button[aria-pressed=true]{background:rgba(10,22,64,.86)!important;color:#fff!important}
+.agt{position:absolute;margin:0;z-index:40;justify-content:flex-start;gap:8px;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 12px);color:#fff;pointer-events:none;text-shadow:none;letter-spacing:0;transform:none;width:auto;height:auto;padding:0;background:none}.agt>*{pointer-events:auto}.agt a,.agt [data-langs]{background:#0b1230b8;border-color:#ffffffb0!important}.agt a{font-size:14px!important;min-height:42px;color:#fff;box-shadow:none}
+
+</style>
+</head><body><div class="ag agt"><a href="../">All games</a><div data-langs></div></div>
+<canvas id="game" tabindex="0" role="img" aria-label="Penguin hop. Tap or press space to jump."></canvas>
+<script>
+{
+const cv=document.getElementById('game'),c=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W=0,H=0,G=0,S=1; // S scales sprites, G is ground height
+let best=0;try{best=+localStorage.getItem('penguin-best')||0}catch(e){}
+let mode='start',y,vy,jumps,speed,dist,score,things,next,bits,endAt=0,t=0,ac=null;
+
+function reset(){y=0;vy=0;jumps=0;speed=300;dist=0;score=0;things=[];next=500;bits=[]}
+function size(){
+  const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+  G=H*.74;S=Math.max(.7,Math.min(1.15,H/620,W/380));
+}
+addEventListener('resize',size);size();reset();
+
+function beep(a,b,len){
+  if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;
+  o.type='triangle';o.frequency.setValueAtTime(a,n);o.frequency.exponentialRampToValueAtTime(b,n+len);
+  g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+len);
+  o.connect(g).connect(ac.destination);o.start(n);o.stop(n+len);
+}
+function press(){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}
+  if(mode==='over'){if(performance.now()-endAt<450)return;reset();mode='play';return}
+  if(mode==='start')mode='play';
+  if(jumps<2){vy=jumps?640:760;jumps++;beep(330,660,.14)}
+}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.focus();press()});
+addEventListener('keydown',e=>{if(['Space','ArrowUp','Enter'].includes(e.code)){e.preventDefault();if(!e.repeat)press()}});
+
+const px=()=>Math.min(W*.24,220);
+function step(dt){
+  speed=Math.min(620,speed+7*dt);dist+=speed*dt;
+  vy-=2100*dt;y+=vy*dt;if(y<=0){y=0;vy=0;jumps=0}
+  next-=speed*dt;
+  if(next<=0){
+    const h=38+Math.random()*28;things.push({k:'ice',x:W/S+60,w:36+Math.random()*18,h});
+    if(Math.random()<.65)things.push({k:'fish',x:W/S+80+speed*.42,h:60+Math.random()*80});
+    next=speed*(.95+Math.random()*.7);
+  }
+  const p=px()/S;
+  for(const o of things){
+    o.x-=speed*dt;
+    if(o.k==='ice'){
+      if(o.x<p+18&&o.x+o.w>p-18&&y<o.h-7){
+        mode='over';endAt=performance.now();beep(220,60,.4);
+        if(score>best){best=score;try{localStorage.setItem('penguin-best',best)}catch(e){}}
+        return;
+      }
+      if(!o.done&&o.x+o.w<p-18){o.done=1;score++}
+    }else if(!o.done&&Math.abs(o.x-p)<38&&Math.abs(o.h-y-32)<46){
+      o.done=1;score+=2;beep(700,1300,.16);
+      for(let i=0;i<9;i++)bits.push({x:o.x,y:o.h,a:Math.random()*6.3,l:.5});
+    }
+  }
+  things=things.filter(o=>o.x>-90&&!(o.k==='fish'&&o.done));
+  for(const b of bits){b.x+=Math.cos(b.a)*130*dt;b.y+=Math.sin(b.a)*130*dt;b.l-=dt}
+  bits=bits.filter(b=>b.l>0);
+}
+const el=(x,y,a,b,f,r=0)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,r,0,7);c.fill()};
+const poly=(p,f)=>{c.fillStyle=f;c.beginPath();p.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.closePath();c.fill()};
+
+function hills(k,base,amp,col){
+  c.fillStyle=col;c.beginPath();c.moveTo(0,H);
+  for(let x=0;x<=W+12;x+=12){const u=(x+dist*k)/170;c.lineTo(x,base-amp*(Math.sin(u)+.5*Math.sin(u*2.3+1)))}
+  c.lineTo(W,H);c.fill();
+}
+function penguin(){
+  c.save();c.translate(px(),G);c.scale(S,S);
+  el(0,3,25*Math.max(.4,1-y/300),5,'#a9b9dc');
+  c.translate(0,-y);
+  if(mode==='over'){c.translate(0,-14);c.rotate(-1.45);c.translate(0,22)}
+  else c.rotate(y>0?-vy/4200:(calm?0:Math.sin(t*14)*.06));
+  const f=y>0?0:Math.sin(t*18)*5*(mode==='play');
+  el(-9+f,-3,11,5,'#ff9b21');el(10-f,-3,11,5,'#ff9b21');
+  el(0,-34,25,33,'#232a4d');el(7,-29,18,26,'#fff');
+  el(-14,-34,8,19,'#39427a',y>0?1.1:.25);
+  el(3,-62,20,18,'#232a4d');el(11,-59,12,12,'#fff');
+  if(mode==='over'){c.strokeStyle='#232a4d';c.lineWidth=3;c.beginPath();c.moveTo(8,-65);c.lineTo(15,-58);c.moveTo(15,-65);c.lineTo(8,-58);c.stroke()}
+  else{el(12,-62,3.6,4.4,'#232a4d');el(13,-64,1.3,1.3,'#fff')}
+  poly([[19,-62],[34,-56],[19,-52]],'#ff9b21');
+  c.fillStyle='#e0244f';c.beginPath();c.roundRect(-18,-49,38,9,4);c.fill();
+  poly([[-14,-46],[-37,-50+(calm?0:Math.sin(t*10)*4)],[-35,-38],[-12,-40]],'#b8173d');
+  c.restore();
+}
+function txt(s,x,y,z,f='#fff'){c.font=`900 ${z}px ui-rounded,"Arial Rounded MT Bold",Nunito,system-ui,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=f;c.fillText(s,x,y)}
+
+function draw(){
+  const g=c.createLinearGradient(0,0,0,G);g.addColorStop(0,'#5d4a9c');g.addColorStop(1,'#ffad85');
+  c.fillStyle=g;c.fillRect(0,0,W,H);
+  el(W*.74,G*.62,58*S,58*S,'#ffe3a3');
+  hills(.06,G-75*S,38*S,'#b981b4');hills(.16,G-30*S,24*S,'#8b83c6');
+  c.fillStyle='#f4f7ff';c.fillRect(0,G,W,H-G);
+  c.fillStyle='#cfdaf2';
+  for(let i=0;i<9;i++){const m=W+140,x=(((i*173-dist*S)%m)+m)%m-100;c.beginPath();c.roundRect(x,G+22+(i*47)%Math.max(30,H-G-30),70,6,3);c.fill()}
+  c.save();c.translate(0,G);c.scale(S,S);
+  for(const o of things){
+    if(o.k==='ice'){const{x,w,h}=o;
+      poly([[x,2],[x+4,-h+8],[x+w*.45,-h],[x+w-3,-h+10],[x+w,2]],'#59b9e8');
+      poly([[x,2],[x+4,-h+8],[x+w*.45,-h],[x+w*.38,2]],'#c4f0ff');
+    }else{const b=-o.h+(calm?0:Math.sin(t*5+o.h)*4);
+      poly([[o.x+10,b],[o.x+25,b-11],[o.x+25,b+11]],'#f08a00');el(o.x,b,17,10,'#ffc52e');el(o.x-9,b-2,2.4,2.4,'#232a4d')}
+  }
+  for(const b of bits)el(b.x,-b.y,4,4,'#fff3b8');
+  c.restore();
+  penguin();
+  if(!calm)for(let i=0;i<34;i++){const x=(((i*97-dist*.3-t*18)%W)+W)%W;el(x,(i*61+t*(28+i%5*9))%H,1.5+i%3,1.5+i%3,'#ffffffcc')}
+  if(mode==='play')txt(score,W/2,Math.max(64,H*.11),64);
+  if(mode==='start'){
+    txt('Tap!',W/2,H*.2,68);
+    const q=calm?0:Math.abs(Math.sin(t*4))*12;poly([[W/2-20,H*.31-q],[W/2,H*.31-24-q],[W/2+20,H*.31-q]],'#ffe3a3');
+  }
+  if(mode==='over'){
+    txt(score,W/2,H*.15,84);
+    // crown marks the best score
+    const x=W/2-26,z=H*.27;poly([[x-20,z+11],[x-22,z-10],[x-10,z],[x,z-15],[x+10,z],[x+22,z-10],[x+20,z+11]],'#ffd34a');txt(best,W/2+30,z+1,34);
+    const r=G+(H-G)*.52;el(W/2,r,34,34,'#e0244f');poly([[W/2-10,r-16],[W/2+18,r],[W/2-10,r+16]],'#fff');
+  }
+}
+let last=performance.now();
+function loop(n){const dt=Math.min(.033,(n-last)/1000);last=n;t+=dt;if(mode==='play')step(dt);draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({best}));
+if(hot?.ready)hot.ready(d=>{best=Math.max(best,d?.best||0)});
+}
+</script></body></html>

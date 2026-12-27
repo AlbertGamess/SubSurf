@@ -277,15 +277,15 @@ function salaJefe(){g.fillStyle='#7b3fd0';g.fillRect(0,0,W,H);for(let y=0,k=0;y<
 function supera(){set('done');dice('risa');for(let i=0;i<5;i++)burst(Math.random()*W,H*.35,COL[i],14);lives=Math.min(5,lives+1);guarda();nivel(lvl+1);const n=VEC[lvl+1];show(`Level ${lvl+1} complete!`,`${pts} points. Next up: ${n.n}.\n\n${CHISTE[lvl]}`,`Go to level ${lvl+2}`)}
 let ult=0;try{ult=Math.max(0,Math.min(9,+localStorage.getItem('cacatime-level')||0))}catch(e){}
 function nivel(n){ult=n;try{localStorage.setItem('cacatime-level',n)}catch(e){}}
-function fiesta(){nivel(0);dice('fiesta');set('party');guarda();parts=[];modo=-1;mt=0;sigue=4;cae=[];invita();show('Party!',`${pts} points! Drag the poos or throw them.`,'Play again')}
+function fiesta(){nivel(0);dice('fiesta');set('party');guarda();parts=[];modo=-1;mt=0;sigue=4;cae=[];susP=9;invita();show('Party!',`${pts} points! Drag the poos or throw them.`,'Play again')}
 const guarda=()=>{best=Math.max(best,pts);try{localStorage.setItem('cacatime-best',best)}catch(e){}};
 
 /* canción: 64 golpes de 0,25 s; song2.mp3 dura lo mismo */
 const LETRA=['I am doing a big poo-poo','Ow, ow, hear my tummy groan!','I am doing a big poo-poo','and it sounds like a trombone!','Poo-poo, poo-poo, poo-poo, BOOM!','Poo-poo, poo-poo, poo-poo, PLOP!','I am doing a big poo-poo','and the neighbour shouts out: OH!'];
 let volu=null,c0=0,voz=null,vozBuf=null,pide=false;
 function cargaVoz(){if(pide||!ac)return;pide=true;cargaClips();fetch('song2.mp3').then(q=>q.arrayBuffer()).then(q=>ac.decodeAudioData(q)).then(q=>vozBuf=q).catch(()=>{})}
-const clip={};function cargaClips(){for(const n of['risa','hola','uy','fiesta','fart1','fart2','fart3','bigfart','ding','plop','ouch','pop','tada','sad'])fetch(n+'.mp3').then(q=>q.arrayBuffer()).then(q=>ac.decodeAudioData(q)).then(q=>clip[n]=q).catch(()=>{})}
-const ES=window.gameLang==='es',DI={hola:'¡Hola, vecino!',uy:'¡Uy!',fiesta:'¡A bailar, caquitas!'};
+const clip={};function cargaClips(){for(const n of['risa','hola','uy','fiesta','fart1','fart2','fart3','bigfart','ding','plop','ouch','pop','tada','sad','s0','s1','s2','s3','s4','s5','tip','boing'])fetch(n+'.mp3').then(q=>q.arrayBuffer()).then(q=>ac.decodeAudioData(q)).then(q=>clip[n]=q).catch(()=>{})}
+const ES=window.gameLang==='es',DI={hola:'¡Hola, vecino!',uy:'¡Uy!',fiesta:'¡A bailar, caquitas!',s0:'¡Buuu!',s1:'¡Cuac, cuac!',s2:'¿Quién se ha tirado un pedo?',s3:'¡Puaj!',s4:'¡Uuuuh!',s5:'¡Cucú, tras!'};
 function dice(n,v=1,rate=1){if(ES&&DI[n]){if(snd)try{const u=new SpeechSynthesisUtterance(DI[n]);u.lang='es-ES';u.pitch=1.5;speechSynthesis.speak(u)}catch(e){}return}if(!snd||!ac||!clip[n])return;const o=ac.createBufferSource(),k=ac.createGain();o.buffer=clip[n];o.playbackRate.value=rate;k.gain.value=v;o.connect(k).connect(ac.destination);o.start()}
 function calla(){if(voz){voz.onended=null;try{voz.stop()}catch(e){}voz=null}}
 function canta(){if(ph==='menu'||ph==='over'){calla();beat=0;return}
@@ -299,6 +299,32 @@ function musica(){const i=beat++;
   if(i%8===0&&pt>4)$('tx').textContent=LETRA[(i>>3)%8]}}
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 
+/* sustos de risa: el juego se para mientras dura, así nunca quitan una vida */
+const SUSTO=[['BOO!!','Got any loo roll?'],['QUAAACK!!','It\'s only me, the duck!'],['WHO FARTED?!','It was you, wasn\'t it?'],['YUCKY YUCK!!','Brush my teeth, please!'],['BOO HOO HOO!!','I got tangled in the loo roll!'],['PEEKABOO!!','Tickle, tickle!']];
+let sus=null,susD=[],susP=9,mazo=[];
+const T0=1.25;
+function planSusto(){const L=LEN();susD=(lvl<3?[.3+Math.random()*.4]:[.22+Math.random()*.2,.6+Math.random()*.2]).map(f=>f*L)}
+function asusta(){if(!mazo.length)mazo=[0,1,2,3,4,5].sort(()=>Math.random()-.5);sus={k:mazo.pop(),t:0};fx('tip',.6)}
+function pasaSusto(dt){const a=sus.t,b=sus.t+=dt,en=q=>a<q&&b>=q;
+ if(en(T0)){fx('boing',.6);dice('s'+sus.k,.85);for(let i=0;i<5;i++)burst(W/2+(i-2)*50,H*.42,COL[i],9)}
+ if(en(T0+.95))dice('risa',.8);if(en(T0+1.5))pedo(.5);
+ if(b>T0+2.7){sus=null;inv=Math.max(inv,1.2);drag=null}}
+function monstruo(k,cx,cy){const M=Math.min(1,W/360);
+ if(k===0){g.save();g.translate(cx,cy);g.scale(4.6*M,4.6*M);fantasma();g.save();g.translate(1,-33);g.rotate(Math.sin(t*9)*.15);g.scale(.55,.55);item({k:'papel'},0,0);g.restore();g.restore()}
+ if(k===1){g.save();g.translate(cx-20*M,cy+70*M);g.scale(5*M,5*M);patito(0,0);g.restore()}
+ if(k===2){g.save();g.translate(cx,cy);g.scale(M,M);for(let i=0;i<7;i++){const a=Math.PI+i*Math.PI/6;el(Math.cos(a)*92,-14+Math.sin(a)*98,27,24,'#eceaf5');el(Math.cos(a)*92,-14+Math.sin(a)*98,12,10,'#ff8fb0',3)}el(0,6,96,98,'#f3b98f');for(const q of[-1,1]){el(q*36,-10,31,33,'#fff');el(q*36+Math.sin(t*12)*5,-8,11,13,INK,0);el(q*36,-10,37,38,null,6);limb([[q*66,-66],[q*18,-50]],6,INK);el(q*66,34,13,9,'#ff9d8a',0)}el(0,18,13,16,'#e59c72');el(0,64,34,24+Math.sin(t*20)*4,'#7a1026');el(0,79,18,7,'#ff6f9d',0);g.restore()}
+ if(k===3)vater(cx,cy+30*M,false,1.35*M,Math.sin(t*10)*.06);
+ if(k===4){g.save();g.translate(cx,cy);g.scale(M,M);rr(-88,-108,176,216,70,'#fff',5);for(let i=0;i<7;i++)limb([[-78,-74+i*27],[78,-88+i*27+(i%2?22:0)]],2,'#e6e0ea');rr(-76,-40,152,54,22,'#4a2473');for(const q of[-32,32]){el(q,-13,21,22,'#ffd23f');el(q+Math.sin(t*9)*6,-11,8,10,INK,0)}el(0,56,28,20,'#7a1026');g.beginPath();g.moveTo(80,40);g.bezierCurveTo(130,50,100,90,140+Math.sin(t*8)*12,120);g.lineWidth=26;g.lineCap='round';g.strokeStyle=INK;g.stroke();g.lineWidth=18;g.strokeStyle='#fff';g.stroke();g.restore()}
+ if(k===5)bebe(cx,cy+12*M,112*M,Math.sin(t*9)*.16)}
+function pintaSusto(){const u=sus.t,k=sus.k,f=Math.min(1,u*3)*Math.min(1,(T0+2.7-u)*4);
+ g.fillStyle=`rgba(25,10,55,${.72*Math.max(0,f)})`;g.fillRect(0,0,W,H);
+ if(u<T0){for(let i=0;i<5;i++){if(u<.15+i*.17)continue;const x=W*[.18,.8,.3,.7,.5][i],y=H*[.45,.4,.68,.7,.56][i],b=Math.sin(t*5+i*2)>.93?1:9;for(const q of[-11,11]){el(x+q,y,9,b,'#fff',0);if(b>1)el(x+q+Math.sin(t*3+i)*3,y,3.5,4.5,INK,0)}}
+  prota(W/2+Math.sin(t*55)*2,H*.27,30,'ok');txt('Shhh… did you hear that?',W/2,H*.85,24);return}
+ const v=u-T0,z=Math.max(0,(1-Math.exp(-v*9)*Math.cos(v*17))*Math.min(1,(T0+2.7-u)*6));
+ g.save();g.translate(W/2,H*.47);g.rotate(Math.sin(v*14)*Math.exp(-v*2)*.12);g.scale(z,z);monstruo(k,0,0);g.restore();
+ if(z>.4){txt(SUSTO[k][0],W/2,H*.2,54,'#ffd23f');if(v>.6)bocadillo(SUSTO[k][1],W/2,H*.75)}
+ if(v>.9)for(let i=0;i<4;i++)txt('HA!',W*[.16,.84,.22,.78][i],H*[.4,.36,.66,.62][i]-((v*60+i*13)%36),22,COL[i])}
+
 /* juego */
 const say=(m,s=1.4)=>{msg=m;msgT=s},set=p=>{ph=p;pt=0};
 function burst(x,y,c,n=14){for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*340,vy:-Math.random()*340,l:.9,c})}
@@ -309,14 +335,15 @@ function tap(){audio();
  if(ph==='push'){push+=.13;pedo(.12+push*.2);if(push>=1){push=1;pedo(.7);set('drop')}}
  else if(ph==='sneak'&&pt>.6){if(look.s===2){if(inv<=0){step=Math.max(0,step-2);inv=1;say('You were spotted!');hurt()}}
   else{step++;plop();if(step>=7){pts+=100+lvl*50+nb*20;pedo(.8);set('win');burst(W/2-70,H-280,'#ffd23f',26)}}}}
-function upd(dt){canta();t+=dt;pt+=dt;msgT-=dt;inv-=dt;
+function upd(dt){canta();const tapa=sus&&ph==='party'?'hidden':'';for(const q of['ti','tx','lg'])if($(q).style.visibility!==tapa)$(q).style.visibility=tapa;t+=dt;if(sus&&ph!=='pipe'&&ph!=='party')sus=null;if(sus){pasaSusto(dt);for(const p of parts){p.vy+=700*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt}parts=parts.filter(p=>p.l>0);return}pt+=dt;msgT-=dt;inv-=dt;
  for(const p of parts){p.vy+=700*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt}parts=parts.filter(p=>p.l>0);
- if(ph==='party')mueve(dt);
+ if(ph==='party'){mueve(dt);if(pt>susP&&!held.size){susP=pt+24;asusta();return}}
  if(ph==='push')push=Math.max(0,push-.16*dt);
- if(ph==='drop'){if(pt>.42&&pt-dt<=.42){plop();burst(W/2-10,H-195,'#3fb6e8')}if(pt>1.9){d=0;px=tx=cen(0);inv=1;turbo=0;drag=null;trail=[];build();set('pipe');say(lvl?MUNDO[lvl].n+'!':'Drag to move!',2.2)}}
+ if(ph==='drop'){if(pt>.42&&pt-dt<=.42){plop();burst(W/2-10,H-195,'#3fb6e8')}if(pt>1.9){d=0;px=tx=cen(0);inv=1;turbo=0;drag=null;trail=[];build();planSusto();set('pipe');say(lvl?MUNDO[lvl].n+'!':'Drag to move!',2.2)}}
  if(ph==='pipe'){turbo-=dt;d+=(200+lvl*17)*(turbo>0?1.9:1)*dt;const v=(right-left)*330*dt,c=cen(d),m=HW-27;tx=Math.max(c-m,Math.min(c+m,tx+v));px+=(tx-px)*Math.min(1,dt*14);px=Math.max(c-m,Math.min(c+m,px));trail.unshift([d,px]);if(trail.length>150)trail.pop();
   for(const o of items){if(o.off||Math.abs(o.y-d)>60)continue;const good=o.k==='maiz'||o.k==='vida'||o.k==='chile'||o.k==='bebe',r=good?38:41,dx=ix(o)-px,dy=o.y-d;if(dx*dx+dy*dy<r*r){
     if(good){o.off=1;ding();if(o.k==='vida'){lives=Math.min(5,lives+1);say('Extra life!')}else if(o.k==='chile'){turbo=3.2;inv=4;say('TURBO FART!',2);pedo(1.2)}else if(o.k==='bebe'){pts+=25;nb=Math.min(6,nb+1);say('Baby poo rescued!')}else pts+=10}else if(turbo>0){o.off=1;pts+=15;pedo(.2);burst(px,PY()+30,COL[pts%5],16)}else if(inv<=0){inv=1.5;say(o.k==='rata'?['Bitten!','Shark!','Aliens!','Dinosaur!','Boo!','Snake!','Bad bear!','Crazy robot!','Penguin!','Giant fly!'][lvl]:o.k==='desa'?'Plunger!':'Loo roll!');hurt();if(ph!=='pipe')return}}}
+  if(susD.length&&d>=susD[0]&&turbo<=0&&inv<=0&&d<LEN()-200){susD.shift();asusta();return}
   if(d>=LEN()&&JEFE()){plop();jefe()}else if(d>=LEN()){step=0;look={s:0,t:1.8};inv=0;plop();dice('hola');set('sneak')}}
  if(ph==='boss')lucha(dt);
  if(ph==='sneak'){look.t-=dt;if(look.t<=0){look.s=(look.s+1)%3;const f=Math.max(.6,1-lvl*.06);look.t=look.s===0?(.9+Math.random()*1.3)*f:look.s===1?.55*f:.9+Math.random()*.6}}
@@ -341,17 +368,18 @@ function draw(){const p=VEC[lvl],X=W/2-10;
   if(men){caca(W-36,F+34,24);bebe(26,F+36,13,Math.sin(t*5)*.2);bebe(56,F+40,13,Math.sin(t*5+2)*.2)};
   if(ph==='push'){txt('Tap fast!',W/2,130,34);rr(W/2-110,H-70,220,30,12,'#fff');if(push>.06)rr(W/2-110,H-70,220*push,30,12,'#8a4b22');txt('Push power',W/2,H-82,18);if(beat&&vozBuf)txt(LETRA[(beat-1>>3)%8],W/2,168,19,'#ffd23f')}
   if(ph==='drop')txt(pt<.42?'Prrrt!':'PLOP!',W/2,140,46,'#ffd23f')}
+ if(sus)pintaSusto();
  for(const q of parts)el(q.x,q.y,6,6,q.c,2);
- if(ph!=='menu'&&ph!=='over'&&ph!=='done'&&ph!=='party')hud();
- if(msgT>0&&(['pipe','sneak','party','boss'].includes(ph)))txt(msg,W/2,ph==='pipe'||ph==='boss'?H*.6:ph==='party'?H*.5:H*.27,ph==='party'?40:32,'#ffd23f')}
+ if(ph!=='menu'&&ph!=='over'&&ph!=='done'&&ph!=='party'&&!sus)hud();
+ if(msgT>0&&!sus&&(['pipe','sneak','party','boss'].includes(ph)))txt(msg,W/2,ph==='pipe'||ph==='boss'?H*.6:ph==='party'?H*.5:H*.27,ph==='party'?40:32,'#ffd23f')}
 let lt=performance.now();function loop(n){const dt=Math.min(.04,(n-lt)/1000);lt=n;upd(dt);draw();requestAnimationFrame(loop)}
 
-cv.addEventListener('pointerdown',e=>{e.preventDefault();if(ph==='party'){audio();try{cv.setPointerCapture(e.pointerId)}catch(_){}coge(e.pointerId,e.clientX/S,e.clientY/S);return}drag=[e.clientX,tx];try{cv.setPointerCapture(e.pointerId)}catch(_){}tap()});
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(sus){if(sus.t>T0+1)sus.t=Math.max(sus.t,T0+2.4);return}if(ph==='party'){audio();try{cv.setPointerCapture(e.pointerId)}catch(_){}coge(e.pointerId,e.clientX/S,e.clientY/S);return}drag=[e.clientX,tx];try{cv.setPointerCapture(e.pointerId)}catch(_){}tap()});
 cv.addEventListener('pointermove',e=>{if(ph==='party'){lleva(e.pointerId,e.clientX/S,e.clientY/S);return}if(ph!=='pipe'&&ph!=='boss')return;if(e.pointerType==='mouse')tx=e.clientX/S;else if(drag){tx+=(e.clientX-drag[0])/S*1.25;drag[0]=e.clientX}});
 for(const v of['pointerup','pointercancel'])cv.addEventListener(v,e=>{drag=null;suelta(e.pointerId)});
 const key=(e,on)=>{if(e.key==='ArrowLeft'||e.key==='a')left=on;else if(e.key==='ArrowRight'||e.key==='d')right=on;else if(e.key==='ArrowUp'||e.key==='w')up=on;else if(e.key==='ArrowDown'||e.key==='s')down=on;else if((e.key===' '||e.key==='Enter')&&$('ov').hidden&&e.target!==$('snd')){e.preventDefault();if(on&&!e.repeat)tap()}};
 addEventListener('keydown',e=>key(e,true));addEventListener('keyup',e=>key(e,false));addEventListener('blur',()=>left=right=up=down=false);
-$('go').onclick=start;$('loco').onclick=()=>{audio();if(ph==='party')locura();else if(ph==='menu'){nivel(0);start()}};$('snd').onclick=()=>{snd=!snd;$('snd').textContent='Sound: '+(snd?'on':'off');$('snd').setAttribute('aria-pressed',snd)};
+$('go').onclick=start;$('loco').onclick=()=>{audio();if(ph==='party'){if(!sus)locura()}else if(ph==='menu'){nivel(0);start()}};$('snd').onclick=()=>{snd=!snd;$('snd').textContent='Sound: '+(snd?'on':'off');$('snd').setAttribute('aria-pressed',snd)};
 const boot=s=>{if(ult){$('go').textContent='Continue: level '+(ult+1);$('loco').textContent='Start over';$('loco').hidden=false}if(s&&s.on){lvl=Math.min(9,s.lvl|0);pts=s.pts|0;lives=Math.max(1,s.lives|0);nb=s.nb??2;$('ov').hidden=true;set('push')}requestAnimationFrame(loop)};
 /* the game you are playing is kept on this device, so a reload does not lose it */
 const RUN='cacatime-run',saveRun=()=>{try{if(!['menu','over','party'].includes(ph))localStorage.setItem(RUN,JSON.stringify({on:true,lvl:lvl+(ph==='done'?1:0),pts,lives,nb}));else localStorage.removeItem(RUN)}catch(e){}};

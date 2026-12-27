@@ -27,6 +27,7 @@ The owner is young. Use short, simple sentences and explain new words. Say what 
 - **English and Spanish.** `play.js` (the same file in every folder) translates the page, the canvas and the voice. The texts are in `<game>/lang.js`, one per line: `English¦Spanish`, with `§` for anything that changes. On the website the two buttons only show on the home page, never inside a game: the owner wants it tidy. `<div data-langs></div>` stays in each game's menu, because in Claude the games have no home page and show the buttons there. The choice is saved in `albertgames-lang` for the whole website.
 - **Sound on iPhone.** `play.js` wakes the sound after a touch and plays it with the silent switch on. Load `play.js` and `lang.js` first in `<head>`, before the game.
 - **Light and effects.** `shine.js` (the same file in every folder, loaded after `play.js` and after `three.min.js`) adds glow, light, floating dust or snow, button sparkles and confetti. Each game sets its own look on the script tag. It switches itself off on slow devices. `play.js` also sends all sound through one mixer. `christmas/` uses neither.
+- **Friends.** Games made with Claude's `room` get `lib/friends.js` (with `party.js` and `peerjs.min.js`): it shows a box to make or type a code and gives the game the same `room`. Used by Block Home, Coast Racers, The Moth House, Sun Ruins and Brainrot Heist.
 - **iPhone screens.** Test 375 x 553, 390 x 664, 390 x 844 and 750 x 342 (sideways, with the notch). Nothing may be covered or cut off.
 - **The same changes in Claude.** When a game changes here, update its artifact in Claude too, and the other way round.
 
@@ -34,7 +35,7 @@ The owner is young. Use short, simple sentences and explain new words. Say what 
 
 Game names are in English, also when the page is in Spanish. Four games had a Spanish name before. The old folders (`chispatv`, `islabrasa`, `ultimamarea`, `vacas`) only send people to the new ones, and the games still save with the old key names: do not change them.
 
-"Sleepover at Cam's" always uses the name Cam on the website, also when a new version comes from Claude.
+"Sleepover at Cam's" always uses the name Cam on the website, also when a new version comes from Claude. In "Run from Ruby" the doll is called Ruby, and in "Hawaii Trip" the family is Nani, Kai and Lulu. In Claude these two have other names: never copy those names here.
 
 ## Safety
 

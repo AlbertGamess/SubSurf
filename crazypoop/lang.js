@@ -38,4 +38,27 @@ Paused: tap to go on¦Pausa: toca para seguir
 Space¦Espacio
 Turn sound on¦Poner sonido
 Mute¦Quitar sonido
+Poop disco!¦¡Cacadisco!
+Rocket grandma!¦¡Abuela cohete!
+Raining ducks!¦¡Lluvia de patos!
+Stinky!¦¡Apestoso!
+Super stinky!¦¡Superapestoso!
+Toxic!¦¡Tóxico!
+Call a plumber!¦¡Llama al fontanero!
+Legend of the loo!¦¡Leyenda del váter!
+Ouch!¦¡Ay!
+Even the flies are crying.¦Lloran hasta las moscas.
+Whoops!¦¡Ups!
+Your hat was the smart one.¦El listo era tu sombrero.
+Pancake!¦¡Tortita!
+Nobody wants syrup on this one.¦A esta nadie le echa sirope.
+Oh no!¦¡Oh, no!
+The plunger is telling all its friends.¦El desatascador se lo está contando a sus amigos.
+Bonk!¦¡Pumba!
+Your brain was made of corn anyway.¦Total, tu cerebro era de maíz.
+King Toilet!¦¡El Rey Váter!
+Grab the beans!¦¡Coge las alubias!
+King Toilet is waiting for you. Try again!¦El Rey Váter te espera. ¡Inténtalo otra vez!
+You win!¦¡Has ganado!
+The poop now lives in space with rocket grandma. Legend of the loo!¦La caca ahora vive en el espacio con la abuela cohete. ¡Leyenda del váter!
 `);

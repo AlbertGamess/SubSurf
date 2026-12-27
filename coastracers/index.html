@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="play.js"></script>
+<script src="lang.js"></script>
+<script src="shine.js" data-post="off"></script>
+<script src="lib/peerjs.min.js"></script>
+<script src="lib/party.js"></script>
+<script src="lib/friends.js"></script>
+<title>Coast Racers</title>
+<meta name="description" content="Coast Racers: a free 3D racing game by the sea, for one player or with friends.">
+<meta name="theme-color" content="#d6dde2">
+<meta property="og:title" content="Coast Racers">
+<meta property="og:description" content="a free 3D racing game by the sea, for one player or with friends.">
+<meta property="og:image" content="https://albertgames.com/coastracers/cover.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:"Saira";font-weight:600;font-style:italic;src:url(fonts/saira-600-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Saira";font-weight:900;font-style:italic;src:url(fonts/saira-900-italic.woff2) format("woff2");font-display:swap}
+</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+:root{color-scheme:light;--ink:#0d1b26;--sun:#ff5a1f;--w:#fff}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#c4d6ea;color:var(--w);font:italic 600 17px/1.3 Saira,"Arial Narrow",Arial,sans-serif;font-stretch:110%;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+.scr{position:fixed;inset:0;padding:calc(16px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left))}
+h1{margin:0;font-size:clamp(40px,8.4vmin,84px);line-height:.88;font-weight:900;color:var(--ink)}
+#menu{display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lang{display:flex;gap:6px}.lang button{min-width:52px;height:44px;border-radius:8px;background:#fff9;color:var(--ink);font-weight:900}
+.lang [aria-pressed=true]{background:var(--ink);color:#fff}
+.go{display:flex;gap:12px;flex-wrap:wrap}
+.big{flex:0 1 250px;min-height:84px;padding:10px 22px;border-radius:14px;background:var(--sun);font-size:25px;font-weight:900;display:flex;align-items:center;gap:14px;transform:skewX(-6deg);text-align:left;line-height:1.05}
+.big.b{background:var(--ink)}.big:active{filter:brightness(1.15)}.big svg{width:52px;flex:none}
+.cols{display:flex;gap:10px;margin-bottom:16px}
+.cols button{width:48px;height:48px;border-radius:50%;border:4px solid #fff;background:var(--k)}
+.cols [aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+.cr{margin:10px 0 0;font-size:13px;color:#fff;text-shadow:0 1px 3px #000a}
+#lobby{display:flex;flex-direction:column;justify-content:space-between}
+.back{width:56px;height:56px;border-radius:50%;background:var(--ink)}
+.pl{display:flex;gap:14px;flex-wrap:wrap}
+.pl div{width:128px;height:92px;border-radius:12px;background:#0d1b26d9;display:grid;place-items:center;position:relative;color:var(--k,#fff)}
+.pl div svg{width:92px}.pl .no{opacity:.6;animation:p 1.2s infinite alternate}@keyframes p{to{opacity:.25}}
+.pl .ok::after{content:"✓";position:absolute;right:8px;top:2px;color:#5df08a;font-size:28px;font-weight:900}
+#lm{background:#0d1b26d9;padding:10px 16px;border-radius:10px;max-width:520px;font-size:19px;margin:0 0 14px;width:fit-content}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 6px #0009}
+#pos{position:absolute;left:calc(20px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));font-size:74px;font-weight:900;line-height:1}
+#pos small{font-size:30px;opacity:.85}
+#lap{position:absolute;right:calc(74px + env(safe-area-inset-right));top:calc(16px + env(safe-area-inset-top));text-align:right;font-size:26px;font-weight:900}
+#lap span{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+#map{position:absolute;right:calc(16px + env(safe-area-inset-right));top:calc(86px + env(safe-area-inset-top));width:120px;height:140px}
+#spd{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);text-align:center;font-size:60px;font-weight:900;line-height:.9;font-variant-numeric:tabular-nums}
+#spd small{font-size:18px}#nb{width:170px;height:10px;border-radius:5px;background:#0007;margin-top:8px;overflow:hidden}#nb i{display:block;height:100%;background:#38d5ff;transform-origin:0 0}
+#msg{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(90px,28vmin,240px);font-weight:900;padding-bottom:16vh}
+#msg.s{font-size:clamp(30px,8vmin,60px)}
+.t{position:fixed;pointer-events:auto;border-radius:50%;width:clamp(76px,19vmin,120px);aspect-ratio:1;background:#0d1b2673;border:3px solid #fffb;display:grid;place-items:center;touch-action:none}
+.t svg{width:52%}.t.on{background:#fff;color:var(--ink)}
+#tl{left:calc(16px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom))}
+#tr{left:calc(30px + clamp(76px,19vmin,120px) + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom))}
+#tn{right:calc(16px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));background:#0a8fc2a6}
+#tb{right:calc(30px + clamp(76px,19vmin,120px) + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));background:#b8241aa6}
+@media(orientation:portrait){#spd{bottom:calc(150px + env(safe-area-inset-bottom))}#map{width:90px;height:105px}}
+@media(max-width:380px){.t{width:70px}#tr{left:94px}#tb{right:94px}}
+#x{position:fixed;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;background:#0d1b2699;pointer-events:auto;display:grid;place-items:center;font-style:normal;font-size:22px}
+#end{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:18px;text-align:center}
+#end h2{margin:0;font-size:clamp(46px,13vmin,120px);font-weight:900;line-height:.95;text-shadow:0 3px 14px #000a}
+#end .go{flex-wrap:nowrap}#end .big{flex:0 1 auto;min-height:64px}#end h2{margin-bottom:auto!important}#rk{display:flex;gap:10px;margin:0;padding:0;list-style:none;flex-wrap:wrap;justify-content:center}
+#rk li{background:#0d1b26e0;border-radius:10px;padding:8px 14px;display:flex;align-items:center;gap:10px;font-size:24px;font-weight:900}
+#rk svg{width:58px}#rk .me{outline:3px solid #fff}
+#load{position:fixed;inset:0;background:#c4d6ea;display:grid;place-content:center;gap:18px;padding:20px}
+#load div{height:12px;border-radius:6px;background:#0d1b2633;overflow:hidden}#load i{display:block;height:100%;width:3%;background:var(--sun)}
+#load p{margin:0;color:var(--ink);max-width:360px}
+@media(max-height:480px){.big{min-height:68px;font-size:21px}#map{width:84px;height:98px}#pos{font-size:56px}.cols{margin-bottom:10px}#spd{font-size:46px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><style>
+.ag{display:flex;gap:8px 10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ag[hidden]{display:none!important}
+.ag a{display:grid;place-items:center;min-height:42px;padding:0 13px;border:2px solid currentColor;border-radius:12px;color:inherit;background:none;text-decoration:none;font:800 14px/1 system-ui,sans-serif;touch-action:manipulation}
+.ag a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ag [data-langs] button{min-height:38px!important;min-width:0!important;width:auto!important;height:auto!important;padding:0 11px!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;font:800 14px/1 system-ui,sans-serif!important;color:inherit!important}
+.ag [data-langs] button[aria-pressed=true]{background:rgba(10,22,64,.86)!important;color:#fff!important}
+.agt{position:absolute;margin:0;z-index:40;justify-content:flex-start;gap:8px;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 12px);color:#fff;pointer-events:none;text-shadow:none;letter-spacing:0;transform:none;width:auto;height:auto;padding:0;background:none}.agt>*{pointer-events:auto}.agt a,.agt [data-langs]{background:#0b1230b8;border-color:#ffffffb0!important}.agt a{font-size:14px!important;min-height:42px;color:#fff;box-shadow:none}
+#menu{padding-top:calc(env(safe-area-inset-top,0px) + 60px)!important}.lang{display:none!important}
+</style>
+</head><body>
+<canvas id="c"></canvas>
+<svg width="0" height="0" style="position:absolute"><symbol id="car" viewBox="0 0 100 40"><path fill="currentColor" d="M3 27c0-7 4-10 14-12 9-7 18-10 32-10 13 0 22 4 31 10 11 1 17 5 17 12 0 3-1 4-4 4h-5a10 10 0 0 0-20 0H33a10 10 0 0 0-20 0H7c-3 0-4-1-4-4z"/><path fill="#0d1b26" d="M29 15c6-5 12-6 19-6v7zm22-6c9 0 16 2 21 7H52z"/><circle cx="23" cy="31" r="7.5" fill="#111"/><circle cx="78" cy="31" r="7.5" fill="#111"/><circle cx="23" cy="31" r="4" fill="#cfd6dc"/><circle cx="78" cy="31" r="4" fill="#cfd6dc"/></symbol></svg>
+<div id="load"><h1>Coast<br>Racers</h1><div><i id="lb"></i></div><p id="lt" hidden></p></div>
+<section id="menu" class="scr" hidden><div class="ag agt"><a href="../">All games</a><div data-langs></div></div>
+ <div class="top"><h1>Coast<br>Racers</h1><div class="lang"><button id="es">ES</button><button id="en">EN</button></div></div>
+ <div><div class="cols" id="cols"></div><div class="go">
+ <button class="big" id="b1"><svg viewBox="0 0 100 40"><use href="#car"/></svg><span data-t="one"></span></button>
+ <button class="big b" id="b2"><svg viewBox="0 0 100 76"><use href="#car" y="0" height="40" width="100"/><use href="#car" y="36" height="40" width="100"/></svg><span data-t="two"></span></button></div>
+ <p class="cr">Car: “Car Concept”, Eric Chadwick / DGG, CC BY 4.0, modified · Sky: Poly Haven</p></div>
+</section>
+<section id="lobby" class="scr" hidden>
+ <div class="top"><button class="back" id="lbk" aria-label="Atrás"><svg viewBox="0 0 24 24" width="28" fill="none" stroke="#fff" stroke-width="3.5"><path d="M15 4 7 12l8 8"/></svg></button></div>
+ <div><p id="lm"></p><div class="pl" id="pl" style="margin-bottom:14px"></div><button class="big" id="rdy"><span></span></button></div>
+</section>
+<div id="hud" hidden><div id="pos"></div><div id="lap"></div><canvas id="map" width="240" height="280"></canvas>
+ <div id="spd"><b>0</b><small> km/h</small><div id="nb"><i></i></div></div><div id="msg"></div>
+ <button class="t" id="tl" aria-label="Izquierda"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17 3v18L4 12z"/></svg></button>
+ <button class="t" id="tr" aria-label="Derecha"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 3v18l13-9z"/></svg></button>
+ <button class="t" id="tb" aria-label="Freno"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor"/></svg></button>
+ <button class="t" id="tn" aria-label="Turbo"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 1 4 14h7l-2 9 11-14h-7z"/></svg></button>
+ <button id="x" aria-label="Salir">✕</button></div>
+<section id="end" class="scr" hidden><h2></h2><ol id="rk"></ol><div class="go"><button class="big" id="ag"><span data-t="again"></span></button><button class="big b" id="mn"><span data-t="menu"></span></button></div></section>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","rgbe":"./lib/jsm/loaders/RGBELoader.js"}}</script>
+<script type="module" src="game.js"></script>
+</body></html>

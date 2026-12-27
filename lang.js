@@ -59,4 +59,42 @@ Dodge the trains, ride the rainbow loop and race up to five friends with a party
 You are the naughty cat. Smash it all and don't get caught!¦Eres el gato travieso. ¡Rómpelo todo y que no te pillen!
 Get out before Mom catches you with her slipper! A little scary.¦¡Escapa antes de que mamá te pille con la zapatilla! Da un poco de miedo.
 You are a poo! Slide down the pipes and pop up in the neighbour's loo.¦¡Eres una caca! Baja por las tuberías y sal en el váter del vecino.
+Buy funny creatures, lock your base and steal from the others!¦¡Compra criaturas locas, cierra tu base y róbales a los demás!
+Fly the little plane, land in the snow and explore two countries.¦Pilota la avioneta, aterriza en la nieve y explora dos países.
+Hide in a big house, or look for everybody else!¦¡Escóndete en una casa grande o busca a todos los demás!
+Wake up in a strange place, free your friends and escape. Scary!¦Despiertas en un sitio raro. ¡Libera a tus amigos y escapa! ¡Da miedo!
+Look for keys in a dark house with candles. A little scary!¦Busca llaves en una casa oscura con velas. ¡Da un poco de miedo!
+Race by the sea, alone or with friends on other devices.¦Haz carreras junto al mar, solo o con amigos en otros aparatos.
+Race jet skis over big waves and unlock new ones.¦Haz carreras de motos de agua sobre olas grandes y consigue motos nuevas.
+Pack the bags, fly to Hawaii and have fun on the beach!¦¡Haz las maletas, vuela a Hawái y diviértete en la playa!
+Jump the giant waves and get away from the sea monster!¦¡Salta las olas gigantes y escapa del monstruo marino!
+Sail your pirate ship, fire the cannons and fight the kraken!¦¡Navega en tu barco pirata, dispara los cañones y lucha contra el kraken!
+Climb the pyramid, find the gems and escape, alone or with friends.¦Sube a la pirámide, busca las gemas y escapa, solo o con amigos.
+Cut wood, build a house and survive the night, alone or with a friend.¦Corta madera, construye una casa y sobrevive a la noche, solo o con un amigo.
+Clone yourself into things and hide from the monster!¦¡Clónate en cosas y escóndete del monstruo!
+Find the keys with your lamp and hide from the moth. Scary!¦Busca las llaves con tu lámpara y escóndete de la polilla. ¡Da miedo!
+A strange little friend lives in the block forest. A little scary!¦Un amigo muy raro vive en el bosque de bloques. ¡Da un poco de miedo!
+Zombies at school! Help Timmy, who is very scared. A little scary!¦¡Zombis en el cole! Ayuda a Timmy, que tiene mucho miedo. ¡Da un poco de miedo!
+Grab the keys, hide from the evil doll and get out! A little scary.¦¡Coge las llaves, escóndete de la muñeca malvada y sal! Da un poco de miedo.
+You are the twister. Swallow cows, cars and whole houses!¦Eres el tornado. ¡Trágate vacas, coches y casas enteras!
+Steal the cheese, hide from the cat and bring it home!¦¡Roba el queso, escóndete del gato y llévalo a casa!
+You are home alone. Set traps and save the presents!¦Estás solo en casa. ¡Pon trampas y salva los regalos!
+Take care of ten tiny babies. They all want something!¦Cuida de diez bebés pequeñitos. ¡Todos quieren algo!
+You are a very hungry monster. Eat everything and burp!¦Eres un monstruo con mucha hambre. ¡Cómetelo todo y eructa!
+A talking dice story for one to four players. Find the birthday cake!¦Un cuento hablado con dados, de uno a cuatro jugadores. ¡Busca la tarta de cumpleaños!
+Charge your aura, dodge and win the duel!¦¡Carga tu aura, esquiva y gana el duelo!
+Roll the dice and collect 27 auras. Can you get The Universe?¦Tira el dado y consigue 27 auras. ¿Te saldrá El universo?
+Flip the bottle and land it on the next thing!¦¡Lanza la botella y haz que caiga de pie!
+Fly with whales through pink clouds and grow your family.¦Vuela con ballenas entre nubes rosas y haz crecer tu familia.
+Dive deep, leap high and collect pearls!¦¡Bucea hondo, salta alto y coge perlas!
+You are the detective. Find the clues and catch the right guest!¦Eres el detective. ¡Busca pistas y atrapa al invitado correcto!
+Read the clues, find the thief and get grandma's money back!¦¡Lee las pistas, busca al ladrón y recupera el dinero de la abuela!
+Do naughty things in town and run before they catch you!¦¡Haz trastadas en el pueblo y corre antes de que te pillen!
+Look at the picture and find your penguin in the crowd!¦¡Mira el dibujo y busca a tu pingüino entre la gente!
+Hit the moves at the right time and go viral!¦¡Haz los pasos a tiempo y hazte viral!
+The kitten is ill. Give it what it asks for!¦El gatito está malito. ¡Dale lo que te pide!
+Hold to grab a flower, let go to fly!¦¡Mantén pulsado para agarrar una flor y suelta para volar!
+Hop from sweet to sweet and unlock funny friends!¦¡Salta de dulce en dulce y consigue amigos graciosos!
+Pop the balloons before they fly away, but not the bombs!¦¡Pincha los globos antes de que se escapen, pero no las bombas!
+One tap! Hop over the ice with a little penguin.¦¡Un toque! Salta sobre el hielo con un pingüinito.
 We are still building this planet. Come back soon and see what lands here!¦Todavía estamos construyendo este planeta. ¡Vuelve pronto!`);

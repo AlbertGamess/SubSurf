@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="play.js"></script>
+<script src="lang.js"></script>
+<script src="shine.js" data-post="off" data-air="snow"></script>
+<title>Fly to Sweden and Switzerland</title>
+<meta name="description" content="Fly to Sweden and Switzerland: a free 3D flying game. Fly the little plane, land in the snow and explore Sweden and Switzerland.">
+<meta name="theme-color" content="#7fa6d6">
+<meta property="og:title" content="Fly to Sweden and Switzerland">
+<meta property="og:description" content="a free 3D flying game. Fly the little plane, land in the snow and explore Sweden and Switzerland.">
+<meta property="og:image" content="https://albertgames.com/flytosweden/cover.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:"Outfit";font-weight:100 900;font-style:normal;src:url(fonts/outfit.woff2) format("woff2");font-display:swap}
+</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+:root{--blue:#0b5fa5;--yel:#ffcd00;--ink:#0a2540}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#7fb2d8;font:700 17px/1.3 Outfit,"Avenir Next","Segoe UI",system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:none}
+button:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+svg{display:block;width:100%;height:100%}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.ag{display:flex;gap:8px 10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ag[hidden]{display:none!important}
+.ag a{display:grid;place-items:center;min-height:42px;padding:0 13px;border:2px solid currentColor;border-radius:12px;color:inherit;background:none;text-decoration:none;font:800 14px/1 system-ui,sans-serif;touch-action:manipulation}
+.ag a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ag [data-langs] button{min-height:38px!important;min-width:0!important;width:auto!important;height:auto!important;padding:0 11px!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;font:800 14px/1 system-ui,sans-serif!important;color:inherit!important}
+.ag [data-langs] button[aria-pressed=true]{background:rgba(10,22,64,.86)!important;color:#fff!important}
+.agt{position:absolute;margin:0;z-index:40;justify-content:flex-start;gap:8px;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 12px);color:#fff;pointer-events:none;text-shadow:none;letter-spacing:0;transform:none;width:auto;height:auto;padding:0;background:none}.agt>*{pointer-events:auto}.agt a,.agt [data-langs]{background:#0b1230b8;border-color:#ffffffb0!important}.agt a{font-size:14px!important;min-height:42px;color:#fff;box-shadow:none}
+@media(orientation:portrait){#menu{padding-top:calc(env(safe-area-inset-top,0px) + 62px)!important}}#en[hidden],#es[hidden]{display:none!important}
+</style>
+</head><body>
+<style>
+#menu{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:max(26px,env(safe-area-inset-top)) 18px max(26px,env(safe-area-inset-bottom));background:linear-gradient(#0b5fa5cc,#0b5fa500 38%,#0a254000 62%,#0a2540aa)}
+#menu h1{margin:0;font-weight:900;font-size:clamp(36px,10vmin,76px);line-height:.95;text-align:center;text-shadow:0 3px 18px #0a254088}
+#langs{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+#langs button{min-width:158px;height:66px;border-radius:33px;background:var(--yel);color:var(--ink);font-size:22px;font-weight:900;box-shadow:0 6px 0 #b98f00}
+#langs button:active{transform:translateY(4px);box-shadow:0 2px 0 #b98f00}
+#dest{display:flex;gap:16px}#dest button{width:150px;padding:12px 10px 10px;border-radius:24px;background:#fff;color:var(--ink);font-size:21px;font-weight:900;box-shadow:0 6px 0 #0a254066}#dest button i{display:block;width:74px;height:74px;margin:0 auto 7px;border-radius:14px;overflow:hidden}#dest button:active{transform:translateY(4px)}
+@media(max-height:480px){#dest button i{width:52px;height:52px}#dest button{padding:8px}}
+#load{font-size:20px;min-height:66px;display:grid;place-items:center;text-shadow:0 1px 6px #0a2540}
+</style>
+<div id="menu"><div class="ag agt"><a href="../">All games</a><div data-langs></div></div><h1>Fly to Sweden<br>&amp; Switzerland</h1><div><div id="load">…</div><div id="langs" hidden><button id="es">Español</button><button id="en">English</button></div><div id="dest" hidden><button id="d0"><i></i><span></span></button><button id="d1"><i></i><span></span></button></div></div></div>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;z-index:3}
+#hud button{pointer-events:auto;position:absolute;border-radius:50%;background:#0a2540a6;border:3px solid #ffffffd9;display:grid;place-items:center}
+#hud button:active,#hud button.on{background:var(--blue);transform:scale(.94)}
+#hud button svg{width:58%;height:58%}
+.sm{width:50px;height:50px}
+#top{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
+#stars{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;height:50px;padding:0 16px 0 10px;border-radius:25px;background:var(--yel);color:var(--ink);font-size:24px;font-weight:900}
+#stars svg{width:30px;height:30px}
+#bMute{right:0;top:0}#bCam{right:60px;top:0}#bSun{right:120px;top:0}#bWho{right:60px;top:0}#bFlag{right:180px;top:0;overflow:hidden}#hud #bFlag svg{width:100%;height:100%}
+#say{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 64px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(88vw,560px);padding:9px 18px;border-radius:20px;background:#0a2540cc;font-size:18px;text-align:center;opacity:0;transition:opacity .3s}
+#stick{position:absolute;left:max(24px,env(safe-area-inset-left));bottom:max(28px,env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;border:3px solid #ffffffb0;background:#0a254055}
+#knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff;box-shadow:0 3px 10px #0006}
+#hud #bA{right:max(22px,env(safe-area-inset-right));bottom:max(128px,calc(env(safe-area-inset-bottom) + 118px));width:96px;height:96px;background:var(--yel);color:var(--ink);border-color:#fff;animation:pul 1s infinite alternate}
+@keyframes pul{to{box-shadow:0 0 0 10px #ffcd0055}}
+#hud #bB{right:calc(max(22px,env(safe-area-inset-right)) + 108px);bottom:max(136px,calc(env(safe-area-inset-bottom) + 126px));width:78px;height:78px;background:#fff;color:var(--blue)}
+#bGas{right:max(22px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));width:84px;height:84px}
+#bBrk{right:calc(max(22px,env(safe-area-inset-right)) + 98px);bottom:max(28px,env(safe-area-inset-bottom));width:66px;height:66px}
+#thr{position:absolute;right:max(6px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));width:9px;height:84px;border-radius:5px;background:#0a254088;overflow:hidden}
+#thr i{position:absolute;left:0;right:0;bottom:0;background:var(--yel)}
+#mark{position:absolute;left:0;top:0;width:62px;height:62px;margin:-31px;pointer-events:auto;color:var(--ink)}
+#mark b{position:absolute;inset:0;border-radius:50% 50% 50% 4px;background:#fff;border:4px solid var(--yel);transform:rotate(-45deg);box-shadow:0 3px 10px #0006}
+#mark span{position:absolute;inset:12px}#hud #mark{background:none;border:0;border-radius:0}#hud #mark svg{width:100%;height:100%}
+#mark em{position:absolute;top:66px;left:50%;transform:translateX(-50%);font-style:normal;font-size:16px;color:#fff;text-shadow:0 1px 5px #000,0 0 3px #000;white-space:nowrap}
+#prog{position:absolute;left:50%;bottom:max(246px,calc(env(safe-area-inset-bottom) + 238px));transform:translateX(-50%);display:flex;gap:7px}
+#prog i{width:17px;height:17px;border-radius:50%;border:3px solid #fff;background:#0a254066}#prog i.k{background:var(--yel)}
+#bar{position:absolute;left:50%;top:34%;transform:translateX(-50%);width:min(74vw,380px);height:38px;border-radius:19px;border:4px solid #fff;background:#0a2540b8;overflow:hidden}
+#zone{position:absolute;top:0;bottom:0;background:#39c26d}#pin{position:absolute;top:0;bottom:0;width:8px;margin-left:-4px;background:var(--yel)}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+@media(max-height:480px){#say{top:max(14px,env(safe-area-inset-top));max-width:38vw;font-size:16px}#stick{width:112px;height:112px}#prog{bottom:24px}#bar{top:24%}#hud #bA{bottom:116px;width:82px;height:82px}#hud #bB{bottom:122px;width:70px;height:70px}}
+</style>
+<div id="hud" hidden>
+ <div id="stick"><div id="knob"></div></div>
+ <button id="mark"><b></b><span></span><em></em></button>
+ <div id="top"><div id="stars"></div><button class="sm" id="bFlag"></button><button class="sm" id="bWho"></button><button class="sm" id="bSun"></button><button class="sm" id="bCam"></button><button class="sm" id="bMute"></button></div>
+ <div id="say" role="status"></div><div id="prog"></div>
+ <div id="bar" hidden><div id="zone"></div><div id="pin"></div></div>
+ <button id="bA" hidden></button><button id="bB" hidden></button><button id="bGas"></button><button id="bBrk"></button><div id="thr"><i></i></div>
+</div><div id="flash"></div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}</script>
+<script type="module" src="game.js"></script>
+<script>
+/* one start button, in the language of the website */
+(function(){var es=gameLang==='es',b=document.getElementById(es?'es':'en');document.getElementById(es?'en':'es').hidden=true;b.textContent=es?'Jugar':'Play'})();
+</script>
+</body></html>
