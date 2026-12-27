@@ -16,4 +16,29 @@ WORKS¦OBRAS
 Got him!¦¡Pillado!
 He's gone!¦¡Se ha ido!
 Music¦Música
+Shop¦Tienda
+Level § · §¦Nivel § · §
+City¦Ciudad
+Sunset¦Atardecer
+Snowy night¦Noche de nieve
+Beach¦Playa
+Park¦Parque
+Bridge¦Puente
+Rain¦Lluvia
+Party night¦Noche de fiesta
+Magnet!¦¡Imán!
+Skateboard!¦¡Monopatín!
+Super shoes!¦¡Superzapatos!
+Shield!¦¡Escudo!
+Clothes¦Ropa
+Helpers¦Ayudas
+Green¦Verde
+Superhero¦Superhéroe
+Football¦Fútbol
+Skater¦Patinador
+Astronaut¦Astronauta
+King¦Rey
+Longer magic¦Magia más larga
+Start with a shield¦Empezar con escudo
+More magic things¦Más cosas mágicas
 `);
