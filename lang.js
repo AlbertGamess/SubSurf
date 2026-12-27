@@ -16,7 +16,7 @@ Swim, ride and run to beat three rivals.¦Nada, pedalea y corre para ganar a tre
 Dad is running! Change lanes, jump and catch him.¦¡Papá corre! Cambia de carril, salta y píllalo.
 Chop, fry and stack burgers to beat a cat and a robot.¦Corta, fríe y monta hamburguesas para ganar a un gato y a un robot.
 Find the keys and get out before she sees you. A little scary!¦Busca las llaves y sal antes de que te vea. ¡Da un poco de miedo!
-Bring the boats home with your light. Watch out for krakens!¦Lleva los barcos a casa con tu luz. ¡Cuidado con los krakens!
+Shine your light, save the boats and beat the giant kraken!¦¡Ilumina el mar, salva los barcos y vence al kraken gigante!
 Baby bears, lions and pigs have stinky diapers! Be quick!¦¡Bebés osos, leones y cerditos tienen pañales apestosos! ¡Date prisa!
 Learn to drive a car and pass the test.¦Aprende a conducir y aprueba el examen.
 Run on the floor and the ceiling of a very crazy school!¦¡Corre por el suelo y por el techo de una escuela muy loca!
