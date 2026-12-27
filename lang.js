@@ -40,7 +40,7 @@ Every day you wake up as somebody else.¦Cada día te despiertas siendo otra per
 Hatch eight dragons, breathe fire and beat five giant bosses.¦Consigue ocho dragones, echa fuego y vence a cinco jefes gigantes.
 Roll down four mountains, swallow everything and eat the moon!¦Rueda por cuatro montañas, trágatelo todo ¡y cómete la Luna!
 49 games in one! Fly through all of them and beat the giant bosses.¦¡49 juegos en uno! Vuela por todos y vence a los jefes gigantes.
-Play famous songs on the piano with a cat that sings.¦Toca canciones famosas al piano con un gato que canta.
+The cat plays, you repeat! Learn 20 famous songs.¦¡El gato toca y tú repites! Aprende 20 canciones famosas.
 Call cats, robots, ghosts and pirates in 3D. Everybody is weird!¦¡Llama a gatos, robots, fantasmas y piratas en 3D! ¡Todos son raros!
 They woke him up with Christmas. Chew the lights and dodge the hugs!¦Le han despertado con la Navidad. ¡Muerde las luces y esquiva los abrazos!
 Escape from a giant poop toy with teeth, alone or with a friend. Scary!¦Escapa de un peluche gigante de caca con dientes, solo o con un amigo. ¡Da miedo!
