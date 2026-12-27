@@ -76,7 +76,7 @@ Clone yourself into things and hide from the monster!¦¡Clónate en cosas y esc
 Find the keys with your lamp and hide from the moth. Scary!¦Busca las llaves con tu lámpara y escóndete de la polilla. ¡Da miedo!
 A strange little friend lives in the block forest. A little scary!¦Un amigo muy raro vive en el bosque de bloques. ¡Da un poco de miedo!
 Zombies at school! Help Timmy, who is very scared. A little scary!¦¡Zombis en el cole! Ayuda a Timmy, que tiene mucho miedo. ¡Da un poco de miedo!
-Grab the keys, hide from the evil doll and get out! A little scary.¦¡Coge las llaves, escóndete de la muñeca malvada y sal! Da un poco de miedo.
+Grab the keys, hide from the doll and get out. Now 4 houses, 20 nights and costumes! A little scary.¦Coge las llaves, escóndete de la muñeca y sal. ¡Ahora 4 casas, 20 noches y disfraces! Da un poco de miedo.
 You are the twister. Swallow cows, cars and whole houses!¦Eres el tornado. ¡Trágate vacas, coches y casas enteras!
 Steal the cheese, hide from the cat and bring it home!¦¡Roba el queso, escóndete del gato y llévalo a casa!
 You are home alone. Set traps and save the presents!¦Estás solo en casa. ¡Pon trampas y salva los regalos!
