@@ -90,7 +90,7 @@ Fly with whales through pink clouds and grow your family.¦Vuela con ballenas en
 Dive deep, leap high and collect pearls!¦¡Bucea hondo, salta alto y coge perlas!
 Somebody turns the guests into ghosts. Find the clues and catch the right one!¦Alguien convierte a los invitados en fantasmas. ¡Encuentra las pistas y atrápalo!
 Somebody stole grandma's purse! Find the thief and throw a pie.¦¡Han robado el bolso de la abuela! Busca al ladrón y tírale una tarta.
-Do naughty things in town and run before they catch you!¦¡Haz trastadas en el pueblo y corre antes de que te pillen!
+Prank the whole town, hide in a box and run home before Mum gets you!¦¡Haz travesuras por el pueblo, escóndete en una caja y corre antes de que llegue mamá!
 He is lost in the crowd! Look at the photo and find your penguin.¦¡Se ha perdido entre la gente! Mira la foto y busca a tu pingüino.
 Dance to the beat, get likes and win dance battles in 3D!¦¡Baila al ritmo, consigue likes y gana duelos de baile en 3D!
 Little kittens are ill! Listen to them and make them purr again.¦¡Los gatitos están malitos! Escúchalos y haz que ronroneen.
