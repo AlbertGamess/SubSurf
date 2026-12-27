@@ -33,7 +33,7 @@ Drive through a 3D city by the sea and bring every package on time.¦Conduce por
 Seven crazy mini fights for one or two players.¦Siete combates locos para uno o dos jugadores.
 Pull, aim and let gravity bend your comet around the planets!¦¡Tira, apunta y deja que la gravedad curve tu cometa entre planetas!
 Fly your rocket from planet to planet and beat the giant UFO!¦¡Vuela con tu cohete de planeta en planeta y vence al ovni gigante!
-You are a very hungry frog. Eat every mosquito!¦Eres una rana con mucha hambre. ¡Cómete todos los mosquitos!
+You are a very hungry frog! Catch every bug with your tongue. Now in real 3D, with 7 ponds, 3 giant bosses, glowing bombs and funny hats.¦¡Eres una rana con muchísima hambre! Atrapa bichos con la lengua. Ahora en 3D, con 7 charcas, 3 jefes gigantes, bombas brillantes y gorros.
 Build a raft, scare the sharks and sail home.¦Construye una balsa, espanta tiburones y vuelve a casa.
 Clear every room, find bigger guns and beat the Oni King.¦Limpia cada sala, busca armas mejores y vence al Rey Oni.
 Every day you wake up as somebody else.¦Cada día te despiertas siendo otra persona.

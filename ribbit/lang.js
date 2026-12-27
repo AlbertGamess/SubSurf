@@ -105,4 +105,45 @@ Mosquito Queen¦Reina mosquito
 Combo § · x§¦Combo § · x§
 Defeat the Queen¦Vence a la Reina
 Wave clear!¦¡Oleada superada!
+Frog shop¦Tienda de la rana
+Start at wave §¦Empezar en la oleada §
+How to play¦Cómo se juega
+Colours¦Colores
+Hats¦Gorros
+Wear¦Poner
+Close¦Cerrar
+Back¦Atrás
+Next¦Siguiente
+Pond green¦Verde charca
+Blue dart¦Dardo azul
+Strawberry¦Fresa
+Tiger¦Tigre
+Lilac¦Lila
+Golden¦Dorada
+Galaxy¦Galaxia
+No hat¦Sin gorro
+Party hat¦Gorro de fiesta
+Straw hat¦Sombrero de paja
+Flower crown¦Corona de flores
+Pirate¦Pirata
+Wizard¦Mago
+King crown¦Corona de rey
+Astronaut¦Astronauta
+Wasp King¦Rey Avispa
+Ice Queen¦Reina de Hielo
+THE WASP KING AWAKES¦¡DESPIERTA EL REY AVISPA!
+THE ICE QUEEN AWAKES¦¡DESPIERTA LA REINA DE HIELO!
+WAVE § · Morning¦OLEADA § · Mañana
+WAVE § · Winter¦OLEADA § · Invierno
+WAVE § · Jungle¦OLEADA § · Selva
+BOOM!¦¡BUM!
+Yum!¦¡Ñam!
+Glowing bugs¦Los bichos que brillan
+explode and catch everything near them.¦explotan y atrapan todo lo que hay cerca.
+Pink love bugs¦Los bichos rosas
+fill your belly.¦te llenan la barriga.
+Dragonflies¦Las libélulas
+need three hits and give 10 bugs.¦necesitan tres golpes y dan 10 bichos.
+menu¦menú
+Menu¦Menú
 `);
