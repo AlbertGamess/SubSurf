@@ -3,7 +3,7 @@ You are an egg. Run all over New York before the chefs fry you!¦Corre por todo 
 48 mini games! Play the computer, or a friend on the same screen.¦¡48 minijuegos! Juega contra el ordenador o con un amigo en la misma pantalla.
 Make silly cartoon videos with a shark, a ghost or a burger.¦Haz vídeos locos con un tiburón, un fantasma o una hamburguesa.
 Look after five babies for a day. Now with a shop, new rooms, helpers and balloons!¦Cuida de cinco bebés un día entero. ¡Ahora con tienda, habitaciones, ayudantes y globos!
-The cows ran away! Bring them home and save the lettuces.¦¡Las vacas se han escapado! Llévalas a casa y salva las lechugas.
+The cows ran away! Bring them to the barn. Now with snow, rain and night, a sheepdog, carrots and hens to catch.¦¡Las vacas se han escapado! Llévalas al granero. Ahora con nieve, lluvia y noche, un perro pastor, zanahorias y gallinas.
 Drive, race and throw paint on a volcano island.¦Conduce, corre y lanza pintura en una isla con volcán.
 The sea keeps rising. Be the last one standing!¦El mar no deja de subir. ¡Sé la última persona en pie!
 Go into the dark house with your flashlight. Now in spooky 3D! A little scary.¦Entra en la casa oscura con tu linterna. ¡Ahora en 3D! Da un poco de miedo.

@@ -28,4 +28,27 @@ You reached level § with § points. Your record: §.¦Llegaste al nivel § con 
 Play again¦Otra vez
 Still on level §¦Seguimos en el nivel §
 Take the two cows and their five calves to the barn before they eat the lettuces.¦Lleva a las dos vacas y sus cinco terneros al granero antes de que se coman las lechugas.
+Shop¦Tienda
+Farmer clothes¦Ropa del granjero
+Classic¦Clásico
+Sunny¦Soleado
+Sky¦Cielo
+Pink¦Rosa
+Pirate¦Pirata
+Golden¦Dorado
+Helpers¦Ayudas
+Sheepdog¦Perro pastor
+Fast boots¦Botas rápidas
+Carrot¦Zanahoria
+Carrots! The cows follow you.¦¡Zanahorias! Las vacas te siguen.
+You have no carrots. Buy some in the shop.¦No te quedan zanahorias. Compra en la tienda.
+You caught a hen! +§¦¡Has cogido una gallina! +§
+Golden hen! +§¦¡Gallina de oro! +§
+Spring¦Primavera
+Sunset¦Atardecer
+Autumn¦Otoño
+Rain¦Lluvia
+Night¦Noche
+Snow¦Nieve
+Level § · §¦Nivel § · §
 `);
