@@ -8,7 +8,7 @@ Drive, race and throw paint on a volcano island.¦Conduce, corre y lanza pintura
 The sea keeps rising. Be the last one standing!¦El mar no deja de subir. ¡Sé la última persona en pie!
 Go into the old house, find the coins and get out. A little scary!¦Entra en la casa vieja, busca las monedas y sal. ¡Da un poco de miedo!
 Ride the Christmas train with Pip the bear and bring back the lost bell chimes.¦Sube al tren de Navidad con el osito Pip y recupera las campanitas perdidas.
-Wrap presents, buy toys and bring them to the children before midnight.¦Envuelve regalos, compra juguetes y llévalos a los niños antes de medianoche.
+Get the right toys and bring them to every house before midnight!¦¡Consigue los juguetes y llévalos a cada casa antes de medianoche!
 Buy the gifts, fly the sleigh and find the right chimneys.¦Compra los regalos, vuela en el trineo y busca las chimeneas buenas.
 Ski down, jump and collect presents, alone or with a friend!¦¡Baja esquiando, salta y recoge regalos, solo o con un amigo!
 Only move when Susi says so. A little scary!¦Muévete solo si lo dice Susi. ¡Da un poco de miedo!
