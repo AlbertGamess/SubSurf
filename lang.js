@@ -82,7 +82,7 @@ Steal the cheese, hide from the cat and bring it home!¦¡Roba el queso, escónd
 You are home alone. Set traps and save the presents!¦Estás solo en casa. ¡Pon trampas y salva los regalos!
 Take care of ten tiny babies. They all want something!¦Cuida de diez bebés pequeñitos. ¡Todos quieren algo!
 Eat sweets, then cars, then whole houses. Grow, grow, grow!¦Come dulces, luego coches y luego casas enteras. ¡Crece, crece y crece!
-A talking dice story for one to four players. Find the birthday cake!¦Un cuento hablado con dados, de uno a cuatro jugadores. ¡Busca la tarta de cumpleaños!
+Three funny stories with dice on the Moon. Jump and catch the cupcakes!¦Tres cuentos divertidos con dados en la Luna. ¡Salta y pilla los pastelitos!
 Charge your aura, dodge and win the duel!¦¡Carga tu aura, esquiva y gana el duelo!
 Roll the dice and collect 27 auras! Now with a shop, potions and missions.¦¡Tira el dado y colecciona 27 auras! Ahora con tienda, pociones y misiones.
 Drag, let go, and land it standing up. Real physics!¦Arrastra, suelta y haz que caiga de pie. ¡Con física de verdad!

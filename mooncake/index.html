@@ -7,10 +7,10 @@
 <script src="lib/three.min.js"></script>
 <script src="shine.js" data-glow=".35" data-air="star"></script>
 <title>The Moon's Lost Cake</title>
-<meta name="description" content="The Moon's Lost Cake: a free spoken story game with dice, for one to four players. Find the birthday cake of the Moon.">
+<meta name="description" content="The Moon's Lost Cake: a free spoken story game with dice, with three stories, for one to four players. Find the birthday cake of the Moon!">
 <meta name="theme-color" content="#0a0c1c">
 <meta property="og:title" content="The Moon's Lost Cake">
-<meta property="og:description" content="a free spoken story game with dice, for one to four players. Find the birthday cake of the Moon.">
+<meta property="og:description" content="a free spoken story game with dice, with three stories, for one to four players. Find the birthday cake of the Moon!">
 <meta property="og:image" content="https://albertgames.com/mooncake/cover.jpg">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -41,7 +41,7 @@ body:has(#hud:not([hidden])) .agt{display:none}@media(orientation:portrait) and 
 #c{position:fixed;inset:0;width:100%;height:100%}
 #top{position:fixed;top:max(12px,env(safe-area-inset-top,0px));left:16px;right:16px;display:flex;justify-content:space-between;align-items:center}
 #hud{display:flex;gap:6px}#hud svg{width:24px;height:44px;opacity:.6}#hud svg.on{opacity:1}#hud .fl{display:none}#hud .on .fl{display:block}
-#mute{width:46px;height:46px;border-radius:50%;background:var(--ice);display:grid;place-items:center}#mute svg{width:26px}
+#cup{display:flex;align-items:center;gap:5px;color:#fff;font-weight:800;font-size:20px;background:#0b1230b0;border-radius:23px;height:46px;padding:0 14px 0 9px;margin:0 8px 0 auto}#cup svg{width:26px;height:26px}#g.st{grid-template-columns:repeat(3,minmax(0,1fr))}#g.st button{flex-direction:column;text-align:center;gap:4px;font-weight:800;padding:10px 6px}#g .mi svg{width:46px;height:52px}#g .ca{display:flex;gap:1px;justify-content:center;margin-top:4px}#g .ca svg{width:17px;height:22px;opacity:.25}#g .ca svg.on{opacity:1}.ca .fl{display:none}.ca .on .fl,.mi .fl{display:block}#g.su{grid-template-columns:repeat(3,minmax(0,1fr))}#g.su button{min-height:58px;font-size:15px;gap:7px}#g.su i{width:30px;height:30px;border-radius:50%;border:3px solid #36101f;flex:none}#g .pr{display:flex;align-items:center;gap:3px}#g .pr svg{width:18px;height:18px}@media(max-height:560px) and (orientation:landscape){#g.st button{flex-direction:row;text-align:left;min-height:56px;padding:4px 10px}#g .mi svg{height:40px;width:36px}#g.su{grid-template-columns:repeat(6,minmax(0,1fr))}#g.su button{min-height:46px;padding:4px 6px;font-size:13px}}@media(orientation:landscape){#top{left:150px}}@media(orientation:portrait) and (max-height:600px){#g.st button{padding:5px 4px;font-size:15px;gap:1px}#g .mi svg{height:36px}#g button{min-height:56px}#g.su button{min-height:50px;padding:4px 7px;font-size:14px}#g small{font-size:13px}#big{min-height:54px;margin-top:8px}}#mute{width:46px;height:46px;border-radius:50%;background:var(--ice);display:grid;place-items:center}#mute svg{width:26px}
 #mute.off .w{display:none}
 #title{position:fixed;top:max(66px,calc(env(safe-area-inset-top,0px) + 58px));left:0;right:0;margin:0;text-align:center;color:#fff;font-weight:800;font-size:clamp(38px,11vw,68px);line-height:.95;text-wrap:balance;text-shadow:0 3px 18px #000}
 #panel{position:fixed;left:0;right:0;bottom:0;background:var(--ice);padding:12px max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -56,11 +56,11 @@ body:has(#hud:not([hidden])) .agt{display:none}@media(orientation:portrait) and 
 #big{display:block;width:100%;margin-top:10px;min-height:62px;border-radius:20px;background:var(--red);color:#fff;font-size:25px;font-weight:800;box-shadow:0 5px 0 #86092b}
 #big:disabled{background:#c9a3ae;box-shadow:none}
 @media(min-width:700px){#g.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-height:560px){#g{grid-template-columns:repeat(4,minmax(0,1fr))}#say{min-height:0}#title{font-size:34px;top:12px}}
+@media(max-height:560px) and (orientation:landscape){#g{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-height:560px){#say{min-height:0}#title{font-size:34px;top:12px}}
 </style>
 <canvas id="c" aria-label="The Moon, seen from behind your heroes"></canvas>
 <div class="ag agt"><a href="../">All games</a><div data-langs></div></div><h1 id="title">The Moon's lost cake</h1>
-<div id="top"><div id="hud" aria-label="Candles found" hidden></div><span></span>
+<div id="top"><div id="hud" aria-label="Candles found" hidden></div><span id="cup"></span>
 <button id="mute" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 9q2 3 0 6M19 6.500q4 5.500 0 11"/></svg></button></div>
 <div id="panel"><svg id="drip" viewBox="0 0 400 20" preserveAspectRatio="none"><path fill="#ffe6ec" d="M0 0H400V8Q385 22 370 9T335 9Q318 24 300 9T262 8Q245 18 228 9T190 9Q172 25 155 9T118 8Q100 19 82 9T45 9Q25 24 0 8Z"/></svg>
 <div id="in"><p id="say" aria-live="polite">Getting the rocket ready…</p><div id="g"></div><button id="big" disabled>Play</button></div></div>

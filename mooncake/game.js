@@ -4,6 +4,10 @@ const ic={magic:'<path d="M5 35 23 17" stroke="#5b2fc0" stroke-width="5" stroke-
 const svg=k=>`<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">${ic[k]}</svg>`;
 const HE={wizard:['Wizard','magic','Good at magic'],cat:['Cat detective','clues','Good at clues'],pirate:['Space pirate','brave','Good at being brave'],robot:['Robot','kind','Good at being kind']};
 const SC=[{z:0,magic:'Make the crumbs glow',clues:'Sniff the trail',brave:'Run after it',kind:'Ask someone nicely'},{z:-37,magic:'Magic wind',clues:'Measure the gap',brave:'Take a giant jump',kind:'Hold hands'},{z:-71,magic:'Make a light',clues:'Follow the echo',brave:'March in first',kind:'Help each other'},{z:-119.5,magic:'Magic a surprise',clues:'Look for clues',brave:'Wake it up',kind:'Give it a cuddle'}];
+const SCS=[SC,[['Tie the ribbons','Look at the paper','Catch a flying box','Help the moon mouse'],['Build a magic bridge','Count the wind','Do a somersault','Make a chain'],['Light the crystals','Shake and listen','Shout: it is me!','Answer politely'],['Grow balloons','Look underneath','Sing very loudly','Whisper something nice']],[['Sing a star song','Follow the scratches','Reach into the crater',"Say: don't be scared"],['Blow a giant bubble','Throw a pebble','Jump and stretch','Climb on shoulders'],['Wake the crystals','Feel the floor','Tell a joke','Sit down and wait'],['Magic a cuddly toy','Find out why','Climb its tummy','Ask it nicely']]].map((s,n)=>n?s.map((a,i)=>({z:SC[i].z,magic:a[0],clues:a[1],brave:a[2],kind:a[3]})):s);
+const SV={best:[-1,-1,-1],cup:0,own:[0],suit:0};try{Object.assign(SV,JSON.parse(localStorage.getItem('mooncake-save')||'{}'))}catch(e){}const save=()=>{try{localStorage.setItem('mooncake-save',JSON.stringify(SV))}catch(e){}};
+const SU=[['Own colour',0,null,'#d9d4c8'],['Strawberry',25,[0xff2f6a,0xffb3cc],'#ff86ae'],['Mint',50,[0x12a878,0xa8f0d4],'#8ae8c4'],['Blueberry',80,[0x2a3fd0,0x9fb4ff],'#8ea6ff'],['Lemon',120,[0xe08a00,0xffe66a],'#ffe15a'],['Real gold',200,[0x8a1020,0xffb52a,1],'#ffb52a']];
+let story=0;const K=k=>story&&L['_bc'[story]+'_'+k]?'_bc'[story]+'_'+k:k;
 let G={i:0,c:0,p:[],on:false},busy=false,run=0;
 
 // sound
@@ -14,32 +18,39 @@ const {min}=Math;
 let bar=0;function music(){if(!ac)return;const c=[[220,277,330,415],[185,220,277,330],[147,220,277,370],[165,208,247,330]][bar++%4];c.forEach((f,i)=>{tone(f/2,0,5.4,.16,'triangle',mg);tone(f*2,.5+i*.6+(bar%2)*.3,2.2,.13,'sine',mg)});setTimeout(music,4600)}
 const fxs={good(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.6,.13,'triangle'))},bad(){[330,294,233,175].forEach((f,i)=>tone(f,i*.15,.4,.12,'triangle'))},tap(){tone(660,0,.12,.1)},dice(){[0,.38,.62,.8,.95,1.07].forEach((t,i)=>{tone(190-i*10,t,.07,.22,'square');tone(900,t,.03,.08,'square')})},win(){[523,523,659,784,659,784,1047].forEach((f,i)=>{tone(f,i*.16,.7,.14,'triangle');tone(f/2,i*.16,.6,.1)})}};
 // The narrator: recorded voice first, the device's own voice if a recording won't play
-function say(k){const n=++sayN,tx=L[k];$('say').textContent=tx;try{speechSynthesis.cancel()}catch(e){}
+function say(k){k=K(k);const n=++sayN,tx=L[k];$('say').textContent=tx;try{speechSynthesis.cancel()}catch(e){}
  return new Promise(res=>{let ok=0,to;const end=()=>{if(ok)return;ok=1;clearTimeout(to);if(mg)mg.gain.value=.16;res(n===sayN)};if(muted){au.pause();to=setTimeout(end,1200+tx.length*48);return}
- if(mg)mg.gain.value=.06;to=setTimeout(end,3500+tx.length*95);au.onended=end;const alt=()=>{if(ok||n!==sayN)return;try{const u=new SpeechSynthesisUtterance(tx);u.lang='en-GB';u.onend=end;speechSynthesis.speak(u)}catch(e){}};au.onerror=alt;if(gameLang==='es'){alt();return}au.src='v/'+k+'.mp3';au.play().catch(e=>{if(e.name!=='AbortError')alt()})})}
+ if(mg)mg.gain.value=.06;to=setTimeout(end,3500+tx.length*95);au.onended=end;const alt=()=>{if(ok||n!==sayN)return;try{const u=new SpeechSynthesisUtterance(tx);u.lang=gameLang==='es'?'es-ES':'en-GB';u.onend=end;speechSynthesis.speak(u)}catch(e){}};au.onerror=alt;if(gameLang==='es'||/^[bc]_/.test(k)){alt();return}au.src='v/'+k+'.mp3';au.play().catch(e=>{if(e.name!=='AbortError')alt()})})}
 $('mute').onclick=()=>{muted=!muted;$('mute').classList.toggle('off',muted);au.muted=muted;if(mg)mg.gain.value=muted?0:.16;if(muted)try{speechSynthesis.cancel()}catch(e){}};
 
-function hud(){$('hud').hidden=!G.on;$('hud').innerHTML=[0,1,2,3].map(i=>`<svg class="${i<G.c?'on':''}" viewBox="0 0 24 44"><rect x="8" y="17" width="8" height="25" rx="2" fill="#fff"/><path d="m8 24 8-5v5l-8 5zm0 10 8-5v5l-8 5z" fill="#e23a68"/><path class="fl" d="M12 1q7 9 0 15-7-6 0-15z" fill="#ffc02e"/></svg>`).join('')}
+const cup='<svg viewBox="0 0 40 40"><path fill="#c97a35" d="M9 21h22l-4 16H13z"/><path fill="#ff6fa5" d="M20 6c6 0 8 4 8 7 5 1 6 9 0 9H12c-6 0-5-8 0-9 0-3 2-7 8-7z"/><circle cx="20" cy="6" r="4" fill="#d3194b"/></svg>';
+function cups(){$('cup').innerHTML=cup+'<b>'+SV.cup+'</b>'}
+const mini=[i=>`<svg class="${i?'on':''}" viewBox="0 0 24 44"><rect x="8" y="17" width="8" height="25" rx="2" fill="#fff"/><path d="m8 24 8-5v5l-8 5zm0 10 8-5v5l-8 5z" fill="#e23a68"/><path class="fl" d="M12 1q7 9 0 15-7-6 0-15z" fill="#ffc02e"/></svg>`,i=>`<svg class="${i?'on':''}" viewBox="0 0 44 44"><path fill="#2f9fe0" d="M5 17h34v24H5z"/><path fill="#ffd23f" d="M18 17h8v24h-8zM3 13h38v7H3zM22 13c-14 0-14-12-6-10 4 1 6 6 6 10zm0 0c14 0 14-12 6-10-4 1-6 6-6 10z"/></svg>`,i=>`<svg class="${i?'on':''}" viewBox="0 0 44 44"><path fill="#ffc62e" stroke="#fff" stroke-width="2" d="m22 3 6 13 14 1-11 9 4 14-13-8-13 8 4-14L2 17l14-1z"/></svg>`];
+function hud(){cups();$('hud').hidden=!G.on;$('hud').innerHTML=[0,1,2,3].map(i=>mini[story](i<G.c)).join('')}
 function big(t,f,dis){const b=$('big');b.hidden=!t;b.textContent=t||'';b.disabled=!!dis;b.onclick=()=>{if(busy)return;sound();fxs.tap();f()}}
 function grid(a,f){$('g').className='four';$('g').innerHTML=a.map(([k,i,t,s,c])=>`<button id="b-${k}" class="${c||''}">${svg(i)}<span>${t}${s?`<small>${s}</small>`:''}</span></button>`).join('');a.forEach(([k])=>$('b-'+k).onclick=()=>{fxs.tap();f(k)})}
 
 function title(){run++;G={i:0,c:0,p:[],on:false};hud();$('title').hidden=false;grid([],0);const s=W.st;s.z=0;s.face=0;s.awake=0;s.wave=0;s.glow=s.crumb=0;s.fx=null;W.lightCake(0);W.showDice(0);W.party(Object.keys(HE));W.shot('title',true)}
+function stories(){W.st.face=0;$('say').style.minHeight='';$('say').textContent='Pick a story';const N=['The lost cake',"The monster's birthday",'The broken star'];$('g').className='st';$('g').innerHTML=N.map((n,i)=>`<button id="b-s${i}"><span class="mi">${mini[i](1)}</span><span>${n}<small class="ca">${[0,1,2,3].map(k=>mini[i](k<SV.best[i])).join('')}</small></span></button>`).join('');N.forEach((n,i)=>$('b-s'+i).onclick=()=>{fxs.tap();sound();story=i;W.theme(i);hud();pick()});big('Suits',suits)}
+function suits(){$('say').textContent='Suit colours. Pay with cupcakes!';$('g').className='su';$('g').innerHTML=SU.map((s,i)=>`<button id="b-u${i}" class="${SV.suit===i?'pick':''}"><i style="background:${s[3]}"></i><span>${s[0]}${SV.own.includes(i)?'':`<small class="pr">${cup}${s[1]}</small>`}</span></button>`).join('');SU.forEach((s,i)=>$('b-u'+i).onclick=()=>{if(!SV.own.includes(i)){if(SV.cup<s[1]){fxs.bad();$('say').textContent='Not enough cupcakes yet!';return}SV.cup-=s[1];SV.own.push(i);fxs.win();Object.keys(HE).forEach(k=>W.fx(k,'good'))}else fxs.tap();SV.suit=i;save();W.suit(s[2]);cups();const t=$('say').textContent;suits()});big('Back',stories)}
+W.suit(SU[SV.suit]&&SU[SV.suit][2]);let got=0;W.onCup=()=>{SV.cup++;got++;cups();const n=[523,587,659,784,880,1047,1175,1319][got%8];tone(n,0,.25,.13,'triangle');save()};
+const hop=()=>{if(W.walking&&W.jump())tone(330,0,.2,.1,'sine')};addEventListener('pointerdown',e=>{if(!e.target.closest('button,a'))hop()});addEventListener('keydown',e=>{if(e.key===' '&&W.walking){e.preventDefault();hop()}});
 function pick(){say('intro');const draw=()=>{grid(Object.keys(HE).map(k=>[k,HE[k][1],HE[k][0],HE[k][2],G.p.includes(k)?'pick':'']),k=>{G.p=G.p.includes(k)?G.p.filter(x=>x!==k):[...G.p,k];if(G.p.includes(k)){W.fx(k,'hop');fxs.good()}draw()});for(const k in HE){const b=$('b-'+k);b.setAttribute('aria-pressed',G.p.includes(k))}big(G.p.length?'Let’s go!':'Pick your heroes',go,!G.p.length)};draw()}
 async function go(){const r=++run;$('title').hidden=true;G.on=true;hud();grid([],0);big('');W.party(G.p);W.st.face=Math.PI;W.st.fx=null;W.shot('go');if(!(await say('rules'))||r!==run)return;scene()}
-async function scene(){const r=++run,s=SC[G.i],h=G.p[G.i%G.p.length];W.showDice(0);W.st.fx=null;W.shot(G.i===3?'monster':'go');
+async function scene(){const r=++run,s=SCS[story][G.i],h=G.p[G.i%G.p.length];W.showDice(0);W.st.fx=null;W.shot(G.i===3?'monster':'go');
  const show=()=>grid(['magic','clues','brave','kind'].map(k=>[k,k,s[k],HE[h][1]===k?'Two dice!':'',HE[h][1]===k?'best':'']),k=>dice(k,h));big('');show();
  if(await say('s'+G.i)&&r===run)say('turn_'+h)}
 function dice(k,h){run++;const two=HE[h][1]===k;grid([],0);W.showDice(two?2:1);say(two?'good':'roll');big(two?'Roll two dice!':'Roll!',async()=>{busy=true;big('Rolling…',0,true);fxs.dice();const v=[0,0].slice(0,two?2:1).map(()=>1+Math.floor(Math.random()*6));await W.roll(v);busy=false;done(k,h,Math.max(...v))})}
 async function done(k,h,v){const r=++run,ok=v>3;big('');$('say').textContent=v+(ok?'! It works!':'! Trouble!');fxs[ok?'good':'bad']();await wait(1);if(r!==run)return;W.showDice(0);W.st.act=W.heroes[h];W.st.face=0;W.shot('hero');await wait(.5);if(r!==run)return;
  W.fx(h,ok?'good':'bad');if(ok){G.c++;hud();if(k==='magic'&&!G.i)W.st.crumb=1;if(k==='magic'&&G.i===2)W.st.glow=1}if(G.i===3)W.st.awake=1;
  await say(`s${G.i}_${k}_${ok?'y':'n'}`);if(r!==run)return;W.st.face=Math.PI;W.st.fx=null;
- if(G.i<3){W.shot('go');G.i++;await W.walk(SC[G.i].z,G.i===3?9:7);if(r===run)scene()}else finale()}
-async function finale(){const r=++run;W.st.awake=1;W.shot('party');W.lightCake(G.c);if(!(await say('end'))||r!==run)return;
- big(G.c?'Blow out the candles!':'Happy birthday, Moon!',async()=>{const q=++run;big('');W.blow();fxs.win();W.st.wave=1;W.st.face=0;for(let i=0;i<4;i++){W.burst((i-1.5)*1.7,2.5,-124,'conf',90);if(!i)say('bye');await wait(1)}if(q===run)big('Play again',()=>{title();pick()})});say('c'+G.c)}
+ if(G.i<3){W.shot('go');G.i++;$('say').textContent='Tap to jump! Catch the cupcakes!';got=0;await W.walk(SCS[story][G.i].z,G.i===3?12.5:10);if(r===run)scene()}else finale()}
+async function finale(){const r=++run;W.st.awake=1;W.shot('party');W.lightCake(G.c);SV.best[story]=Math.max(SV.best[story],G.c);SV.cup+=G.c*3;save();cups();if(!(await say('end'))||r!==run)return;
+ big(story?'Blow!':G.c?'Blow out the candles!':'Happy birthday, Moon!',async()=>{const q=++run;big('');W.blow();fxs.win();W.st.wave=1;W.st.face=0;for(let i=0;i<4;i++){W.burst((i-1.5)*1.7,2.5,-124,'conf',90);if(!i)say('bye');await wait(1)}if(q===run)big('Play again',()=>{title();stories()})});say('c'+G.c)}
 
 function boot(d){title();$('say').textContent='';$('say').style.minHeight=0;const start=f=>()=>{$('say').style.minHeight='';f()};
- if(d&&d.on&&d.p&&d.p.length&&d.i<4)big('Keep playing',start(()=>{G=d;$('title').hidden=true;hud();W.party(G.p);W.st.z=SC[G.i].z;W.st.face=Math.PI;W.shot(G.i===3?'monster':'go',true);scene()}));
- else big('Play',start(pick))}
+ if(d&&d.on&&!d.s&&d.p&&d.p.length&&d.i<4)big('Keep playing',start(()=>{G=d;$('title').hidden=true;hud();W.party(G.p);W.st.z=SCS[story][G.i].z;W.st.face=Math.PI;W.shot(G.i===3?'monster':'go',true);scene()}));
+ else big('Play',start(stories))}
 const hot=window.claude&&window.claude.hot;hot&&hot.snapshot&&hot.snapshot(()=>G);
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 }
