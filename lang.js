@@ -19,7 +19,7 @@ Find the keys and get out before she sees you. A little scary!¦Busca las llaves
 Bring the boats home with your light. Watch out for krakens!¦Lleva los barcos a casa con tu luz. ¡Cuidado con los krakens!
 Baby bears, lions and pigs have stinky diapers! Be quick!¦¡Bebés osos, leones y cerditos tienen pañales apestosos! ¡Date prisa!
 Learn to drive a car and pass the test.¦Aprende a conducir y aprueba el examen.
-Jump to the ceiling, grab socks and run from the hen with a megaphone.¦Salta al techo, pilla calcetines y huye de la gallina con megáfono.
+Run on the floor and the ceiling of a very crazy school!¦¡Corre por el suelo y por el techo de una escuela muy loca!
 Run in the tunnel and don't bump into your own echoes!¦¡Corre por el túnel y no choques con tus propios ecos!
 Build in the sky and beat the cloud dragon, alone or with friends.¦Construye en el cielo y vence al dragón de nubes, solo o con amigos.
 Fly on farts, dodge plungers and eat beans.¦Vuela a pedos, esquiva desatascadores y come alubias.
