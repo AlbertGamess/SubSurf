@@ -23,7 +23,7 @@ Jump to the ceiling, grab socks and run from the hen with a megaphone.¦Salta al
 Run in a tunnel where your own echoes chase you.¦Corre por un túnel donde te persiguen tus propios ecos.
 Build in the sky and beat the cloud dragon, alone or with friends.¦Construye en el cielo y vence al dragón de nubes, solo o con amigos.
 Fly on farts, dodge plungers and eat beans.¦Vuela a pedos, esquiva desatascadores y come alubias.
-A silly doctor game. Pick the medicine and poke in time!¦Un juego de médicos muy tonto. ¡Elige la medicina y pincha a tiempo!
+Hippos, robots and dragons are ill! Poke their bums and cure them.¦¡Hipopótamos, robots y dragones están malitos! Pínchales el culete y cúralos.
 A cloud that tells you jokes, riddles and stories.¦Una nube que te cuenta chistes, adivinanzas y cuentos.
 Your fluffiest friend knows jokes, riddles and games.¦Tu amigo más esponjoso se sabe chistes, adivinanzas y juegos.
 You are a bird. Fly far and bring food to your baby.¦Eres un pájaro. Vuela lejos y trae comida a tu bebé.
