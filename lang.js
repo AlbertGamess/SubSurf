@@ -74,7 +74,7 @@ Climb the pyramid, find the gems and escape, alone or with friends.¦Sube a la p
 Cut wood, build a house and survive the night, alone or with a friend.¦Corta madera, construye una casa y sobrevive a la noche, solo o con un amigo.
 Clone yourself into things and hide from the monster!¦¡Clónate en cosas y escóndete del monstruo!
 Find the keys with your lamp and hide from the moth. Scary!¦Busca las llaves con tu lámpara y escóndete de la polilla. ¡Da miedo!
-A strange little friend lives in the block forest. A little scary!¦Un amigo muy raro vive en el bosque de bloques. ¡Da un poco de miedo!
+Make friends with a strange lantern, or build your own island. Now with a real story, brave nights and 20 fireflies! A little scary.¦Hazte amigo de un farolillo raro, o construye tu isla. ¡Ahora con historia, noches valientes y 20 luciérnagas! Da un poco de miedo.
 Zombies at school! Help Timmy, who is very scared. A little scary!¦¡Zombis en el cole! Ayuda a Timmy, que tiene mucho miedo. ¡Da un poco de miedo!
 Grab the keys, hide from the doll and get out. Now 4 houses, 20 nights and costumes! A little scary.¦Coge las llaves, escóndete de la muñeca y sal. ¡Ahora 4 casas, 20 noches y disfraces! Da un poco de miedo.
 You are the twister. Swallow cows, cars and whole houses!¦Eres el tornado. ¡Trágate vacas, coches y casas enteras!
