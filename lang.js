@@ -15,7 +15,7 @@ Only move when Susi says so. A little scary!¦Muévete solo si lo dice Susi. ¡D
 Swim, ride and run to beat three rivals.¦Nada, pedalea y corre para ganar a tres rivales.
 Dad is running! Change lanes, jump and catch him.¦¡Papá corre! Cambia de carril, salta y píllalo.
 Chop, fry and stack burgers to beat a cat and a robot.¦Corta, fríe y monta hamburguesas para ganar a un gato y a un robot.
-Find the keys and get out before she sees you. A little scary!¦Busca las llaves y sal antes de que te vea. ¡Da un poco de miedo!
+Find the keys, hide and escape from your sister!¦¡Encuentra las llaves, escóndete y escapa de tu hermana!
 Shine your light, save the boats and beat the giant kraken!¦¡Ilumina el mar, salva los barcos y vence al kraken gigante!
 Baby bears, lions and pigs have stinky diapers! Be quick!¦¡Bebés osos, leones y cerditos tienen pañales apestosos! ¡Date prisa!
 Learn to drive a car and pass the test.¦Aprende a conducir y aprueba el examen.

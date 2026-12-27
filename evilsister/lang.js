@@ -1,48 +1,64 @@
 // one text per line: English¦Spanish, § stands for anything that changes
-LANG('es',String.raw`
+LANG('en',String.raw`
 All games¦Todos los juegos
-Dark house seen from above¦Casa a oscuras vista desde arriba
-Turn the voice on or off¦Quitar o poner la voz
-Throw a cushion¦Lanzar cojín
+Best:¦Récord:
 Play¦Jugar
-on the right¦a la derecha
-on the left¦a la izquierda
-up¦arriba
-down¦abajo
-You are hidden. Stay here until she leaves.¦Estás escondido. Quédate aquí hasta que se vaya.
-She saw you get in! Run!¦¡Te ha visto entrar! ¡Sal corriendo!
-A key! Only one left.¦¡Una llave! Solo queda una.
-A key! § left.¦¡Una llave! Quedan §.
-You have all the keys! Run to the door, it's in the hallway, all the way to the left!¦¡Ya tienes todas las llaves! ¡Corre a la puerta, está en el pasillo, a la izquierda del todo!
-Another cushion!¦¡Otro cojín!
-I see you!¦¡Ya te veo!
-Got you!¦¡Te pillé!
-Come here!¦¡Ven aquí!
-You can't escape!¦¡No te escapas!
-Good! You lost her.¦¡Bien! La has despistado.
-Phew, she can't see you now.¦Uf, ya no te ve.
-Ow! My face!¦¡Ay! ¡Mi cara!
-Oww! Cheating cushion!¦¡Auu! ¡Tramposo cojín!
-Yuck, feathers!¦¡Puaj, plumas!
-The exit door is §.¦La puerta de salida está §.
-There is a key §.¦Hay una llave §.
-Where did you go?¦¿Dónde te has metido?
-Come out, I'm going to find you!¦¡Sal de ahí, que te encuentro!
-I can smell you from here...¦Te huelo desde aquí...
-You won't escape tonight!¦¡Esta noche no te escapas!
-One, two, three... here I come!¦Un, dos, tres... ¡voy!
-She caught you!¦¡Te ha pillado!
-Try again¦Otra vez
-Bonk! A pan on the head. Your evil sister caught you. Tap the big button to try again.¦¡Bonc! Sartenazo. Tu hermana malvada te ha pillado. Toca el botón grande para intentarlo otra vez.
-Bonk! A pan on the head. Careful, you only have one heart left!¦¡Bonc! Sartenazo. ¡Cuidado, solo te queda un corazón!
-Bonk! A pan on the head. You have two hearts left. You are back in your bed.¦¡Bonc! Sartenazo. Te quedan dos corazones. Vuelves a tu cama.
+Level §¦Nivel §
+Levels¦Niveles
+Endless¦Sin fin
+Shop¦Tienda
+Back¦Volver
+Before¦Anterior
+Next¦Siguiente
+Hearts¦Corazones
+Pause¦Pausa
+Music¦Música
+Sounds¦Sonidos
+Keep playing¦Seguir jugando
+Start again¦Empezar de nuevo
+Menu¦Menú
+Next level¦Siguiente nivel
+Play again¦Otra vez
+This device can't show 3D games.¦Este aparato no puede mostrar juegos en 3D.
+One more heart¦Un corazón más
+Chosen¦Elegido
+Choose¦Elegir
+New record!¦¡Nuevo récord!
+Game over¦Fin del juego
+Level done!¦¡Nivel hecho!
+Oh no!¦¡Oh, no!
+Your house¦Tu casa
+The attic¦El desván
+Spooky manor¦La mansión tenebrosa
+Candy castle¦El castillo de golosinas
 You escaped forever!¦¡Has escapado para siempre!
-Play again¦Jugar otra vez
-Amazing! You survived all five nights. Your evil sister gives up and says sorry!¦¡Increíble! Has superado las cinco noches. ¡Tu hermana malvada se rinde y te pide perdón!
-You escaped!¦¡Has escapado!
+Your sister says sorry!¦¡Tu hermana te pide perdón!
+Pyjamas¦Pijama
+Soft and quiet¦Suave y silencioso
+Cushion bag¦Bolsa de cojines
+You start with 5 cushions¦Empiezas con 5 cojines
+Teddy bear¦Osito
+It gets the pan once for you¦Se lleva un sartenazo por ti
+Golden pyjamas¦Pijama de oro
+Two times more coins¦El doble de monedas
+Rocket slippers¦Zapatillas cohete
+You run much faster¦Corres mucho más rápido
+Drag to walk¦Arrastra para andar
+Throw a cushion¦Lanzar un cojín
+Cushion fight! Hit her with cushions!¦¡Guerra de cojines! ¡Dale con los cojines!
+How many keys can you find?¦¿Cuántas llaves puedes encontrar?
+Find the keys! Hide if she sees you!¦¡Busca las llaves! ¡Escóndete si te ve!
 Night §¦Noche §
-Night¦Noche
-You escaped! But tomorrow will be harder. Tap the big button to play night §.¦¡Has escapado! Pero mañana será más difícil. Toca el botón grande para jugar la noche §.
-It's night. Your evil sister is after you with her frying pan. Move your finger on the screen to walk. Find three keys and escape through the door. If she chases you, get into a wardrobe, or throw a cushion with the green button.¦Es de noche. Tu hermana malvada quiere acabar contigo con su sartén. Mueve el dedo por la pantalla para andar. Busca tres llaves y escapa por la puerta. Si te persigue, métete en un armario, o tírale un cojín con el botón verde.
-Night §. Your sister is faster. Find § keys and escape.¦Noche §. Tu hermana es más rápida. Busca § llaves y escapa.
+Teddy got the pan!¦¡El osito se llevó el sartenazo!
+She saw you! Get out!¦¡Te ha visto! ¡Sal de ahí!
+You are hidden!¦¡Estás escondido!
+She sees you! Run!¦¡Te ha visto! ¡Corre!
+You lost her!¦¡La has despistado!
+Where are you?¦¿Dónde estás?
+I can smell you…¦Te huelo…
+Come out!¦¡Sal de ahí!
+Tee hee hee!¦¡Ji, ji, ji!
+Run to the red door!¦¡Corre a la puerta roja!
+Next house!¦¡Siguiente casa!
+Turning off the lights…¦Apagando las luces…
 `);
