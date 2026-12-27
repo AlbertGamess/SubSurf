@@ -1,5 +1,30 @@
 // one text per line: English¦Spanish, § stands for anything that changes
 LANG('en',String.raw`
+Shop¦Tienda
+Helpers¦Ayudantes
+Rooms¦Habitaciones
+Close¦Cerrar
+Music box¦Caja de música
+Everyone gets calm and sleepy¦Todas se calman y les da sueño
+Bottles for all¦Biberones para todas
+All tummies get fuller¦Se llenan todas las barrigas
+Clean team¦Equipo limpio
+Clean diapers for all¦Pañales limpios para todas
+Teddy show¦Teatro de ositos
+Everyone gets happy¦Todas se ponen contentas
+Music box!¦¡Caja de música!
+Bottles for all!¦¡Biberones para todas!
+Clean team!¦¡Equipo limpio!
+Teddy show!¦¡Teatro de ositos!
+Wooden room¦Cuarto de madera
+Pink clouds¦Nubes rosas
+Green garden¦Jardín verde
+Blue ocean¦Océano azul
+Starry night¦Noche de estrellas
+Pop! +5¦¡Pum! +5
+Thunder!¦¡Un trueno!
+Day §: a storm is coming! Thunder wakes the babies¦Día §: ¡viene una tormenta! Los truenos despiertan a los bebés
+Day §: balloon day! Pop them for hearts¦Día §: ¡día de globos! Explótalos y gana corazones
 All games¦Todos los juegos
 Room with five babies in their cribs¦Habitación con cinco bebés en sus cunas
 Sound¦Sonido
@@ -9,7 +34,7 @@ Calm¦Calma
 Lucía, Amina, Mei, Vera and Noa are in your care from eight to eight. Tap whoever needs you, find out what’s wrong, and don’t let the crying spread.¦Cuidas de Lucía, Amina, Mei, Vera y Noa de ocho a ocho. Toca a la que te necesite, descubre qué le pasa y que no se contagie el llanto.
 Waking the babies…¦Despertando a los bebés…
 Waking §… § of 5¦Despertando a §… § de 5
-Play my own song¦Poner mi canción
+Play my own song¦Mi canción
 Remove¦Quitar
 All smiles, loves to play¦Sonríe mucho y le encanta jugar
 Curious, looks at everything¦Curiosa, lo mira todo

@@ -2,7 +2,7 @@ LANG('en',String.raw`Play¦Jugar
 You are an egg. Run all over New York before the chefs fry you!¦Corre por todo Nueva York antes de que los chefs te frían. ¡Eres un huevo!
 48 mini games! Play the computer, or a friend on the same screen.¦¡48 minijuegos! Juega contra el ordenador o con un amigo en la misma pantalla.
 Make silly cartoon videos with a shark, a ghost or a burger.¦Haz vídeos locos con un tiburón, un fantasma o una hamburguesa.
-Look after five babies for a day. Don't let them all cry!¦Cuida de cinco bebés durante un día. ¡Que no lloren todas!
+Look after five babies for a day. Now with a shop, new rooms, helpers and balloons!¦Cuida de cinco bebés un día entero. ¡Ahora con tienda, habitaciones, ayudantes y globos!
 The cows ran away! Bring them home and save the lettuces.¦¡Las vacas se han escapado! Llévalas a casa y salva las lechugas.
 Drive, race and throw paint on a volcano island.¦Conduce, corre y lanza pintura en una isla con volcán.
 The sea keeps rising. Be the last one standing!¦El mar no deja de subir. ¡Sé la última persona en pie!
