@@ -93,7 +93,7 @@ Read the clues, find the thief and get grandma's money back!¦¡Lee las pistas, 
 Do naughty things in town and run before they catch you!¦¡Haz trastadas en el pueblo y corre antes de que te pillen!
 He is lost in the crowd! Look at the photo and find your penguin.¦¡Se ha perdido entre la gente! Mira la foto y busca a tu pingüino.
 Hit the moves at the right time and go viral!¦¡Haz los pasos a tiempo y hazte viral!
-The kitten is ill. Give it what it asks for!¦El gatito está malito. ¡Dale lo que te pide!
+Little kittens are ill! Listen to them and make them purr again.¦¡Los gatitos están malitos! Escúchalos y haz que ronroneen.
 Hold to grab a flower, let go to fly!¦¡Mantén pulsado para agarrar una flor y suelta para volar!
 Hop from sweet to sweet and unlock funny friends!¦¡Salta de dulce en dulce y consigue amigos graciosos!
 Pop silly balloons in five places and beat five giant bosses!¦¡Explota globos locos en cinco sitios y gana a cinco jefes gigantes!

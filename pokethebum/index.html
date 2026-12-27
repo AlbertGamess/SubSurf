@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>
-@font-face{font-family:Gm;src:url(fonts/lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Gm;font-weight:300 900;src:url(fonts/lilita.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light;--plum:#17264f;--sun:#ffd13b;--pink:#ff4a5e;--cream:#f3fbff;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;background:#7fd0c8;font:400 18px/1.1 Gm,"Arial Black",sans-serif;color:var(--plum);user-select:none;-webkit-user-select:none;touch-action:manipulation;overscroll-behavior:none}
@@ -67,6 +67,6 @@ h1{font-size:clamp(46px,14.5vw,96px);line-height:.92;transform:rotate(-4deg);fil
 <div id="pause" class="sc" hidden><div class="card"><h2>Pause</h2><div id="set"><button id="mu" class="ic">Music</button><button id="so" class="ic">Sounds</button></div><button id="re" class="big">Keep playing</button><div class="bt"><button id="rs" class="ic">Start again</button><button id="pm" class="ic">Menu</button></div></div></div>
 <div id="end" class="sc" hidden><div class="card"><h2 id="et"></h2><div id="est"></div><div id="er"><span id="ep"></span><span><i></i><span id="ec"></span></span></div><p id="eb"><span>Best:</span> <span id="ebn"></span></p><button id="nx" class="big">Next level</button><div class="bt"><button id="ag" class="big">Play again</button><button id="em" class="ic">Menu</button></div></div></div>
 <div id="toast" class="ot" aria-live="polite"></div><div id="load">Filling the syringes…</div><div id="fail" hidden>This device can't show 3D games.</div>
-<script src="look.js"></script><script src="base.js"></script><script src="sound.js"></script><script src="ui.js"></script><script src="game.js"></script>
+<script src="look.js"></script><script src="base.js"></script><script src="props.js"></script><script src="sound.js"></script><script src="ui.js"></script><script src="game.js"></script>
 </body>
 </html>
