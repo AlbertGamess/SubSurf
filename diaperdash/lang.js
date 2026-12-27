@@ -1,29 +1,59 @@
 // one text per line: English¦Spanish, § stands for anything that changes
 LANG('en',String.raw`
 All games¦Todos los juegos
-Diaper changing game¦Juego de cambiar pañales
-Diaper tape¦Cinta del pañal
-Dirty diaper¦Pañal sucio
-Diaper with §¦Pañal con §
-Wipe¦Toallita
-Powder¦Polvos
-Repeat the instructions¦Repetir las instrucciones
-§ has a dirty diaper! Tap the two orange tapes to open it.¦¡§ tiene el pañal sucio! Toca las dos cintas naranjas para abrirlo.
-Yuck, what a stink! Take the dirty diaper to the purple bin.¦¡Puaj, qué peste! Lleva el pañal sucio al cubo morado.
-Now grab the wipe and rub away the stains.¦Ahora coge la toallita y frota las manchas.
-So clean! Tap the powder bottle three times.¦¡Qué limpio! Toca el bote de polvos tres veces.
-Time for a clean diaper. § wants the one with §.¦Toca pañal limpio. § quiere el que tiene §.
-That's the one! Tap the two tapes to close it.¦¡Ese es! Toca las dos cintas para cerrarlo.
-One!¦¡Uno!
-Two!¦¡Dos!
-Three!¦¡Tres!
-That one has §. Find the one with §.¦Ese tiene §. Busca el que tiene §.
-Great job! § is squeaky clean. §!¦¡Muy bien! Qué limpio está el culete de §. ¡§!
-One star¦Una estrella
-Two stars¦Dos estrellas
-Three stars¦Tres estrellas
+Best:¦Récord:
 Play¦Jugar
-Play again¦Jugar otra vez
-All clean!¦¡Todos limpios!
-You did it! All the babies are clean and happy. You got § out of eighteen stars. Tap the button to play again.¦¡Lo has conseguido! Todos los bebés están limpios y contentos. Tienes § de dieciocho estrellas. Toca el botón para jugar otra vez.
+Level §¦Nivel §
+Levels¦Niveles
+Endless¦Sin fin
+Shop¦Tienda
+Back¦Volver
+Before¦Anterior
+Next¦Siguiente
+Hearts¦Corazones
+Pause¦Pausa
+Music¦Música
+Sounds¦Sonidos
+Keep playing¦Seguir jugando
+Start again¦Empezar de nuevo
+Menu¦Menú
+Next level¦Siguiente nivel
+Play again¦Otra vez
+This device can't show 3D games.¦Este aparato no puede mostrar juegos en 3D.
+One more heart¦Un corazón más
+Chosen¦Elegido
+Choose¦Elegir
+New record!¦¡Nuevo récord!
+Game over¦Fin del juego
+Level done!¦¡Nivel hecho!
+Oh no!¦¡Oh, no!
+The nursery¦La guardería
+The garden¦El jardín
+The beach¦La playa
+The moon¦La luna
+All the bums are clean!¦¡Todos los culetes limpios!
+Giant baby clean!¦¡Bebé gigante limpio!
+Wet wipe¦Toallita
+It cleans the stains¦Limpia las manchas
+Super wipe¦Supertoallita
+It is much bigger¦Es mucho más grande
+Magic powder¦Polvos mágicos
+One tap is enough¦Basta con un toque
+Rubber duck¦Patito de goma
+The babies wait longer¦Los bebés esperan más
+Golden bin¦Cubo de oro
+Two times more coins¦El doble de monedas
+Tap the two orange tapes!¦¡Toca las dos cintas naranjas!
+Throw it in the bin!¦¡Tíralo al cubo!
+Rub the stains away!¦¡Frota las manchas!
+Tap: powder!¦¡Toca: polvos!
+Which diaper do I want?¦¿Qué pañal quiero?
+Close the two tapes!¦¡Cierra las dos cintas!
+A giant baby!¦¡Un bebé gigante!
+So many babies!¦¡Cuántos bebés!
+Somebody stinks!¦¡Alguien huele mal!
+Not that one!¦¡Ese no!
+So clean! Thank you!¦¡Qué limpio! ¡Gracias!
+Too slow! Waaah!¦¡Muy lento! ¡Buaaa!
+Counting the clean diapers…¦Contando los pañales limpios…
 `);

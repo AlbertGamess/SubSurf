@@ -17,7 +17,7 @@ Dad is running! Change lanes, jump and catch him.¦¡Papá corre! Cambia de carr
 Chop, fry and stack burgers to beat a cat and a robot.¦Corta, fríe y monta hamburguesas para ganar a un gato y a un robot.
 Find the keys and get out before she sees you. A little scary!¦Busca las llaves y sal antes de que te vea. ¡Da un poco de miedo!
 Bring the boats home with your light. Watch out for krakens!¦Lleva los barcos a casa con tu luz. ¡Cuidado con los krakens!
-Change the diapers of six babies. Yuck!¦Cambia los pañales de seis bebés. ¡Puaj!
+Baby bears, lions and pigs have stinky diapers! Be quick!¦¡Bebés osos, leones y cerditos tienen pañales apestosos! ¡Date prisa!
 Learn to drive a car and pass the test.¦Aprende a conducir y aprueba el examen.
 Jump to the ceiling, grab socks and run from the hen with a megaphone.¦Salta al techo, pilla calcetines y huye de la gallina con megáfono.
 Run in the tunnel and don't bump into your own echoes!¦¡Corre por el túnel y no choques con tus propios ecos!
