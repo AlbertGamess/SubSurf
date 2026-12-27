@@ -115,4 +115,30 @@ Retired pirate actor¦Hacer de pirata en el teatro
 Sock shop owner¦Vender calcetines
 Robot¦Ser un robot
 Alien visiting Earth¦Ser un marciano de visita
+Toot¦Pedorreta
+Horn¦Bocina
+Drums¦Tambor
+Clap¦Aplausos
+Cow¦Vaca
+Your weird friends¦Tus amigos raros
+Call somebody weird¦Llama a alguien raro
+is calling you!¦¡te está llamando!
+No¦No
+Answer¦Contestar
+Change your costume¦Cambiar tu disfraz
+Pretend phone. Everyone who answers is a bot.¦Teléfono de mentira. Todos los que contestan son robots.
+Ha ha ha! That was louder than my uncle!¦¡Ja, ja, ja! ¡Eso ha sonado más fuerte que mi tío!
+Wow! Do that again, my grandma did not hear it!¦¡Hala! ¡Otra vez, que mi abuela no lo ha oído!
+Aaah! You scared my hat!¦¡Aaah! ¡Has asustado a mi sombrero!
+Beautiful music. I am crying a little.¦Qué música tan bonita. Estoy llorando un poco.
+Did your chair just say that?¦¿Eso lo ha dicho tu silla?
+Ghost¦Asustar a la gente
+Vampire who drinks tomato juice¦Ser un vampiro que bebe zumo de tomate
+Talking cat¦Ser un gato que habla
+Dinosaur¦Ser un dinosaurio
+Snowman¦Ser un muñeco de nieve
+Pirate¦Ser un pirata
+Christmas elf¦Ser un elfo de Navidad
+Hello! It is me, §! I am calling because I miss your nose.¦¡Hola! ¡Soy yo, §! Te llamo porque echo de menos tu nariz.
+This device can't show 3D games.¦Este aparato no puede mostrar juegos en 3D.
 `);

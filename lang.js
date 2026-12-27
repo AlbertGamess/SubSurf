@@ -41,7 +41,7 @@ Hatch eight dragons, breathe fire and beat five giant bosses.¦Consigue ocho dra
 Roll down four mountains, swallow everything and eat the moon!¦Rueda por cuatro montañas, trágatelo todo ¡y cómete la Luna!
 49 games in one! Fly through all of them and beat the giant bosses.¦¡49 juegos en uno! Vuela por todos y vence a los jefes gigantes.
 Play famous songs on the piano with a cat that sings.¦Toca canciones famosas al piano con un gato que canta.
-A pretend phone. Type any number and a funny robot person answers!¦Un teléfono de mentira. ¡Marca un número y te contesta un robot muy gracioso!
+Call cats, robots, ghosts and pirates in 3D. Everybody is weird!¦¡Llama a gatos, robots, fantasmas y piratas en 3D! ¡Todos son raros!
 You are a grumpy badger. Wreck Christmas and run from the hugs!¦Eres un tejón gruñón. ¡Arruina la Navidad y huye de los abrazos!
 Escape from a giant poop toy with teeth, alone or with a friend. Scary!¦Escapa de un peluche gigante de caca con dientes, solo o con un amigo. ¡Da miedo!
 Search a dark house for five nights, alone or with a friend. Very scary!¦Busca en una casa a oscuras durante cinco noches, solo o con un amigo. ¡Da mucho miedo!
