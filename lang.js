@@ -32,7 +32,7 @@ Catch every pizza before it hits the floor!¦¡Coge todas las pizzas antes de qu
 Drive around a sunny city and deliver packages in time.¦Conduce por una ciudad soleada y reparte paquetes a tiempo.
 Seven crazy mini fights for one or two players.¦Siete combates locos para uno o dos jugadores.
 Fling your comet from planet to planet.¦Lanza tu cometa de planeta en planeta.
-Jump from planet to planet before yours breaks.¦Salta de planeta en planeta antes de que se rompa el tuyo.
+Fly your rocket from planet to planet and beat the giant UFO!¦¡Vuela con tu cohete de planeta en planeta y vence al ovni gigante!
 You are a very hungry frog. Eat every mosquito!¦Eres una rana con mucha hambre. ¡Cómete todos los mosquitos!
 Build a raft, scare the sharks and sail home.¦Construye una balsa, espanta tiburones y vuelve a casa.
 Clear every room, find bigger guns and beat the Oni King.¦Limpia cada sala, busca armas mejores y vence al Rey Oni.

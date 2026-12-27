@@ -1,0 +1,5 @@
+'use strict';
+const mkS=(top,mid,hor,sun,o={})=>({k:'space',top,mid,hor,sun,si:1.7,az:.65,el:.6,cloud:0,cC:mid,cD:top,fog:mid,fd:.004,deep:top,shal:hor,hs:'#c8d0ff',hg:hor,hi:.62,star:1.3,aur:.35,wave:0,snow:.12,ex:.95,glow:3,...o}),SAVE='orbithop-',PFLOOR=-1e5,GY=0,PLACES=[mkS('#050722','#141a5a','#3a3ab0','#fff0e0'),mkS('#160410','#4a0c30','#b03a4a','#ffd8b0',{aur:.2}),mkS('#03101c','#0c3a50','#2a90a0','#f0ffff',{snow:.4,aur:.9}),mkS('#050208','#1a0a34','#7a2ab0','#f0e0ff',{aur:.6})],
+ SONG={n:8,s:'pluck',bpm:[100,124,160],key:[0,-4,3,1],p:[[0,3,7],[8,12,15],[3,7,10],[10,14,17]],m:[[24,,19,15,12,,19,],[20,,24,20,15,,,12],[19,,22,19,15,,10,],[22,,17,14,26,,22,]]},
+ CFG={worlds:['Blue galaxy','Red nebula','Ice stars','Black hole'],oldBest:'',keepCombo:1,comboTime:9,final:'Captain of the galaxy!',bossWin:'The giant UFO crashed!',
+ shop:[{n:'Red rocket',p:0,d:'Small, fast and brave'},{n:'Scout ship',p:120,d:'It shows where you will fly'},{n:'Shield ship',p:300,d:'It saves you once in every run'},{n:'Golden rocket',p:700,d:'Two times more coins'},{n:'Alien saucer',p:1400,d:'It flies faster'}]};
