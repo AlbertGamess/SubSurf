@@ -1,26 +1,59 @@
 // one text per line: English¦Spanish, § stands for anything that changes
-LANG('es',String.raw`
+LANG('en',String.raw`
 All games¦Todos los juegos
-Tunnel of the game Echo¦Túnel del juego Eco
-Turn left¦Girar a la izquierda
-Turn right¦Girar a la derecha
-Best § m¦Récord § m
-Best¦Récord
-echoes¦ecos
-Sound on¦Con sonido
-Sound off¦Sin sonido
-Pause¦Pausa
-Every ten seconds an echo appears and repeats what you did. Don't bump into it or into the walls. Bells erase one echo.¦Cada diez segundos aparece un eco que repite lo que hiciste. No choques con él ni con los muros. Las campanas borran un eco.
+Best:¦Récord:
 Play¦Jugar
-Arrows to turn, space to jump¦Flechas para girar, espacio para saltar
-Jump¦Saltar
-Your echoes are waiting for you.¦Tus ecos te esperan.
-Continue¦Seguir
-New best!¦¡Récord nuevo!
-Try again¦Otra vez
+Level §¦Nivel §
+Levels¦Niveles
+Endless¦Sin fin
+Shop¦Tienda
+Back¦Volver
+Before¦Anterior
+Next¦Siguiente
+Hearts¦Corazones
+Pause¦Pausa
+Music¦Música
+Sounds¦Sonidos
+Keep playing¦Seguir jugando
+Start again¦Empezar de nuevo
+Menu¦Menú
+Next level¦Siguiente nivel
+Play again¦Otra vez
+This device can't show 3D games.¦Este aparato no puede mostrar juegos en 3D.
+One more heart¦Un corazón más
+Chosen¦Elegido
+Choose¦Elegir
+New record!¦¡Nuevo récord!
+Game over¦Fin del juego
+Level done!¦¡Nivel hecho!
+Oh no!¦¡Oh, no!
+The red canyon¦El cañón rojo
+The ice cave¦La cueva de hielo
+The neon pipe¦El tubo de neón
+The wormhole¦El agujero de gusano
+You ran faster than your echo!¦¡Has corrido más que tu eco!
+The Big Echo is gone!¦¡El Gran Eco se ha ido!
+Red scarf¦Bufanda roja
+The fast bunny¦El conejo rápido
+Spring shoes¦Zapatos con muelles
+You jump higher¦Saltas más alto
+Carrot magnet¦Imán de zanahorias
+Carrots fly to you¦Las zanahorias vuelan hacia ti
+Bubble¦Burbuja
+It saves you once in every level¦Te salva una vez en cada nivel
+Ghost bunny¦Conejo fantasma
+Your echoes come later¦Tus ecos llegan más tarde
+Turn left¦Izquierda
+Turn right¦Derecha
+Swipe up to jump¦Desliza hacia arriba para saltar
+The Big Echo! Ring the bells!¦¡El Gran Eco! ¡Toca las campanas!
+How far can you run?¦¿Hasta dónde puedes correr?
+Run! Don't hit the walls¦¡Corre! No choques con los muros
+Your echoes repeat what you did!¦¡Tus ecos repiten lo que hiciste!
+The bubble saved you!¦¡La burbuja te salvó!
 New echo!¦¡Nuevo eco!
-One echo less¦Un eco menos
-Ding dong!¦¡Tolón!
-You ate a wall.¦Te has comido un muro.
-You bumped into your echo from § seconds ago.¦Has chocado con tu eco de hace § segundos.
+You hit your echo!¦¡Has chocado con tu eco!
+Ding dong!¦¡Ding, dong!
+One echo less!¦¡Un eco menos!
+Digging the tunnel…¦Cavando el túnel…
 `);
