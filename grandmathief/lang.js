@@ -8,10 +8,13 @@ Hair¦Pelo
 Glasses¦Gafas
 Beard¦Barba
 T-shirt¦Camiseta
-Grandma §¦Abuela §
 Show a clue¦Destapar pista
 Suspect¦Sospechoso
 Suspect §¦Sospechoso §
 Play¦Jugar
 yes¦sí
+Sad grandma¦Abuela triste
+Happy grandma¦Abuela feliz
+Angry grandma¦Abuela mal
+§ lives¦§ vidas
 `);
