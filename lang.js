@@ -91,7 +91,7 @@ Dive deep, leap high and collect pearls!¦¡Bucea hondo, salta alto y coge perla
 You are the detective. Find the clues and catch the right guest!¦Eres el detective. ¡Busca pistas y atrapa al invitado correcto!
 Read the clues, find the thief and get grandma's money back!¦¡Lee las pistas, busca al ladrón y recupera el dinero de la abuela!
 Do naughty things in town and run before they catch you!¦¡Haz trastadas en el pueblo y corre antes de que te pillen!
-Look at the picture and find your penguin in the crowd!¦¡Mira el dibujo y busca a tu pingüino entre la gente!
+He is lost in the crowd! Look at the photo and find your penguin.¦¡Se ha perdido entre la gente! Mira la foto y busca a tu pingüino.
 Hit the moves at the right time and go viral!¦¡Haz los pasos a tiempo y hazte viral!
 The kitten is ill. Give it what it asks for!¦El gatito está malito. ¡Dale lo que te pide!
 Hold to grab a flower, let go to fly!¦¡Mantén pulsado para agarrar una flor y suelta para volar!
