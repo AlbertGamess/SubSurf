@@ -78,7 +78,7 @@ Make friends with a strange lantern, or build your own island. Now with a real s
 Zombies at school! Help Timmy, who is very scared. A little scary!¦¡Zombis en el cole! Ayuda a Timmy, que tiene mucho miedo. ¡Da un poco de miedo!
 Grab the keys, hide from the doll and get out. Now 4 houses, 20 nights and costumes! A little scary.¦Coge las llaves, escóndete de la muñeca y sal. ¡Ahora 4 casas, 20 noches y disfraces! Da un poco de miedo.
 You are the twister. Swallow cows, cars and whole houses!¦Eres el tornado. ¡Trágate vacas, coches y casas enteras!
-Steal the cheese, hide from the cat and bring it home!¦¡Roba el queso, escóndete del gato y llévalo a casa!
+You are a tiny mouse in a giant house. Steal the cheese! Now with real fur, a big cat, magic stars and costumes.¦Eres un ratoncito en una casa gigante. ¡Roba el queso! Ahora con pelo de verdad, un gato enorme, estrellas mágicas y disfraces.
 You are home alone! Put silly traps and stop the burglars. Now in 3D with 4 houses, 20 nights and costumes!¦¡Estás solo en casa! Pon trampas locas y para a los ladrones. ¡Ahora en 3D con 4 casas, 20 noches y disfraces!
 Adopt ten babies! Now with new rooms, clothes, bubbles and dance parties.¦¡Adopta diez bebés! Ahora con habitaciones, ropa, burbujas y fiestas de baile.
 Eat sweets, then cars, then whole houses. Grow, grow, grow!¦Come dulces, luego coches y luego casas enteras. ¡Crece, crece y crece!
