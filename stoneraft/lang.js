@@ -160,4 +160,73 @@ no sail, drifting¦sin vela, a la deriva
 Best: survived § days · § cities reached¦Récord: § días · § ciudades
 You wake clinging to a single log. Your home, Ochre Cliffs, is far to the east...¦Te despiertas agarrado a un tronco. Tu casa, Acantilados Ocres, está lejos, al este...
 Something is floating your way. A wooden chest!¦Algo flota hacia ti. ¡Un cofre de madera!
+SHOP¦TIENDA
+Shop¦Tienda
+Back¦Volver
+§ shells · § cities¦§ conchas · § ciudades
+§ shells¦§ conchas
++§ shells¦+§ conchas
+Shells¦Conchas
+Wearing¦Puesto
+Use¦Usar
+Hats¦Gorros
+Pets that help you¦Mascotas que te ayudan
+Sails¦Velas
+Feather band¦Cinta de plumas
+Flower leaves¦Hojas y flor
+Horn helmet¦Casco con cuernos
+Bone hat¦Gorro de hueso
+Golden crown¦Corona de oro
+Crab¦Cangrejo
+Otter¦Nutria
+Parrot¦Loro
+Penguin¦Pingüino
+Hide¦Piel
+Red¦Roja
+Blue¦Azul
+Green¦Verde
+Sun¦Sol
+You need more shells. Find bottles in the sea and finish goals!¦Te faltan conchas. ¡Busca botellas en el mar y cumple metas!
+Goal: §¦Meta: §
+All goals done!¦¡Todas las metas hechas!
+Goal done! +§ shells¦¡Meta hecha! +§ conchas
+Open the chest¦Abre el cofre
+Make your raft 3 tiles big¦Haz tu balsa de 3 trozos
+Build a sail¦Pon una vela
+Hunt 3 gulls¦Caza 3 gaviotas
+Build a fire pit¦Haz una hoguera
+Defeat a shark¦Vence a un tiburón
+Hang a net¦Cuelga una red
+Grow a garden¦Planta un huerto
+Make your raft 7 tiles big¦Haz tu balsa de 7 trozos
+Reach your home¦Llega a tu casa
+Build a hut¦Haz una cabaña
+Put up 3 sails¦Pon 3 velas
+Make the flint spear¦Haz la lanza de pedernal
+Defeat 5 sharks¦Vence a 5 tiburones
+Reach 3 cities¦Llega a 3 ciudades
+Live 10 days at sea¦Vive 10 días en el mar
+Make your raft 14 tiles big¦Haz tu balsa de 14 trozos
+Reach 6 cities¦Llega a 6 ciudades
+To whoever finds this: I dropped my sandwich.¦Para quien encuentre esto: se me ha caído el bocadillo.
+If you see a big wave, say hello to it.¦Si ves una ola grande, salúdala.
+I am a crab and I learned to write.¦Soy un cangrejo y he aprendido a escribir.
+Never play cards with a dolphin. They cheat.¦Nunca juegues a las cartas con un delfín. Hacen trampas.
+Help! My brother ate all the coconuts.¦¡Socorro! Mi hermano se ha comido todos los cocos.
+The sea is just soup with too much salt.¦El mar es una sopa con demasiada sal.
+Sharks are scared of singing. Maybe.¦A los tiburones les da miedo que cantes. Quizás.
+You are very good at this!¦¡Esto se te da muy bien!
+A flying fish jumped on your raft!¦¡Un pez volador ha saltado a tu balsa!
+Dolphins! They bring good luck.¦¡Delfines! Traen buena suerte.
+Watch out! It is a GIANT shark!¦¡Cuidado! ¡Es un tiburón GIGANTE!
+Fishing net¦Red de pesca
+Catches things that float by¦Coge las cosas que pasan flotando
+Garden¦Huerto
+Grows food for you¦Te da comida
+Hut¦Cabaña
+Rest here: you get well faster¦Descansa aquí: te curas antes
+net¦red
+garden¦huerto
+hut¦cabaña
+net!¦¡red!
 `);

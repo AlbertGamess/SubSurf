@@ -34,7 +34,7 @@ Eight crazy fights in 3D! New: 10 fighters, a treasure island and football with 
 Pull, aim and let gravity bend your comet around the planets!¦¡Tira, apunta y deja que la gravedad curve tu cometa entre planetas!
 Fly your rocket from planet to planet and beat the giant UFO!¦¡Vuela con tu cohete de planeta en planeta y vence al ovni gigante!
 You are a very hungry frog! Catch every bug with your tongue. Now in real 3D, with 7 ponds, 3 giant bosses, glowing bombs and funny hats.¦¡Eres una rana con muchísima hambre! Atrapa bichos con la lengua. Ahora en 3D, con 7 charcas, 3 jefes gigantes, bombas brillantes y gorros.
-Build a raft, scare the sharks and sail home.¦Construye una balsa, espanta tiburones y vuelve a casa.
+Build a raft in a real-looking 3D sea! Catch food, scare sharks and sail home.¦¡Haz una balsa en un mar 3D que parece de verdad! Pesca, espanta tiburones y vuelve a casa.
 Fight ninjas, dragons and the Oni King in 3D. New: 5 places, a shop and a dash!¦Lucha en 3D contra ninjas, dragones y el Rey Oni. Nuevo: ¡5 lugares, tienda y voltereta!
 Wake up as somebody else every day! Now a 3D town with 14 lives, bikes and pets.¦¡Cada día eres otra persona! Ahora con un pueblo en 3D, 14 vidas, bicis y mascotas.
 Hatch eight dragons, breathe fire and beat five giant bosses.¦Consigue ocho dragones, echa fuego y vence a cinco jefes gigantes.
