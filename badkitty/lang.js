@@ -283,4 +283,34 @@ Into the cat carrier you go. Worth it, though.¦Al transportín. Pero ha valido 
 Caught before breaking a thing. A disgrace to cats everywhere.¦Te pillaron sin romper nada. Qué vergüenza para los gatos.
 New best score!¦¡Nuevo récord!
 Your best score: §¦Tu récord: §
-Tip: knock things over quickly in a row to build a combo.¦Truco: tira cosas muy seguidas para hacer un combo.`);
+Tip: knock things over quickly in a row to build a combo.¦Truco: tira cosas muy seguidas para hacer un combo.
+Cat shop¦Tienda del gato
+Cats¦Gatos
+Hats¦Gorros
+Wear¦Poner
+Close¦Cerrar
+Back¦Atrás
+Next¦Siguiente
+The house¦La casa
+The city¦La ciudad
+Midnight¦Medianoche
+Snowball¦Bola de nieve
+Siamese¦Siamés
+Calico¦Calicó
+Tabby¦Atigrado
+Tiger¦Tigre
+Golden¦Dorado
+Galaxy¦Galaxia
+Ginger¦Naranja
+No hat¦Sin gorro
+Party hat¦Gorro de fiesta
+Crown¦Corona
+Pirate¦Pirata
+Wizard¦Mago
+Chef¦Cocinero
+Police¦Policía
+Flowers¦Flores
+GOLDEN MOUSE! +1000¦¡RATÓN DE ORO! +1000
+CATNIP! SUPER CAT!¦¡HIERBA GATERA! ¡SÚPER GATO!
+Super cat!¦¡Súper gato!
+`);
