@@ -546,4 +546,17 @@ fire hydrant¦boca de incendios
 fruit stand¦puesto de fruta
 trash can¦cubo de basura
 billboard¦cartel
+SUBWAY¦METRO
+Cowboy hat¦Sombrero de vaquero
+Yee-haw, partner¦¡Yiha, vaquero!
+Pirate hat¦Gorro de pirata
+Arrr! Looks great with stolen money¦¡Arrr! Queda genial con dinero robado
+Viking helmet¦Casco vikingo
+Two horns and zero fear¦Dos cuernos y cero miedo
+Wizard hat¦Gorro de mago
+A little bit magic¦Un poquito de magia
+Space helmet¦Casco espacial
+Ready for the Moon and Mars¦A punto para la Luna y Marte
+Golden halo¦Aureola de oro
+You did nothing wrong. Of course¦Tú no has hecho nada. Claro que no
 `);
