@@ -11,4 +11,6 @@ The 3D part could not load. Reload to try again.¦El 3D no se ha podido cargar. 
 You lose!¦¡Has perdido!
 Level § · Best §¦Nivel § · Mejor §
 Level §¦Nivel §
+Previous¦Anterior
+Next¦Siguiente
 `);
