@@ -18,7 +18,7 @@ medium¦media
 on¦sí
 off¦no
 Start over¦Empezar de cero
-Keyboard: WASD to move, E to get in or out, Space to drift, F for paint, Shift to run, P to pause.¦Teclado: WASD para moverte, E para subir o bajar, Espacio para derrapar, F para pintar, Mayús para correr, P para pausa.
+Keyboard: WASD to move, E to get in or out, Space to jump, fly or drift, F for paint, Shift to run, P to pause.¦Teclado: WASD para moverte, E para subir o bajar, Espacio para saltar, volar o derrapar, F para pintar, Mayús para correr, P para pausa.
 Couldn’t load the 3D¦No se pudo cargar el 3D
 Engine dead¦Motor roto
 Get out and find another car¦Baja y busca otro coche
@@ -102,4 +102,69 @@ Tecla’s café is right here. The yellow circle.¦El café de Tecla está aquí
 Sure? This erases everything¦¿Seguro? Esto borra todo
 Continue¦Seguir
 Play¦Jugar
+Jump¦Saltar
+Fly¦Volar
+Garage and goals¦Garaje y metas
+Close¦Cerrar
+Cars¦Coches
+Clothes¦Ropa
+Goals¦Metas
+Bring it¦Traer
+Wear¦Poner
+Wearing¦Puesto
+Taxi¦Taxi
+Midas¦Midas
+Ice cream van¦Camión de helados
+Monster truck¦Camión monstruo
+Bus¦Autobús
+Motorbike¦Moto
+Beach¦Playa
+Racer¦Piloto
+Neon¦Neón
+Ninja¦Ninja
+Golden¦Dorado
+Do § big jumps¦Haz § saltos grandes
+Find § rooftop stars¦Encuentra § estrellas en tejados
+Hit § things with paint¦Mancha § cosas con pintura
+Fly for § seconds¦Vuela § segundos
+Do § deliveries¦Haz § entregas
+Drive § metres¦Conduce § metros
+Goal done!¦¡Meta cumplida!
+Big jump!¦¡Gran salto!
+Rooftop star¦Estrella del tejado
+§ of §  +€100¦§ de §  +€100
+Jetpack!¦¡Mochila voladora!
+Hold the Fly button¦Mantén pulsado Volar
+Hold Space to fly¦Mantén Espacio para volar
+Hot hot hot!¦¡Quema, quema!
+Eruption!¦¡Erupción!
+Watch out for the red circles¦Cuidado con los círculos rojos
+Storm¦Tormenta
+A lava rock hit you¦Te dio una roca de lava
+The giant stepped on you¦El gigante te pisó
+The giant is stone!¦¡El gigante es de piedra!
+Finish the mission first¦Primero acaba la misión
+Fly, Vega¦Vuela, Vega
+Two fire extinguishers, one broken fridge. I call it a jetpack.¦Dos extintores y una nevera rota. Lo llamo mochila voladora.
+Will it explode?¦¿Va a explotar?
+Probably not. Hold the button and fly through my rings.¦Seguramente no. Mantén el botón y pasa por mis aros.
+Fly through the rings¦Pasa volando por los aros
+Fly through the rings (§/§)¦Pasa volando por los aros (§/§)
+The mountain wakes¦La montaña despierta
+The ground is shaking and the coffee is boiling by itself.¦El suelo tiembla y el café hierve solo.
+That’s not the coffee. It’s the volcano!¦No es el café. ¡Es el volcán!
+There are people to get out. Go!¦Hay gente que sacar. ¡Corre!
+Get the people out of the market¦Saca a la gente del mercado
+Now the people in the hotel¦Ahora la gente del hotel
+Everybody in! Hold on tight!¦¡Todos dentro! ¡Agarraos fuerte!
+Take them to the clinic¦Llévalos a la clínica
+Vega, something is moving inside the mountain. Something BIG.¦Vega, algo se mueve dentro de la montaña. Algo MUY grande.
+Magma¦Magma
+I saw it! A giant made of lava, walking to the west field.¦¡Lo he visto! Un gigante de lava que va al campo del oeste.
+How do you stop a giant made of lava?¦¿Cómo se para a un gigante de lava?
+The same way as hot coffee, girl. Cool it down. With paint!¦Igual que el café caliente, niña. Enfríalo. ¡Con pintura!
+Go to the west field¦Ve al campo del oeste
+Cool the giant with paint¦Enfría al gigante con pintura
+Look at that. The biggest statue on the island.¦Mira eso. La estatua más grande de la isla.
+I’m calling him Dave.¦Lo voy a llamar Dave.
 `);
