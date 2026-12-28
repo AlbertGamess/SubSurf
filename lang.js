@@ -44,7 +44,7 @@ The cat plays, you repeat! Learn 20 famous songs.¦¡El gato toca y tú repites!
 Call cats, robots, ghosts and pirates in 3D. Everybody is weird!¦¡Llama a gatos, robots, fantasmas y piratas en 3D! ¡Todos son raros!
 They woke him up with Christmas. Chew the lights and dodge the hugs!¦Le han despertado con la Navidad. ¡Muerde las luces y esquiva los abrazos!
 Shoot your plunger and run from the giant poop toy, alone or with a friend. Now 18 floors, little poops and a shop! Scary.¦Dispara tu desatascador y huye del juguete caca gigante, solo o con un amigo. ¡Ahora 18 pisos, caquitas y tienda! Da miedo.
-Search a dark house for five nights, alone or with a friend. Very scary!¦Busca en una casa a oscuras durante cinco noches, solo o con un amigo. ¡Da mucho miedo!
+Five scary nights in a dark house! Now with a camera flash, moving ghosts, thunder, hidden teddy bears and a secret night 6. Very scary!¦¡Cinco noches de miedo en una casa a oscuras! Ahora con flash, fantasmas que se mueven, truenos, ositos escondidos y una noche 6 secreta. ¡Da mucho miedo!
 Tidy up before Mum opens the door! With a mess monster, a robot vacuum and 8 outfits.¦¡Ordena antes de que mamá abra la puerta! Con un monstruo del desorden, un robot aspirador y 8 trajes.
 Find the keys and hide! Now with 4 places and 4 monsters: house, hospital, school and mine. Very scary!¦¡Busca las llaves y escóndete! Ahora con 4 sitios y 4 monstruos: casa, hospital, colegio y mina. ¡Da mucho miedo!
 You are a little fox. Find the glowing seeds and wake six giant trees!¦Eres un pequeño zorro. ¡Busca las semillas que brillan y despierta seis árboles gigantes!
