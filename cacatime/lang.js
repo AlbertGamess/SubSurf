@@ -147,4 +147,34 @@ BOO HOO HOO!!¦¡¡UUUUUH!!
 I got tangled in the loo roll!¦¡Me he liado con el papel!
 PEEKABOO!!¦¡¡CUCÚ, TRAS!!
 Tickle, tickle!¦¡Cosquillitas!
-HA!¦¡JA!`);
+HA!¦¡JA!
+Wardrobe¦Armario
+Colours¦Colores
+Costumes¦Disfraces
+Wear¦Poner
+Close¦Cerrar
+Surprise¦Sorpresa
+Chocolate¦Chocolate
+Caramel¦Caramelo
+Mint¦Menta
+Strawberry¦Fresa
+Blueberry¦Arándano
+Snow¦Nieve
+Zombie¦Zombi
+Lava¦Lava
+Gold¦Oro
+Rainbow¦Arcoíris
+Bow tie¦Pajarita
+Diver¦Buzo
+Astronaut¦Astronauta
+Fire helmet¦Casco rojo
+Knight¦Caballero
+Explorer hat¦Explorador
+Witch hat¦Bruja
+Propeller cap¦Gorra hélice
+Woolly hat¦Gorro de lana
+Clown hair¦Pelo de payaso
+Shield!¦¡Escudo!
+Magnet!¦¡Imán!
+Saved by the shield!¦¡Te salvó el escudo!
+`);

@@ -58,7 +58,7 @@ Choose a game¦Elige un juego
 Run, jump and surf over the trains! Now with 12 worlds: Neon City, Pyramid Desert and Coral Reef are new, with a giant robot, a sand worm and a jellyfish.¦¡Corre, salta y surfea sobre los trenes! Ahora con 12 mundos: Ciudad Neón, Desierto de las Pirámides y Arrecife de Coral son nuevos, con un robot gigante, un gusano de arena y una medusa.
 You are the cat. Now in real 3D: wreck a house, a city, Japan and Mars!¦Eres el gato. Ahora en 3D de verdad: ¡destroza una casa, una ciudad, Japón y Marte!
 Get out before Mom catches you with her slipper! A little scary.¦¡Escapa antes de que mamá te pille con la zapatilla! Da un poco de miedo.
-You are a poo! Slide down the pipes and pop up in the neighbour's loo.¦¡Eres una caca! Baja por las tuberías y sal en el váter del vecino.
+You are a poo on a crazy 3D water slide. 10 worlds, 2 bosses and a wardrobe!¦Eres una caca en un tobogán 3D muy loco. ¡10 mundos, 2 jefes y un armario!
 Buy funny creatures, lock your base and steal from the others!¦¡Compra criaturas locas, cierra tu base y róbales a los demás!
 Ride your snowboard, jump, do flips and run from the avalanche!¦¡Baja en tu tabla, salta, haz piruetas y huye de la avalancha!
 Fly the little plane, play in the snow and sleep in your mountain house.¦Pilota la avioneta, juega en la nieve y duerme en tu casa de la montaña.
