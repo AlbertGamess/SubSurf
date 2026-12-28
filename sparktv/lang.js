@@ -371,4 +371,63 @@ Look, § runs super fast!¦¡Mira, § corre a toda velocidad!
 Look, § grows giant and tiny!¦¡Mira, § se hace gigante y chiquitín!
 Channel¦Canal
 Look, § is §!¦¡Mira, § está §!
+The unicorn¦El unicornio
+The monkey¦El mono
+The alien¦El extraterrestre
+Unicorn¦Unicornio
+Monkey¦Mono
+Alien¦Extraterrestre
+A hero cape¦Una capa de héroe
+Balloons¦Globos
+at the candy castle¦en el castillo de caramelo
+at the beach¦en la playa
+The unicorn and the candy castle¦El unicornio y el castillo de caramelo
+This is Luna, the unicorn. She lives in a candy castle!¦Esta es Luna, la unicornio. ¡Vive en un castillo de caramelo!
+One day, a monkey came to visit.¦Un día vino a verla un mono.
+They went to the beach on a skateboard. So fast!¦Se fueron a la playa en monopatín. ¡Qué rápido!
+The balloons took them up, up, up!¦¡Los globos se los llevaron arriba, arriba, arriba!
+They landed on the moon and met an alien.¦Llegaron a la luna y conocieron a un extraterrestre.
+And everybody danced. The end!¦Y todos bailaron. ¡Fin!
+Super Alien saves the day¦Super Alien salva el día
+Look! It is Super Alien, the hero of the city!¦¡Mirad! ¡Es Super Alien, el héroe de la ciudad!
+Help! said the cat. My bathtub is flying away!¦¡Socorro!, dijo el gato. ¡Mi bañera se va volando!
+The burger was in it! Stop, burger!¦¡La hamburguesa iba dentro! ¡Para, hamburguesa!
+Splash! They all fell into the sea.¦¡Chof! Todos cayeron al mar.
+Everybody is safe. Thank you, Super Alien!¦Todos están a salvo. ¡Gracias, Super Alien!
+Monkey with balloons¦Mono con globos
+Bye bye, beach!¦¡Adiós, playa!
+Rainbow dance¦Baile de arcoíris
+Dance with me!¦¡Baila conmigo!
+Super alien¦Super alien
+I am faster than a car!¦¡Soy más rápido que un coche!
+The craziest adventure of the shark¦La aventura más loca del tiburón
+The craziest adventure of the cat¦La aventura más loca del gato
+The craziest adventure of the robot¦La aventura más loca del robot
+The craziest adventure of the dinosaur¦La aventura más loca del dinosaurio
+The craziest adventure of the octopus¦La aventura más loca del pulpo
+The craziest adventure of the penguin¦La aventura más loca del pingüino
+The craziest adventure of the snail¦La aventura más loca del caracol
+The craziest adventure of the ghost¦La aventura más loca del fantasma
+The craziest adventure of the burger¦La aventura más loca de la hamburguesa
+The craziest adventure of the unicorn¦La aventura más loca del unicornio
+The craziest adventure of the monkey¦La aventura más loca del mono
+The craziest adventure of the alien¦La aventura más loca del extraterrestre
+The secret of the shark¦El secreto del tiburón
+The secret of the cat¦El secreto del gato
+The secret of the robot¦El secreto del robot
+The secret of the dinosaur¦El secreto del dinosaurio
+The secret of the octopus¦El secreto del pulpo
+The secret of the penguin¦El secreto del pingüino
+The secret of the snail¦El secreto del caracol
+The secret of the ghost¦El secreto del fantasma
+The secret of the burger¦El secreto de la hamburguesa
+The secret of the unicorn¦El secreto del unicornio
+The secret of the monkey¦El secreto del mono
+The secret of the alien¦El secreto del extraterrestre
+24 hours of non-stop jumping¦24 horas saltando sin parar
+24 hours of non-stop dancing¦24 horas bailando sin parar
+24 hours of non-stop flying¦24 horas volando sin parar
+24 hours of non-stop spinning¦24 horas girando sin parar
+24 hours of non-stop running¦24 horas corriendo sin parar
+24 hours of non-stop growing and shrinking¦24 horas creciendo y encogiendo sin parar
 `);
