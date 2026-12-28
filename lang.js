@@ -72,7 +72,7 @@ Jump the giant waves and get away from the sea monster!¦¡Salta las olas gigant
 Sail your pirate ship, fire the cannons and fight the kraken!¦¡Navega en tu barco pirata, dispara los cañones y lucha contra el kraken!
 Climb the pyramid, find the gems and escape, alone or with friends.¦Sube a la pirámide, busca las gemas y escapa, solo o con amigos.
 Cut wood, build a house and survive the night, alone or with a friend.¦Corta madera, construye una casa y sobrevive a la noche, solo o con un amigo.
-Clone yourself into things and hide from the monster!¦¡Clónate en cosas y escóndete del monstruo!
+Clone into 24 funny things and hide from 4 monsters in a big city.¦Clónate en 24 cosas divertidas y escóndete de 4 monstruos en una gran ciudad.
 Find the keys with your lamp and hide from the moth. Scary!¦Busca las llaves con tu lámpara y escóndete de la polilla. ¡Da miedo!
 Make friends with a strange lantern, or build your own island. Now with a real story, brave nights and 20 fireflies! A little scary.¦Hazte amigo de un farolillo raro, o construye tu isla. ¡Ahora con historia, noches valientes y 20 luciérnagas! Da un poco de miedo.
 Zombies at school! Help Timmy, who is very scared. A little scary!¦¡Zombis en el cole! Ayuda a Timmy, que tiene mucho miedo. ¡Da un poco de miedo!
