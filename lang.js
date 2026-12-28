@@ -36,7 +36,7 @@ Fly your rocket from planet to planet and beat the giant UFO!¦¡Vuela con tu co
 You are a very hungry frog! Catch every bug with your tongue. Now in real 3D, with 7 ponds, 3 giant bosses, glowing bombs and funny hats.¦¡Eres una rana con muchísima hambre! Atrapa bichos con la lengua. Ahora en 3D, con 7 charcas, 3 jefes gigantes, bombas brillantes y gorros.
 Build a raft, scare the sharks and sail home.¦Construye una balsa, espanta tiburones y vuelve a casa.
 Fight ninjas, dragons and the Oni King in 3D. New: 5 places, a shop and a dash!¦Lucha en 3D contra ninjas, dragones y el Rey Oni. Nuevo: ¡5 lugares, tienda y voltereta!
-Every day you wake up as somebody else.¦Cada día te despiertas siendo otra persona.
+Wake up as somebody else every day! Now a 3D town with 14 lives, bikes and pets.¦¡Cada día eres otra persona! Ahora con un pueblo en 3D, 14 vidas, bicis y mascotas.
 Hatch eight dragons, breathe fire and beat five giant bosses.¦Consigue ocho dragones, echa fuego y vence a cinco jefes gigantes.
 Roll down four mountains, swallow everything and eat the moon!¦Rueda por cuatro montañas, trágatelo todo ¡y cómete la Luna!
 49 games in one! Fly through all of them and beat the giant bosses.¦¡49 juegos en uno! Vuela por todos y vence a los jefes gigantes.

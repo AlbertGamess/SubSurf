@@ -93,7 +93,7 @@ You're § minutes late! −1 Reputation.¦¡Llegas § minutos tarde! −1 de fam
 You got here early and waited until §.¦Has llegado pronto y esperas hasta las §.
 At the § · takes § hours¦Sitio: § · dura § horas
 At § · takes § hours¦Sitio: § · dura § horas
-Mission § of § · at § · § hours¦Misión § de § · a las § · § horas
+Mission § of § · at § · § hours¦Misión § de § · § · § horas
 You are exhausted. Every choice is riskier.¦Estás agotado. Todo es más arriesgado.
 Safe¦Seguro
 Risky¦Arriesgado
@@ -747,4 +747,130 @@ Your food went cold. Again.¦Se te ha enfriado la cena. Otra vez.
 Take § somewhere secret¦Llevar a § a un sitio secreto
 A picnic on the empty pitch under the stars. Magic.¦Un pícnic en el campo vacío, bajo las estrellas. Magia.
 Security thought you were burglars.¦Los guardias creen que sois ladrones.
+Shop¦Tienda
+Close¦Cerrar
+My lives¦Mis vidas
+Coins and shop¦Monedas y tienda
+About me¦Sobre mí
+coins. Pick up coins in the streets and do missions to get more.¦monedas. Recoge monedas por la calle y haz misiones para conseguir más.
+Faster than walking¦Más rápido que andar
+A friend who follows you¦Un amigo que te sigue
+Using¦En uso
+Use¦Usar
+Skateboard¦Monopatín
+Bike¦Bici
+Scooter¦Moto
+Hoverboard¦Tabla voladora
+Duck¦Pato
+Puppy¦Perrito
+Kitty¦Gatito
+Robot¦Robot
+You have lived § of § lives. Can you get an S in all of them?¦Has vivido § de § vidas. ¿Puedes sacar una S en todas?
+You found the lost puppy!¦¡Has encontrado al perrito perdido!
+You found the lost kitty!¦¡Has encontrado al gatito perdido!
+You found the lost duck!¦¡Has encontrado al pato perdido!
+Drag your finger to walk, use the arrow keys, or tap a building.¦Arrastra el dedo para andar, usa las flechas o toca un edificio.
+Pick up coins and find the lost pet. Buy a bike, a hoverboard or a puppy.¦Recoge monedas y encuentra al animal perdido. Compra una bici, una tabla voladora o un perrito.
+Coins¦Monedas
++§ coins¦+§ monedas
+Astronaut¦Astronauta
+astronaut¦astronauta
+Secret superhero¦Superhéroe secreto
+secret superhero¦superhéroe secreto
+Star Base¦Base Estrella
+Captain Sock¦Capitán Calcetín
+Turbo Banana¦Turbo Plátano
+The Blue Pigeon¦La Paloma Azul
+Mega Nap¦Mega Siesta
+Doctor Biscuit¦Doctor Galleta
+A § year old astronaut who lives in §, §. Trains at § and flies to the Moon next week. Never takes the space suit off, not even in the shower.¦Astronauta de § años que vive en §, §. Entrena en § y vuela a la Luna la semana que viene. No se quita el traje espacial ni en la ducha.
+A § year old from §, § with a big secret: at night it is §, the superhero. By day, a boring office job. Only § the § knows.¦Tiene § años, es de §, § y guarda un gran secreto: por la noche es §, superhéroe. De día, un trabajo aburrido de oficina. Solo lo sabe §, su §.
+Rocket practice¦Práctica de cohete
+You practise the launch with §. 200 buttons. Only one of them is the coffee machine.¦Practicas el despegue con §. 200 botones. Solo uno es el de la cafetera.
+Follow the book, step by step¦Seguir el libro, paso a paso
+Perfect launch! The whole room claps.¦¡Despegue perfecto! Toda la sala aplaude.
+You turned two pages at once. The rocket landed in the car park.¦Pasaste dos páginas a la vez. El cohete aterriza en el aparcamiento.
+Press everything really fast¦Pulsarlo todo muy rápido
+New record: 9 seconds! How?!¦¡Nuevo récord: 9 segundos! ¡¿Cómo?!
+Every alarm rings at the same time.¦Suenan todas las alarmas a la vez.
+Let § press the big red button¦Dejar que § pulse el botón rojo
+Best day of §'s life.¦El mejor día de la vida de §.
+It was the coffee machine. There is coffee everywhere.¦Era la cafetera. Hay café por todas partes.
+The spinning chair¦La silla que gira
+The doctor needs to know if you get dizzy. The chair spins 60 times a minute.¦El médico quiere saber si te mareas. La silla da 60 vueltas por minuto.
+Look at one point and breathe¦Mirar a un punto y respirar
+You step off and walk in a straight line. Amazing!¦Te bajas y andas en línea recta. ¡Increíble!
+You walk in a straight line. Into the wall.¦Andas en línea recta. Hasta la pared.
+Sing a song while you spin¦Cantar mientras giras
+The nurses sing with you!¦¡Todo el hospital canta contigo!
+You sing very, very high. A window breaks.¦Cantas muy, muy agudo. Se rompe una ventana.
+Ask for the super fast mode¦Pedir el modo superrápido
+You are the first person who ever survived it!¦¡Nadie había aguantado tanto!
+Your lunch went to space before you did.¦Tu comida llegó al espacio antes que tú.
+Live on TV¦En directo en la tele
+A TV show asks you to eat space food live. It is a grey cube that says 'pizza'.¦En la tele te piden que comas comida espacial en directo. Es un cubo gris que pone «pizza».
+Eat it and smile¦Comerlo y sonreír
+What an actor! Everybody wants a cube now.¦¡Qué teatro! Ahora todos quieren un cubo.
+Your face says everything. It becomes a famous picture.¦Tu cara lo dice todo. Se hace famosa.
+Tell the truth: it tastes like a shoe¦Decir la verdad: sabe a zapato
+Everybody laughs. The cube is now called 'The Shoe'.¦Todos se ríen. Ahora el cubo se llama «El Zapato».
+The cube company is crying.¦La empresa del cubo está llorando.
+Float around as if you were in space¦Flotar como en el espacio
+The children go crazy. Best guest ever!¦Los niños se vuelven locos. ¡La mejor visita!
+You fall off the sofa in slow motion.¦Te caes del sofá a cámara lenta.
+Goodbye dinner¦Cena de despedida
+§ made your favourite dinner because you leave next week. § asks if you can bring back a piece of the Moon.¦§ ha hecho tu cena favorita porque te vas la semana que viene. § te pide que traigas un trozo de Luna.
+Promise to call every night¦Prometer que llamarás cada noche
+Everybody hugs. You nearly cry inside the helmet.¦Abrazo de todos. Casi lloras dentro del casco.
+You cry inside the helmet. Now you can't see anything.¦Lloras dentro del casco. Ahora no ves nada.
+Build a rocket from boxes with §¦Hacer un cohete de cajas con §
+The box rocket is bigger than the kitchen. It's perfect.¦El cohete es más grande que la cocina. Es perfecto.
+The box rocket fell on the soup.¦El cohete se cayó en la sopa.
+Try to eat with the helmet on¦Intentar comer con el casco puesto
+You found a way! With a straw!¦¡Lo has conseguido! ¡Con una pajita!
+Spaghetti everywhere. On the inside.¦Espaguetis por todas partes. Por dentro.
+Hide the costume¦Esconder el disfraz
+Your costume is hanging in the living room and § is coming down the stairs!¦¡Tu disfraz está colgado en el salón y § baja por las escaleras!
+Put it on under your clothes¦Ponértelo debajo de la ropa
+Nobody sees a thing. You are very warm.¦Nadie ve nada. Tienes mucho calor.
+The cape sticks out of your trousers all day.¦La capa te sale por el pantalón todo el día.
+Say it's §'s costume¦Decir que es el disfraz de §
+§ puts it on §. § looks fantastic.¦§ se lo pone a §. § está genial.
+§ runs into the street with it. A star is born.¦§ sale a la calle con él. Nace una estrella.
+Throw it out of the window¦Tirarlo por la ventana
+It lands right in your bag. Superpowers!¦Cae justo en tu mochila. ¡Superpoderes!
+It lands on the postman. He now thinks he can fly.¦Le cae al cartero. Ahora cree que puede volar.
+The missing doughnuts¦Los dónuts perdidos
+The police call §. Somebody took all 48 doughnuts, and the whole station is sad.¦La policía llama a §. Alguien se ha llevado los 48 dónuts y toda la comisaría está triste.
+Follow the sugar on the floor¦Seguir el azúcar del suelo
+The trail goes to a very happy police dog. Case closed!¦El rastro llega a un perro policía muy feliz. ¡Caso cerrado!
+The trail goes in a circle. It was you who walked in it.¦El rastro va en círculo. Lo has pisado tú.
+Ask everybody with a scary voice¦Preguntar a todos con voz de miedo
+The captain says sorry. It was the captain!¦El capitán pide perdón. ¡Fue él!
+Your voice breaks. Everybody laughs.¦Te sale un gallo. Todos se ríen.
+Fly off and buy 100 new ones¦Volar y comprar 100 nuevos
+They carry you on their shoulders!¦¡Te llevan a hombros!
+You land in the shop window. Sprinkles everywhere.¦Aterrizas en el escaparate. Virutas por todas partes.
+Stuck in a meeting¦Atrapado en una reunión
+A giant robot walks past the office window. Your boss, §, says: 'Nobody leaves this meeting!'¦Un robot gigante pasa por la ventana. §, que manda aquí, dice: «¡De esta reunión no sale nadie!»
+Say you need the bathroom and save the city¦Decir que vas al baño y salvar la ciudad
+Robot stopped in four minutes. You even washed your hands.¦Robot parado en cuatro minutos. Hasta te lavaste las manos.
+You save the city, but there's toilet paper on your cape.¦Salvas la ciudad, pero llevas papel higiénico en la capa.
+Throw a pen at the robot from your chair¦Tirarle un boli al robot desde la silla
+It hits the off button! Nobody noticed!¦¡Le das al botón de apagar! ¡Nadie lo ha visto!
+It hits §. The robot waves and leaves.¦Le das a §. El robot saluda y se va.
+Invite the robot to the meeting¦Invitar al robot a la reunión
+It has great ideas. It gets a job!¦Tiene ideas geniales. ¡Le dan trabajo!
+It eats the printer.¦Se come la impresora.
+Movie night at home¦Noche de peli en casa
+You are on the sofa with §. The film is about superheroes, and it gets everything wrong.¦Estás en el sofá con §. La peli es de superhéroes y lo cuenta todo mal.
+Say nothing and eat popcorn¦No decir nada y comer palomitas
+A quiet, perfect evening.¦Una noche tranquila y perfecta.
+You crush the popcorn bowl with your super hands.¦Aplastas el bol con tus supermanos.
+Explain how capes really work¦Explicar cómo va una capa de verdad
+§ says you'd be a great superhero. Ha. Ha.¦§ dice que serías genial de superhéroe. Ja. Ja.
+'How do YOU know that?' Long silence.¦«¿Y TÚ cómo lo sabes?» Largo silencio.
+Tell § your secret¦Contarle a § tu secreto
+§ smiles: 'I've known for years. You sleep in the mask.'¦§ sonríe: «Lo sé desde hace años. Duermes con el antifaz.»
+§ laughs for an hour and doesn't believe you.¦§ se ríe una hora y no te cree.
 `);
