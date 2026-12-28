@@ -83,7 +83,7 @@ You are home alone! Put silly traps and stop the burglars. Now in 3D with 4 hous
 Adopt ten babies! Now with new rooms, clothes, bubbles and dance parties.¦¡Adopta diez bebés! Ahora con habitaciones, ropa, burbujas y fiestas de baile.
 Eat sweets, then cars, then whole houses. Grow, grow, grow!¦Come dulces, luego coches y luego casas enteras. ¡Crece, crece y crece!
 Three funny stories with dice on the Moon. Jump and catch the cupcakes!¦Tres cuentos divertidos con dados en la Luna. ¡Salta y pilla los pastelitos!
-Charge your aura, dodge and win the duel!¦¡Carga tu aura, esquiva y gana el duelo!
+Charge your aura, dodge and drop meteors on 11 rivals.¦Carga tu aura, esquiva y lanza meteoritos a 11 rivales.
 Roll the dice and collect 27 auras! Now with a shop, potions and missions.¦¡Tira el dado y colecciona 27 auras! Ahora con tienda, pociones y misiones.
 Drag, let go, and land it standing up. Real physics!¦Arrastra, suelta y haz que caiga de pie. ¡Con física de verdad!
 Fly with whales through 6 magic skies. 8 whales, power bubbles and a giant.¦Vuela con ballenas por 6 cielos mágicos. 8 ballenas, burbujas de poder y una gigante.

@@ -84,6 +84,7 @@ export class Fighter {
     this.rocks = new T.InstancedMesh(new T.IcosahedronGeometry(.042, 0), new T.MeshStandardMaterial({ color: 0x4b4a50, roughness: .8 }), 16); this.rocks.frustumCulled = false; scene.add(this.rocks); this.lift = 0;
     this.power = 0; this.flash = 0; this.t = Math.random() * 9; this.last = V();
     if (look.cape) this.cape(look.cape);
+    this.props = []; for (const [bn, grp] of look.mk || []) { const b = B[bn] || B.Spine1; hold.updateMatrixWorld(true); const c = B[bn].getWorldPosition(V()); if (bn === 'Head') c.y += .085; const m = new T.Matrix4().makeRotationY(0).setPosition(c), s = (look.h || 1.84) / 1.84; m.scale(V(s, s, s)); const inv = b.matrixWorld.clone().invert().multiply(m), h = new T.Group(); h.add(grp); h.matrixAutoUpdate = false; h.matrix.copy(inv); b.add(h); h.w = grp.wings; this.props.push(h); }
     this.apply(1);
   }
   setColor(c) { this.color.set(c); this.light.color.set(c); }
@@ -143,6 +144,7 @@ export class Fighter {
     this.light.position.set(c.x, c.y + .3, c.z).addScaledVector(v1.copy(cam.position).sub(c).setY(0).normalize(), .9); this.light.intensity = p * 5.5 * flick + this.flash * 5;
     this.lift += ((p > .62 ? 1 : 0) - this.lift) * (1 - Math.exp(-2.5 * dt)); const o = Fighter.o ??= new T.Object3D(); this.rocks.visible = this.lift > .02;
     if (this.rocks.visible) for (let i = 0; i < 16; i++) { const a = i * 2.4 + this.t * .25, r = .6 + (i * 37 % 16) / 16 * .8; o.position.set(c.x + Math.sin(a) * r, -.08 + this.lift * (.3 + (i * 53 % 16) / 16 * 1.7 + .12 * Math.sin(this.t * 1.5 + i)), c.z + Math.cos(a) * r); o.rotation.set(this.t * .7 + i, this.t * .5 + i * 2, 0); o.scale.setScalar(.5 + (i * 29 % 16) / 16 * 1.3); o.updateMatrix(); this.rocks.setMatrixAt(i, o.matrix); } this.rocks.instanceMatrix.needsUpdate = true;
+    for (const h of this.props) if (h.w) for (const w of h.w) { const fo = this.fold ? .62 : 1; w.scale.set(w.wing * fo, fo, fo); w.rotation.y = w.wing * ((this.fold ? -1.12 : -.45) - .22 * Math.sin(this.t * (2 + p * 6)) - .25 * p); }
     this.simCape(dt, this.t);
   }
   hand() { return this.B.LeftHand.getWorldPosition(V()).add(this.B.RightHand.getWorldPosition(V())).multiplyScalar(.5); }

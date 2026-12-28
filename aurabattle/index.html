@@ -64,7 +64,9 @@ svg{display:block}
 <section id="title"><div class="ag agt"><a href="../">All games</a><div data-langs></div></div>
   <h1 class="big" data-same>Aura<br>farm</h1>
   <div id="foot">
-    <div id="total"></div>
+    <div id="tot2"><b id="rank" class="big"></b><div id="total"></div></div>
+    <div id="goal"></div>
+    <div id="skr"><button id="skL" aria-label="Previous"><svg width="24" height="24" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b id="skn" class="big"></b><span id="skp"></span></div><button id="skR" aria-label="Next outfit"><svg width="24" height="24" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div id="sw" role="group" aria-label="Aura colour"></div>
     <div id="load" role="progressbar" aria-label="Loading"><i></i></div>
     <button class="go big" id="play" hidden><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M5 2l17 10L5 22z"/></svg><span>Fight</span></button>
@@ -121,7 +123,7 @@ svg{display:block}
     <button id="farm" aria-label="Hold to farm aura"><svg id="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="var(--a)" stroke-width="5" stroke-dasharray="0 400" id="rc"/></svg><svg width="54" height="54" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c1 4 6 6 6 12.500A6 6.500 0 0 1 12 23a6 6.500 0 0 1-6-6.500C6 13 8 11.500 8.500 8c1.500 1 2 2 2 3.500C12.500 9 13 5 12 1zm0 13c-1.500 1.500-2.500 2.500-2.500 4a2.500 2.700 0 0 0 5 0c0-1.500-1-2.500-2.500-4z" fill-rule="evenodd"/></svg>Farm</button>
     <button id="dodge" aria-label="Dodge"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-7 7 7 7M20 5l-7 7 7 7"/></svg>Dodge</button>
     <button id="hit" aria-label="Hit"><svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9.500C4 8 5 7.500 6 7.500V6.300C6 5 8.500 5 8.800 6.200 9 4.700 11.700 4.700 12 6c.4-1.200 2.800-1.100 3 .3.8-1 3-.7 3 1V10c1.500.2 2 1.200 2 2.500 0 3.500-2 5-3 6V21H8v-2.500C5.500 17 4 14 4 12z"/></svg>Hit</button>
-    <button id="beam" aria-label="Beam"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M14 1L4 14h6l-2 9 12-14h-7z"/></svg>Beam</button>
+    <button id="beam" aria-label="Beam"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M14 1L4 14h6l-2 9 12-14h-7z"/></svg><span>Beam</span></button>
   </div>
   <div id="clash" hidden><span class="big">TAP!</span><div><i></i></div></div>
 </section>
@@ -141,5 +143,12 @@ svg{display:block}
 
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}</script>
 <script type="module" src="game.js"></script>
+<style>
+#goal{background:#000a;border-radius:18px;padding:5px 14px;font-size:17px}#skr{display:flex;align-items:center;gap:8px}#skr button{width:48px;height:48px;border-radius:50%;background:#000a;display:grid;place-items:center}#skr>div{min-width:150px;text-align:center;display:grid;gap:3px}#skn{font-size:27px;text-shadow:0 2px 10px #000}#skp{color:#ffd86a;font-size:18px;text-shadow:0 1px 6px #000}
+#beam.me{transform:scale(1.18);box-shadow:0 0 30px 8px var(--a)}#tot2{display:flex;gap:10px;align-items:baseline}#rank{font-size:26px;color:var(--a);text-shadow:0 2px 10px #000}#total:empty{display:none}#foot{gap:11px!important}#sw{gap:0!important}#sw button{width:41px!important}
+#title h1{font-size:clamp(50px,min(18vw,10.5vh),130px)!important}
+@media(max-height:520px){#foot{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 16px!important;max-width:680px}#title h1{font-size:52px!important}#skr button{width:42px;height:42px}#sw button{height:40px!important}.go{height:52px!important;font-size:28px}}
+@media(max-height:600px) and (orientation:portrait){#foot{gap:7px!important}.go{height:60px!important}#title{padding-bottom:12px!important}}
+</style>
 </body>
 </html>
