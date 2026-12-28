@@ -55,7 +55,7 @@ Next game¦Próximo juego
 Next¦Próximo
 game¦juego
 Choose a game¦Elige un juego
-Dodge the trains, ride the rainbow loop and race up to five friends with a party code.¦Esquiva los trenes, sube al arcoíris y haz carreras con hasta cinco amigos.
+Run, jump and surf over the trains! Now with 12 worlds: Neon City, Pyramid Desert and Coral Reef are new, with a giant robot, a sand worm and a jellyfish.¦¡Corre, salta y surfea sobre los trenes! Ahora con 12 mundos: Ciudad Neón, Desierto de las Pirámides y Arrecife de Coral son nuevos, con un robot gigante, un gusano de arena y una medusa.
 You are the naughty cat. Smash it all and don't get caught!¦Eres el gato travieso. ¡Rómpelo todo y que no te pillen!
 Get out before Mom catches you with her slipper! A little scary.¦¡Escapa antes de que mamá te pille con la zapatilla! Da un poco de miedo.
 You are a poo! Slide down the pipes and pop up in the neighbour's loo.¦¡Eres una caca! Baja por las tuberías y sal en el váter del vecino.

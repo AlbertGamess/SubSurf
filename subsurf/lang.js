@@ -883,4 +883,13 @@ metres¦metros
 points¦puntos
 multiplier¦multiplicador
 pearls¦perlas
-pearl¦perla`);
+pearl¦perla
+Neon City¦Ciudad Neón
+Pyramid Desert¦Desierto de las Pirámides
+Coral Reef¦Arrecife de Coral
+All 12 worlds¦Los 12 mundos
+New world! +250 coins¦¡Mundo nuevo! +250 monedas
+Giant robot!¦¡Robot gigante!
+Sand worm!¦¡Gusano de arena!
+Giant jellyfish!¦¡Medusa gigante!
+`);
