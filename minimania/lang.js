@@ -161,6 +161,8 @@ Pass the Bomb¦Pasa la bomba
 Tag your rival to pass the bomb before it blows! Best of 3.¦¡Toca a tu rival y pásale la bomba antes de que explote! Al mejor de 3.
 P1 has the bomb!¦¡J1 tiene la bomba!
 P2 has the bomb!¦¡J2 tiene la bomba!
+§ is king¦§ es el rey
+§ pushing¦§ empuja
 § has the bomb!¦¡§ tiene la bomba!
 PASS!¦¡TOMA!
 Laser Tag¦Láser

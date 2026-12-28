@@ -1,6 +1,6 @@
 LANG('en',String.raw`Play¦Jugar
 You are an egg on the run in a giant 3D New York! Rob banks, ride rides and fly to Mars.¦¡Eres un huevo a la fuga en una Nueva York gigante en 3D! Roba bancos y vuela a Marte.
-48 mini games! Play the computer, or a friend on the same screen.¦¡48 minijuegos! Juega contra el ordenador o con un amigo en la misma pantalla.
+48 mini games, now all in 3D! Play the computer, or a friend on the same screen.¦¡48 minijuegos, ahora todos en 3D! Juega contra el ordenador o con un amigo en la misma pantalla.
 Make silly cartoon videos with a shark, a ghost or a burger.¦Haz vídeos locos con un tiburón, un fantasma o una hamburguesa.
 Look after five babies for a day. Now with a shop, new rooms, helpers and balloons!¦Cuida de cinco bebés un día entero. ¡Ahora con tienda, habitaciones, ayudantes y globos!
 The cows ran away! Bring them to the barn. Now with snow, rain and night, a sheepdog, carrots and hens to catch.¦¡Las vacas se han escapado! Llévalas al granero. Ahora con nieve, lluvia y noche, un perro pastor, zanahorias y gallinas.
