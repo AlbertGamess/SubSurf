@@ -5,7 +5,7 @@ Make your own funny 3D videos, get fans and watch silly shorts!¦¡Haz tus propi
 Look after five babies for a day. Now with a shop, new rooms, helpers and balloons!¦Cuida de cinco bebés un día entero. ¡Ahora con tienda, habitaciones, ayudantes y globos!
 The cows ran away! Bring them to the barn. Now with snow, rain and night, a sheepdog, carrots and hens to catch.¦¡Las vacas se han escapado! Llévalas al granero. Ahora con nieve, lluvia y noche, un perro pastor, zanahorias y gallinas.
 Drive, race and throw paint on a volcano island.¦Conduce, corre y lanza pintura en una isla con volcán.
-The sea keeps rising. Be the last one standing!¦El mar no deja de subir. ¡Sé la última persona en pie!
+The sea is rising! 20 people, one island, geysers, gliders and 5 skies.¦¡El mar sube! 20 personas, una isla, géiseres, planeadores y 5 cielos.
 Go into the dark house with your flashlight. Now in spooky 3D! A little scary.¦Entra en la casa oscura con tu linterna. ¡Ahora en 3D! Da un poco de miedo.
 Ride the Christmas train with Pip the bear and bring back the lost bell chimes.¦Sube al tren de Navidad con el osito Pip y recupera las campanitas perdidas.
 Get the right toys and bring them to every house before midnight!¦¡Consigue los juguetes y llévalos a cada casa antes de medianoche!
