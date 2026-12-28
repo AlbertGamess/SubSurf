@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><script src="play.js"></script>
+<script src="lang.js"></script>
+<title>Night of the Nian</title>
+<meta name="description" content="Night of the Nian: a free 3D game. A school trip, a crash and a very dark forest. Light a fire, find your four friends and scare the monster away.">
+<meta name="theme-color" content="#050404">
+<meta property="og:title" content="Night of the Nian">
+<meta property="og:description" content="A school trip, a crash and a very dark forest. Light a fire, find your four friends and scare the monster away. A free 3D game.">
+<meta property="og:image" content="https://albertgames.com/nightofthenian/cover.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<style>
+@font-face{font-family:"Ma Shan Zheng";font-weight:400;font-style:normal;src:url(fonts/ma-shan-zheng-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-style:normal;src:url(fonts/barlow-condensed-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;src:url(fonts/barlow-condensed-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;src:url(fonts/barlow-condensed-700.woff2) format("woff2");font-display:swap}
+.ag{display:flex;gap:8px 10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ag[hidden]{display:none!important}
+.ag a{display:grid;place-items:center;min-height:42px;padding:0 13px;border:2px solid currentColor;border-radius:12px;color:inherit;background:none;text-decoration:none;font:800 14px/1 system-ui,sans-serif;touch-action:manipulation}
+.ag a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ag [data-langs] button{min-height:38px!important;min-width:0!important;width:auto!important;height:auto!important;padding:0 11px!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;font:800 14px/1 system-ui,sans-serif!important;color:inherit!important}
+.ag [data-langs] button[aria-pressed=true]{background:rgba(10,22,64,.86)!important;color:#fff!important}
+.agt{position:absolute;margin:0;z-index:40;justify-content:flex-start;gap:8px;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 12px);color:#fff;pointer-events:none;text-shadow:none;letter-spacing:0;transform:none;width:auto;height:auto;padding:0;background:none}.agt>*{pointer-events:auto}.agt a,.agt [data-langs]{background:#0b1230b8;border-color:#ffffffb0!important}.agt a{font-size:14px!important;min-height:42px;color:#fff;box-shadow:none}
+#la{display:none!important}
+</style>
+<style>
+:root{color-scheme:dark;--red:#c8281c;--ink:#f6ead8;--warm:#ffc98a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:#050404;color:var(--ink);font:600 18px/1.3 "Barlow Condensed","Arial Narrow",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.full{position:fixed;inset:0;display:flex}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>body #cred{top:calc(env(safe-area-inset-top,0px) + 62px);left:16px;right:auto;text-align:left}#bP{display:none;position:fixed;left:calc(env(safe-area-inset-left,0px) + 10px);top:112px;width:46px;height:46px;min-height:0;padding:10px;border-radius:12px;background:#100b0999;border:2px solid #ffdcb459}#bP svg{display:block;width:100%;height:100%;stroke:#ffdcb4;stroke-width:3;stroke-linecap:round}.touch #hud:not([hidden])~#bP{display:block}.lite{color:inherit;text-decoration:none}</style></head><body>
+<canvas id="c" aria-label="Game view"></canvas>
+<style>
+#title{flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(20px,5vw,64px);background:linear-gradient(75deg,rgba(3,2,2,.88) 0,rgba(3,2,2,.35) 46%,transparent 70%)}
+#title h1{font:400 clamp(48px,8.6vw,112px)/.95 "Ma Shan Zheng","Barlow Condensed",serif;margin:0 0 14px;max-width:7em;text-shadow:0 2px 24px #000}
+#title p{margin:0 0 22px;font-size:21px;max-width:25em;color:#e2d2bb}
+.big{background:var(--red);padding:12px 34px;font-size:25px;border-radius:4px;box-shadow:0 6px 30px rgba(200,40,28,.4)}.big:hover{background:#e0372a}
+#load{width:min(340px,80vw)}#load i{display:block;height:6px;background:#3a2620;border-radius:3px;overflow:hidden}#bar{display:block;height:100%;width:0;background:var(--red)}
+#keys{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:17px;color:#d9c7ad}kbd{font:inherit;background:#efe2cc;color:#1c1310;border-radius:4px;padding:1px 8px;margin-right:5px}.touch #keys{display:none}
+#cred{position:absolute;right:16px;top:12px;font-size:13px;font-weight:500;color:#a39583;text-align:right;max-width:30em}
+</style>
+<section id="title" class="full"><div class="ag agt"><a href="../">All games</a><div data-langs></div></div><h1>Night of the Nian</h1><p>A school trip in China. A crash. Now get your class through the night.</p>
+<div id="load"><i><b id="bar"></b></i><span id="pct">0%</span></div><button id="go" class="big" hidden>Get on the bus</button>
+<div id="keys"><span><kbd>W A S D</kbd>walk</span><span><kbd>Shift</kbd>run</span><span><kbd>F</kbd>light</span><span><kbd>E</kbd>take</span><span><kbd>Q</kbd>firecrackers</span><span><kbd>M</kbd>sound</span></div>
+<small id="cred">Forest by Poly Haven (CC0). People from MakeHuman. Animal by PixelMannen, tomkranis, @AsoboStudio and @scurest (CC BY 4.0), restyled.</small></section>
+<style>
+#cap{position:fixed;left:50%;bottom:clamp(20px,7vh,70px);transform:translateX(-50%);width:max-content;max-width:min(620px,88vw);text-align:center;font-size:clamp(20px,2.4vw,26px);text-shadow:0 1px 3px #000,0 0 14px #000;opacity:0;transition:opacity .25s;pointer-events:none}#cap.on{opacity:1}#cap b{color:var(--warm);margin-right:.45em}
+.pill{position:fixed;right:16px;top:16px;background:rgba(10,7,6,.6);padding:8px 20px;border-radius:4px;font-size:18px}
+#look{position:fixed;left:50%;top:18%;transform:translateX(-50%);font-size:24px;text-shadow:0 0 12px #000,0 1px 3px #000}
+#hud{pointer-events:none}#hud .tl{position:fixed;left:18px;top:14px;display:grid;gap:7px;width:176px}.m{height:9px;background:rgba(0,0,0,.6);border:1px solid rgba(255,235,210,.28);border-radius:5px;overflow:hidden}.m b{display:block;height:100%}#hp{background:#d83a2c}#bt{background:#f0e3a2}#fu{background:#ff8a30}.r{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:8px;font-size:15px;text-shadow:0 0 6px #000}
+#lv{color:#e8483a;font-size:19px;letter-spacing:3px;line-height:1}
+#clk{position:fixed;right:20px;top:10px;font-size:38px;line-height:1;text-shadow:0 0 12px #000}
+#inv{position:fixed;right:20px;top:54px;display:grid;gap:3px;font-size:22px;text-shadow:0 0 8px #000}#inv span{display:flex;align-items:center;gap:7px;justify-content:flex-end}#inv svg{width:25px;height:25px;fill:none;stroke:var(--warm);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;order:2}
+#cmp{position:fixed;left:50%;top:12px;transform:translateX(-50%);display:grid;justify-items:center;font-size:17px;text-shadow:0 0 8px #000}#arw{width:38px;height:38px;fill:var(--warm);filter:drop-shadow(0 0 5px #000)}
+#goal{position:fixed;left:50%;top:82px;transform:translateX(-50%);white-space:nowrap;font-size:clamp(20px,2.6vw,27px);text-shadow:0 0 12px #000,0 1px 3px #000}#goal.pop{animation:pop .5s}@keyframes pop{0%{transform:translateX(-50%) scale(1.5);opacity:0}}
+#use{position:fixed;left:50%;top:60%;transform:translateX(-50%);background:rgba(10,7,6,.66);padding:7px 18px 7px 8px;border-radius:5px;font-size:21px;pointer-events:auto;white-space:nowrap}
+#dot{position:fixed;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:rgba(255,240,220,.5)}
+.tb{display:none;position:fixed;right:18px;width:74px;height:74px;border-radius:50%;background:rgba(16,11,9,.6);border:2px solid rgba(255,220,180,.35);pointer-events:auto;font-size:17px}#bF{bottom:22px}#bQ{bottom:110px}.touch .tb{display:block}.touch #use kbd{display:none}.touch #use{padding:12px 26px;background:var(--red)}
+#stick{position:fixed;width:104px;height:104px;margin:-52px;border-radius:50%;border:2px solid rgba(255,220,180,.35);opacity:0;pointer-events:none;display:grid;place-items:center}#nub{width:46px;height:46px;border-radius:50%;background:rgba(255,220,180,.35)}
+#pause,#end{flex-direction:column;align-items:center;justify-content:center;gap:20px;background:rgba(3,2,2,.66);text-align:center;padding:24px}#pause h2,#end h2{font:400 clamp(44px,8vw,92px)/1 "Ma Shan Zheng",serif;margin:0}#end.win{background:linear-gradient(transparent 40%,rgba(30,12,6,.72));justify-content:flex-end;padding-bottom:9vh}.lite{background:rgba(255,235,210,.14);padding:8px 24px;border-radius:4px}
+@media(max-width:560px){#hud .tl{width:128px;left:10px}.r{grid-template-columns:40px 1fr;gap:5px;font-size:13px}#clk{font-size:28px;right:12px}#inv{right:12px;top:42px;font-size:18px}#cap{bottom:200px}#goal{top:132px;font-size:19px}}
+</style>
+<div id="hud" hidden><div class="tl"><span id="lv"></span><div class="r">Health<div class="m"><b id="hp"></b></div></div><div class="r">Light<div class="m"><b id="bt"></b></div></div><div class="r" id="fuw">Fire<div class="m"><b id="fu"></b></div></div></div>
+<div id="cmp" hidden><svg id="arw" viewBox="0 0 24 24"><path d="M12 2l7 19-7-5-7 5z"/></svg><span id="dst"></span></div><div id="goal"></div>
+<div id="clk"></div><div id="inv"><span data-i="friend"><b id="nf"></b></span><span data-i="wood"><b id="nw"></b></span><span data-i="crack"><b id="nc"></b></span></div>
+<i id="dot"></i><button id="use" hidden><kbd>E</kbd><span id="uset"></span></button><button id="bF" class="tb">Light</button><button id="bQ" class="tb">Bang</button><div id="stick"><i id="nub"></i></div></div><button id="bP" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+<div id="cap" aria-live="polite"></div><div id="look" hidden>Look around</div><button id="skip" class="pill" hidden>Skip the trip</button>
+<div id="pause" class="full" hidden><h2>Paused</h2><button id="res" class="big">Keep playing</button><button id="mut" class="lite" aria-pressed="false">Sound on</button><a class="lite" href="../">All games</a></div>
+<div id="end" class="full" hidden><h2 id="endh"></h2><button id="again" class="big">Play the night again</button></div>
+<script src="lib/three.min.js"></script>
+<script src="shine.js" data-post="off"></script><script src="lib/GLTFLoader.js"></script><script src="lib/SkeletonUtils.js"></script><script src="lib/CopyShader.js"></script><script src="lib/LuminosityHighPassShader.js"></script><script src="lib/Pass.js"></script><script src="lib/MaskPass.js"></script><script src="lib/EffectComposer.js"></script><script src="lib/RenderPass.js"></script><script src="lib/ShaderPass.js"></script><script src="lib/UnrealBloomPass.js"></script>
+<script src="js/audio.js"></script><script src="js/world.js"></script><script src="js/actors.js"></script><script src="js/ride.js"></script><script src="js/main.js"></script>
+</body></html>

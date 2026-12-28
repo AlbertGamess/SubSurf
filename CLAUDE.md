@@ -41,6 +41,7 @@ Game names are in English, also when the page is in Spanish. Four games had a Sp
 ## Safety
 
 - No real names, photos, ages, schools or addresses of anybody. Nicknames only.
+- Climb to the star, Naranjas y mandarinas, Block Garden and Dream Village are not on the website: they are made with photos of a real home. Only add them after every photo is replaced.
 - No open chat with strangers, no ads, no tracking, no collecting data.
 - Original characters, names, music and art only.
 - Never put passwords, keys or save codes in this project. Everything here is public.

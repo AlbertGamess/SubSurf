@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<script src="play.js"></script>
+<script src="lang.js"></script>
+<title>Find the 233 Brainrots</title>
+<meta name="description" content="Find the 233 Brainrots: a free 3D game. Run and jump through ten crazy worlds and find 233 hidden funny creatures.">
+<meta name="theme-color" content="#87b9e0">
+<meta property="og:title" content="Find the 233 Brainrots">
+<meta property="og:description" content="Run and jump through ten crazy worlds and find 233 hidden funny creatures. A free 3D game.">
+<meta property="og:image" content="https://albertgames.com/find233/cover.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+@font-face{font-family:"Lilita One";font-weight:400;font-style:normal;src:url(fonts/lilita-one-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";font-weight:700;font-style:normal;src:url(fonts/nunito-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";font-weight:900;font-style:normal;src:url(fonts/nunito-900.woff2) format("woff2");font-display:swap}
+.ag{display:flex;gap:8px 10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ag[hidden]{display:none!important}
+.ag a{display:grid;place-items:center;min-height:42px;padding:0 13px;border:2px solid currentColor;border-radius:12px;color:inherit;background:none;text-decoration:none;font:800 14px/1 system-ui,sans-serif;touch-action:manipulation}
+.ag a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ag [data-langs] button{min-height:38px!important;min-width:0!important;width:auto!important;height:auto!important;padding:0 11px!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;font:800 14px/1 system-ui,sans-serif!important;color:inherit!important}
+.ag [data-langs] button[aria-pressed=true]{background:rgba(10,22,64,.86)!important;color:#fff!important}
+.agt{position:absolute;margin:0;z-index:40;justify-content:flex-start;gap:8px;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 12px);color:#fff;pointer-events:none;text-shadow:none;letter-spacing:0;transform:none;width:auto;height:auto;padding:0;background:none}.agt>*{pointer-events:auto}.agt a,.agt [data-langs]{background:#0b1230b8;border-color:#ffffffb0!important}.agt a{font-size:14px!important;min-height:42px;color:#fff;box-shadow:none}
+#la{display:none!important}
+</style>
+<style>
+:root{color-scheme:dark;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#87b9e0;color:#fff;font:700 16px/1.4 Nunito,system-ui,sans-serif;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1,h2,.d{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1;margin:0}
+.big{font:400 24px/1 "Lilita One",Impact,sans-serif;background:#ffd21f;color:#22160a;padding:16px 34px;border-radius:16px;box-shadow:0 5px 0 #b98a00}.big:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a00}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>body #title{padding-top:calc(max(7vh,66px) + var(--st))}@media(max-height:480px){body #title h1{font-size:54px;max-width:none}body #title .big{font-size:26px;padding:14px 50px}}</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Game view"></canvas>
+
+<style>
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(7vh + var(--st)) 20px calc(7vh + var(--sb));text-align:center;background:linear-gradient(#0b2a4a88,#0000 38%,#0000 60%,#10240a99);z-index:5}
+#title h1{font-size:clamp(46px,14vw,112px);max-width:9em;text-shadow:0 5px 0 #22160a,0 0 24px #0006;-webkit-text-stroke:2px #22160a;paint-order:stroke}
+#title small{display:block;font-size:16px;margin-top:12px;text-shadow:0 1px 6px #000}
+#title .big{font-size:32px;padding:20px 60px}
+</style>
+<div id="title"><div class="ag agt"><a href="../">All games</a><div data-langs></div></div><h1>Find the 233 brainrots</h1><div><button class="big" id="play">Play</button><small>One of them has never been found</small></div></div>
+
+<style>
+.hud{position:fixed;z-index:3;display:none}.in .hud{display:flex}
+#tl{left:calc(14px + var(--sl));top:calc(12px + var(--st));flex-direction:column;text-shadow:0 2px 5px #000b;pointer-events:none}#cnt{font-size:30px}#wc{font-size:14px;line-height:1.2;margin-top:3px;width:calc(100vw - 268px);min-width:112px}
+#tr{right:calc(12px + var(--sr));top:calc(12px + var(--st));gap:8px}
+#tr button{width:50px;height:50px;border-radius:15px;background:#12161ccc;display:grid;place-items:center;position:relative;overflow:hidden}#tr svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;position:relative}
+#bS::before{content:"";position:absolute;inset:0;background:#ffd21f55;transform-origin:bottom;transform:scaleY(var(--cd,0))}
+#bJ{right:calc(26px + var(--sr));bottom:calc(38px + var(--sb));width:92px;height:92px;border-radius:50%;background:#ffffff2e;border:3px solid #ffffffb0;align-items:center;justify-content:center;font-size:21px;text-shadow:0 2px 4px #000a;touch-action:none}#bJ:active{background:#ffffff70}
+#bA{right:calc(30px + var(--sr));bottom:calc(150px + var(--sb));min-width:84px;height:62px;padding:0 18px;border-radius:20px;background:#ffd21f;color:#22160a;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 0 #b98a00;touch-action:none}
+#hold{position:fixed;width:124px;height:124px;margin:-62px;border-radius:50%;background:#ff3a24;border:5px solid #fff;font-size:27px;z-index:5;touch-action:none;box-shadow:0 0 0 10px #ff3a2455}#hold.on{background:#2fbf55;box-shadow:0 0 0 22px #2fbf5555;transform:scale(.93)}
+#inv{position:fixed;left:calc(12px + var(--sl));top:calc(92px + var(--st));z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:5px}#inv div{width:46px;height:46px;border-radius:12px;background:#12161ccc;border:2px solid #ffd21f;padding:2px}#inv canvas{width:100%;display:block}
+#veil{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .28s;z-index:6}#veil.on{opacity:1}
+#jb{position:fixed;width:112px;height:112px;margin:-56px;border-radius:50%;background:#ffffff24;border:3px solid #ffffff90;opacity:0;pointer-events:none;z-index:3}#jb.on{opacity:1}#jk{position:absolute;left:27px;top:27px;width:52px;height:52px;border-radius:50%;background:#ffffffc8}
+#already{position:fixed;left:calc(14px + var(--sl));bottom:calc(12px + var(--sb));font-size:13px;opacity:0;transition:opacity .2s;z-index:4;text-shadow:0 1px 3px #000;pointer-events:none}#already.on{opacity:.9}
+#toast{position:fixed;left:50%;top:63%;transform:translate(-50%,0) scale(.6);opacity:0;font:400 clamp(24px,6.5vw,38px)/1.05 "Lilita One",Impact,sans-serif;text-align:center;width:min(92vw,680px);pointer-events:none;z-index:4;-webkit-text-stroke:5px #16110d;paint-order:stroke}#toast.on{opacity:1;transform:translate(-50%,0) scale(1) rotate(-2deg);transition:transform .22s cubic-bezier(.2,2.2,.4,1),opacity .1s}
+#bar{position:fixed;left:50%;top:58%;width:210px;margin-left:-105px;height:16px;border-radius:9px;background:#000a;border:2px solid #fff;overflow:hidden;z-index:4;pointer-events:none}#bar i{display:block;height:100%;background:#ffd21f}
+#sniffer{position:fixed;left:50%;top:calc(84px + var(--st));margin-left:-34px;width:68px;text-align:center;z-index:3;pointer-events:none;text-shadow:0 2px 4px #000}#arr{width:60px;height:60px;display:block;margin:auto;filter:drop-shadow(0 2px 4px #0009)}#dst{font-size:20px}
+#trick{position:fixed;left:50%;top:30%;transform:translateX(-50%);background:#fff;color:#15181c;border-radius:16px;padding:22px 26px;text-align:center;z-index:6;width:min(300px,86vw);box-shadow:0 12px 40px #0008}#trick span{display:block;background:#1e7bff;color:#fff;border-radius:11px;padding:12px;margin-top:16px;font-size:18px}#trick b{font-size:19px}
+</style>
+<div class="hud" id="tl"><span class="d" id="cnt">0 / 233</span><span id="wc"></span></div>
+<div class="hud" id="tr">
+<button id="bS" aria-label="Sniff for the nearest brainrot"><svg viewBox="0 0 24 24"><path d="M12 3c-1 6-5 9-5 13a3 3 0 0 0 4 3h2a3 3 0 0 0 4-3c0-4-4-7-5-13zM9.500 16.500h.01M14.500 16.500h.01"/></svg></button>
+<button id="bI" aria-label="Index"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/></svg></button>
+<button id="bW" aria-label="Worlds"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9z"/></svg></button>
+<button id="bP" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+<button class="hud d" id="bJ">Jump</button><div id="jb"><div id="jk"></div></div>
+<button class="hud d" id="bA" hidden>Grab</button><button id="hold" class="d" hidden>HOLD!</button><div id="inv"></div><div id="veil"></div>
+<div id="already" role="status"></div><div id="toast" role="status"></div><div id="bar" hidden><i></i></div>
+<div id="sniffer" hidden><svg id="arr" viewBox="0 0 60 60"><path d="M30 5 48 34H37v20H23V34H12z" fill="#ffd21f" stroke="#22160a" stroke-width="4" stroke-linejoin="round"/></svg><span class="d" id="dst"></span></div>
+<button id="trick" hidden><b>Are you still there?</b><span>YES</span></button>
+
+<style>
+#found{position:fixed;left:50%;top:calc(78px + var(--st));width:min(94vw,560px);transform:translateX(-50%);text-align:center;z-index:5;pointer-events:none;opacity:0;visibility:hidden}
+#found.on{opacity:1;visibility:visible;animation:fin .45s cubic-bezier(.2,1.8,.4,1)}@keyframes fin{from{transform:translateX(-50%) scale(.2) rotate(-12deg)}}
+#found::before{content:"";position:absolute;left:50%;top:46%;width:560px;height:560px;margin:-280px;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--r) 75%,#0000) 0 10deg,#0000 10deg 20deg);-webkit-mask:radial-gradient(#000 20%,#0000 66%);mask:radial-gradient(#000 20%,#0000 66%);animation:sp 14s linear infinite;z-index:-1}@keyframes sp{to{transform:rotate(1turn)}}
+#fT{font-size:clamp(38px,11vw,68px);-webkit-text-stroke:7px #16110d;paint-order:stroke}#fN{font-size:clamp(26px,7.5vw,46px);color:var(--r);-webkit-text-stroke:6px #16110d;paint-order:stroke;margin-top:-6px}#fR{display:inline-block;margin-top:8px;padding:5px 18px;border-radius:99px;background:var(--r);color:#16110d;font-size:20px}
+#fI canvas{width:min(48vw,230px);display:block;margin:-6px auto -4px;filter:drop-shadow(0 8px 14px #000a);animation:wob .7s ease-in-out infinite alternate}@keyframes wob{from{transform:rotate(-7deg)}to{transform:rotate(7deg) scale(1.05)}}
+#found.imp{animation:fin .45s cubic-bezier(.2,1.8,.4,1),shk .09s .45s infinite}@keyframes shk{0%{translate:4px -3px}50%{translate:-4px 3px}}
+</style>
+<div id="found" role="status"><div class="d" id="fT"></div><div id="fI"></div><div class="d" id="fN"></div><div class="d" id="fR"></div></div>
+
+<style>
+.scr{position:fixed;inset:0;z-index:7;background:#161a22;display:flex;flex-direction:column;padding:calc(14px + var(--st)) calc(16px + var(--sr)) var(--sb) calc(16px + var(--sl))}
+.top{display:flex;align-items:center;gap:14px;flex:none}.top h2{font-size:34px}.top .d{font-size:22px;color:#ffd21f;margin-left:auto}.x{width:48px;height:48px;border-radius:14px;background:#2b313d;font:400 26px/1 "Lilita One",sans-serif;flex:none}
+#pb{height:9px;border-radius:5px;background:#2b313d;margin:10px 0;overflow:hidden;flex:none}#iF{display:block;height:100%;background:#ffd21f}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;flex:none;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none;padding:0 15px;height:42px;border-radius:12px;background:#2b313d;color:var(--k,#fff);font-size:15px;white-space:nowrap}.chip.on{background:var(--k,#fff);color:#161a22}
+#grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:9px;align-content:start;padding:6px 0 24px}
+.cell{background:linear-gradient(color-mix(in srgb,var(--r) 34%,#1d222c),#232935);border-radius:14px;padding:4px 5px 9px;font-size:13px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border-bottom:4px solid var(--r)}.pic{width:100%;aspect-ratio:1}.pic canvas,#dI canvas{width:100%;display:block}.no canvas{filter:brightness(0) opacity(.75)}.cell.no{color:#9aa3b2}
+#det{position:absolute;inset:0;background:#0b0e13e0;display:grid;place-items:center;text-align:center;padding:20px;z-index:2}#det>div{background:linear-gradient(color-mix(in srgb,var(--r) 45%,#1d222c),#232935 60%);border-radius:24px;padding:18px 22px 24px;width:min(380px,100%);max-height:94%;overflow:auto}#dI{width:min(230px,38vh);margin:auto}#dN{font-size:30px}#dR{display:inline-block;background:var(--r);color:#16110d;border-radius:99px;padding:4px 16px;margin:10px 0 6px;font-size:18px}#dH{margin:10px 0 18px;font-size:18px}
+#wg{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;align-content:start;padding:14px 0 28px}.wcard{position:relative;padding:0;border-radius:18px;overflow:hidden;background:#000;height:196px}.wcard canvas{width:100%;height:100%;object-fit:cover;display:block}.wcard::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,#000c)}.wcard.on{outline:4px solid #ffd21f}.wcard b,.wcard i{position:absolute;left:12px;z-index:1;font-style:normal;text-align:left}.wcard b{bottom:30px;font:400 20px/1 "Lilita One",sans-serif;right:10px}.wcard i{bottom:8px;color:#ffd21f}
+#pause{background:#161a22e8;align-items:center;justify-content:center;gap:15px;text-align:center}#pause h2{font-size:52px}#pause .big{width:min(290px,80vw)}.alt{background:#2b313d;color:#fff;box-shadow:0 5px 0 #0a0c10}#bG{transition:transform .13s;background:#ff4a3a;color:#fff;box-shadow:0 5px 0 #96180c}
+#load{position:fixed;inset:0;z-index:9;background:#161a22;transition:opacity .3s;display:grid;place-items:center;text-align:center;overflow:hidden}#lP canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(3px) brightness(.72)}#load div.t{position:relative;padding:20px;text-shadow:0 3px 14px #000}#lN{font-size:clamp(38px,11vw,76px)}
+</style>
+<div class="scr" id="index" hidden><div class="top"><h2>Index</h2><span class="d" id="iC"></span><button class="x" aria-label="Close">✕</button></div><div id="pb"><i id="iF"></i></div><div class="chips" id="cw"></div><div class="chips" id="cr"></div><div id="grid"></div>
+<div id="det" hidden><div><div id="dI"></div><div class="d" id="dN"></div><div class="d" id="dR"></div><div id="dW"></div><div id="dH"></div><button class="big" id="dX">OK</button></div></div></div>
+<div class="scr" id="worlds" hidden><div class="top"><h2>Worlds</h2><button class="x" style="margin-left:auto" aria-label="Close">✕</button></div><div id="wg"></div></div>
+<div class="scr" id="pause" hidden><h2>Paused</h2><div id="sT"></div><button class="big x" style="height:auto;font-size:24px;background:#ffd21f">Keep going</button><button class="big alt" id="bR">Back to start</button><button class="big alt" id="bM">Sound: on</button><button class="big" id="bG">Give up</button></div>
+<div id="load"><div id="lP"></div><div class="t"><h1 id="lN">Find the 233 brainrots</h1><p id="lM">loading</p></div></div>
+<script src="lib/three.min.js"></script>
+<script src="shine.js" data-post="off"></script>
+<script src="js/data.js"></script><script src="js/creature.js"></script><script src="js/world.js"></script><script src="js/build.js"></script><script src="js/audio.js"></script><script src="js/quest.js"></script><script src="js/main.js"></script>
+</body></html>

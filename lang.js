@@ -57,6 +57,11 @@ game¦juego
 Choose a game¦Elige un juego
 Run, jump and surf over the trains! Now with 12 worlds: Neon City, Pyramid Desert and Coral Reef are new, with a giant robot, a sand worm and a jellyfish.¦¡Corre, salta y surfea sobre los trenes! Ahora con 12 mundos: Ciudad Neón, Desierto de las Pirámides y Arrecife de Coral son nuevos, con un robot gigante, un gusano de arena y una medusa.
 Swing on lightning between giant towers! Beat 8 giant bosses in 8 worlds.¦¡Balancéate con rayos entre torres gigantes! Gana a 8 jefes gigantes en 8 mundos.
+Run and jump through 10 crazy worlds and find 233 funny creatures. Watch out for the goose!¦¡Corre y salta por 10 mundos locos y encuentra 233 criaturas graciosas! ¡Cuidado con el ganso!
+Run on the floor, then flip and run on the ceiling! Play alone or with up to 4 players.¦¡Corre por el suelo, da la vuelta y corre por el techo! Juega solo o hasta con 4 jugadores.
+Tap the arrows to the beat and dance on a big stage. Six songs!¦Toca las flechas al ritmo y baila en un gran escenario. ¡Seis canciones!
+Light the fire, find your 4 friends and stay safe until sunrise. A bit scary!¦Enciende el fuego, encuentra a tus 4 amigos y aguanta hasta el amanecer. ¡Da un poco de miedo!
+Build your own levels inside the arcade machines. Then jump in and play them!¦Crea tus propios niveles dentro de las máquinas. ¡Luego entra y juega!
 You are the cat. Now in real 3D: wreck a house, a city, Japan and Mars!¦Eres el gato. Ahora en 3D de verdad: ¡destroza una casa, una ciudad, Japón y Marte!
 Escape from giant Mom! 3 ways out, a noisy cat and 12 golden cookies.¦¡Escapa de mamá gigante! 3 salidas, una gata ruidosa y 12 galletas de oro.
 You are a poo on a crazy 3D water slide. 10 worlds, 2 bosses and a wardrobe!¦Eres una caca en un tobogán 3D muy loco. ¡10 mundos, 2 jefes y un armario!

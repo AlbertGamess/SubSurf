@@ -100,7 +100,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 #ask h2{margin:0 0 10px;font-size:36px;line-height:1.05;font-weight:400;color:var(--y)}#ask p{margin:0 0 20px;font-size:21px}
 #ask div{display:flex;gap:12px}#ask button{flex:1;min-height:64px;border-radius:18px;font-size:24px;touch-action:manipulation}
 #askN{background:var(--g);box-shadow:0 5px 0 #0f7029}#askY{background:var(--r);box-shadow:0 5px 0 #8f0e20}#askY b{display:block;font-size:16px;font-weight:400}
-#shopB{top:68px;right:12px}#dot{position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--g);border:2px solid #fff}
+#shopB{top:68px;right:12px}#leave{top:68px;right:68px}#dot{position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--g);border:2px solid #fff}
 #shop{inset:0;background:#3a1410f2;z-index:6!important;overflow-y:auto;padding:70px 14px 24px;touch-action:pan-y}
 #scash{position:fixed;top:10px;left:16px;margin:0;font-size:34px;color:#7dff8e}
 #goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;max-width:900px;margin:auto}
@@ -126,6 +126,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
  <div id="room" class="out" hidden></div>
  <button id="slap" aria-label="Slap"><svg viewBox="0 0 50 50"><path d="M14 27V12a3 3 0 016 0v10V7a3 3 0 016 0v15V9a3 3 0 016 0v14V14a3 3 0 016 0v18c0 9-5 14-13 14-7 0-10-3-13-9l-6-10c-2-4 3-6 5-3z" fill="#ffcf9e" stroke="#1d1230" stroke-width="2.5" stroke-linejoin="round"/></svg></button>
  <button id="shopB" class="ic" aria-label="Shop"><svg viewBox="0 0 28 28"><path d="M4 9h20l-2 16H6z" fill="#ffd21f" stroke="#1d1230" stroke-width="2" stroke-linejoin="round"/><path d="M9 12V8a5 5 0 0110 0v4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><i id="dot" hidden></i></button>
+ <button id="leave" class="ic" aria-label="Leave the game"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4H5v20h8"/><path d="M11 14h13M19 8.500l5.500 5.500-5.500 5.500" stroke="#ff6b7b"/></svg></button>
  <button id="gemB" aria-label="Gems"></button>
  <div id="more" hidden data-same><div id="moi" role="dialog" aria-modal="true"><div id="moh"><div id="gn2"></div><button id="mx_" aria-label="Close">X</button></div><div id="mtab"><button></button><button></button><button></button></div><div id="mbox"></div></div></div>
  <div id="ask" role="alertdialog" aria-labelledby="askT" aria-describedby="askP" hidden><section><h2 id="askT"></h2><p id="askP"></p><div><button id="askN"></button><button id="askY"></button></div></section></div>
@@ -147,8 +148,8 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), pick=a=>a[R()*a.length|0], dist2
 const step=async p=>{$('load').textContent=`Loading… ${p}%`;await new Promise(r=>setTimeout(r,20))};
 
 /* ---------- words ---------- */
-const TX={en:{buy:'Buy',steal:'Steal!',sell:'Sell',full:'Base full',got:'Yours!',thief:'Thief! Slap him!',lost:'They stole it!',caught:'Caught!',run:'Run home!',all:'You got them all!',safe:'Saved!',join:'Joining…',shop:'Shop',max:'MAX',neu:'New!',who:'Who is playing?',pl:'Player',nw:'New game',now:'Playing now',pub:['Public','With robots'],prv:['Private','Alone or with friends'],mk:'New server',cd:'Or type your friend’s code',code:'Code',back:'Your brainrots are back!',wait:'Loading…',sure:'Are You Sure?',ask:['Do you want to sell this ','?'],yes:'Yes',no:'No',rar:['Common','Uncommon','Rare','Epic','Legendary','Mythic','Divine','Secret'],box:'Lucky box',evs:['','Gold rush!','Galaxy night!','Rush hour!','Lava time!','Coin rain!'],it:['Fast shoes','Bat','Long lasers','Guard robot','Money machine','Invisible cloak','Coin magnet','Crown','Lucky clover','Rebirth'],de:['Run faster','Hit harder and further','Lasers stay on longer','Zaps thieves','More coins','12 seconds, one use','Coins come by themselves','Just to show off','Rarer ones appear','Everything earns more, forever']},
-es:{buy:'Comprar',steal:'¡Robar!',sell:'Vender',full:'Base llena',got:'¡Es tuyo!',thief:'¡Ladrón! ¡Pégale!',lost:'¡Te lo han robado!',caught:'¡Te han pillado!',run:'¡Corre a tu base!',all:'¡Los tienes todos!',safe:'¡Salvado!',join:'Entrando…',shop:'Tienda',max:'MÁX',neu:'¡Nuevo!',who:'¿Quién juega?',pl:'Jugador',nw:'Partida nueva',now:'Jugando ahora',pub:['Público','Con robots'],prv:['Privado','Solo o con amigos'],mk:'Servidor nuevo',cd:'O escribe el código de tu amigo',code:'Código',back:'¡Tus brainrots han vuelto!',wait:'Cargando…',sure:'¿Estás seguro?',ask:['¿Quieres vender este ','?'],yes:'Sí',no:'No',rar:['Común','Poco común','Raro','Épico','Legendario','Mítico','Divino','Secreto'],box:'Caja sorpresa',evs:['','¡Fiebre del oro!','¡Noche galaxia!','¡Hora punta!','¡Lava!','¡Lluvia de monedas!'],it:['Zapatillas veloces','Bate','Láser largo','Robot guardián','Máquina de dinero','Capa invisible','Imán de monedas','Corona','Trébol de la suerte','Renacer'],de:['Corres más','Pegas más fuerte y lejos','El láser dura más','Dispara a los ladrones','Más monedas','12 segundos, un uso','Las monedas vienen solas','Para presumir','Salen más raros','Todo gana más, para siempre']}};
+const TX={en:{buy:'Buy',steal:'Steal!',sell:'Sell',full:'Base full',got:'Yours!',thief:'Thief! Slap him!',lost:'They stole it!',caught:'Caught!',run:'Run home!',all:'You got them all!',safe:'Saved!',join:'Joining…',shop:'Shop',max:'MAX',neu:'New!',away:'Not here',bye:'Saving…',who:'Who is playing?',pl:'Player',nw:'New game',now:'Playing now',pub:['Public','With robots'],prv:['Private','Alone or with friends'],mk:'New server',cd:'Or type your friend’s code',code:'Code',back:'Your brainrots are back!',wait:'Loading…',sure:'Are You Sure?',ask:['Do you want to sell this ','?'],yes:'Yes',no:'No',rar:['Common','Uncommon','Rare','Epic','Legendary','Mythic','Divine','Secret'],box:'Lucky box',evs:['','Gold rush!','Galaxy night!','Rush hour!','Lava time!','Coin rain!'],it:['Fast shoes','Bat','Long lasers','Guard robot','Money machine','Invisible cloak','Coin magnet','Crown','Lucky clover','Rebirth'],de:['Run faster','Hit harder and further','Lasers stay on longer','Zaps thieves','More coins','12 seconds, one use','Coins come by themselves','Just to show off','Rarer ones appear','Everything earns more, forever']},
+es:{buy:'Comprar',steal:'¡Robar!',sell:'Vender',full:'Base llena',got:'¡Es tuyo!',thief:'¡Ladrón! ¡Pégale!',lost:'¡Te lo han robado!',caught:'¡Te han pillado!',run:'¡Corre a tu base!',all:'¡Los tienes todos!',safe:'¡Salvado!',join:'Entrando…',shop:'Tienda',max:'MÁX',neu:'¡Nuevo!',away:'No está',bye:'Guardando…',who:'¿Quién juega?',pl:'Jugador',nw:'Partida nueva',now:'Jugando ahora',pub:['Público','Con robots'],prv:['Privado','Solo o con amigos'],mk:'Servidor nuevo',cd:'O escribe el código de tu amigo',code:'Código',back:'¡Tus brainrots han vuelto!',wait:'Cargando…',sure:'¿Estás seguro?',ask:['¿Quieres vender este ','?'],yes:'Sí',no:'No',rar:['Común','Poco común','Raro','Épico','Legendario','Mítico','Divino','Secreto'],box:'Caja sorpresa',evs:['','¡Fiebre del oro!','¡Noche galaxia!','¡Hora punta!','¡Lava!','¡Lluvia de monedas!'],it:['Zapatillas veloces','Bate','Láser largo','Robot guardián','Máquina de dinero','Capa invisible','Imán de monedas','Corona','Trébol de la suerte','Renacer'],de:['Corres más','Pegas más fuerte y lejos','El láser dura más','Dispara a los ladrones','Más monedas','12 segundos, un uso','Las monedas vienen solas','Para presumir','Salen más raros','Todo gana más, para siempre']}};
 let T=TX.en;
 
 /* ---------- renderer ---------- */
@@ -584,7 +585,8 @@ function fx(k,s,o,x,z,ty){if(!playing||!agents[s])return;const my=s==seat,us=o==
  if(k=='zap'){const g=bases[s].guard.position,A=V(g.x,1.3,g.z),D=V(x,1,z);zap.position.copy(A).lerp(D,.5);zap.scale.y=A.distanceTo(D);zap.quaternion.setFromUnitVectors(V(0,1,0),D.sub(A).normalize());zapT=.22;if(near||my)tone(1400,.25,'sawtooth',.16,120)}
  if(my||us)setTimeout(()=>save(),300)}
 function buy(a,e){const b=bases[a.id],i=free(b);if(i<0||e.state!='carpet'||!pay(a,e))return false;a.cash-=val(e);b.slots[i]=e;e.owner=b;e.slot=i;e.state='walk';e.gate=0;ev('buy',a.id,-1,e.p,e.ty);return true}
-function grab(a,e){if(e.state!='slot'||a.carry||e.owner.id==a.id||(a.human&&free(bases[a.id])<0))return;e.state='carried';e.by=a;a.carry=e;ev('grab',a.id,e.owner.id,e.p,e.ty)}
+const isAway=a=>a.human&&(gone[a.id]>.4||a.idle>45);
+function grab(a,e){if(e.state!='slot'||isAway(agents[e.owner.id])||a.carry||e.owner.id==a.id||(a.human&&free(bases[a.id])<0))return;e.state='carried';e.by=a;a.carry=e;ev('grab',a.id,e.owner.id,e.p,e.ty)}
 function sell(a,e){if(e.state!='slot'||e.owner.id!=a.id)return;a.cash+=Math.floor(val(e)/2)+e.stash;ev('sell',a.id,-1,e.p,e.ty);kill(e)}
 function fly(e){e.state='fly';e.from=e.p.clone();e.ft=0;e.by=null}
 function drop(a){const e=a.carry;if(!e)return;a.carry=null;ev('saved',a.id,e.owner.id,a.p);fly(e)}
@@ -599,7 +601,7 @@ function cmd(k,e){if(!playing||!seated)return;if(host())exec(me,k,e);else{queue.
 function doSlap(){if(!playing||me.stun>0||me.carry||me.slapT>0)return;me.slapT=.35;sfx.whoosh();cmd('h')}
 let dashT=0,dashC=0;function dash(){if(!playing||!seated||me.stun>0||dashC>0)return;dashT=.26;dashC=2;sfx.whoosh();burst({x:me.p.x,y:-.7,z:me.p.z},12,[0xffffff,0xdfe8f0])}
 function findAct(){if(!seated||me.carry||me.stun>0)return null;let b=null,bd=2.9;for(const e of ents){if(e.state!='carpet'&&e.state!='slot')continue;const d=dist2(e.p,me.p)-(e.state=='carpet'?.9:0);if(d<bd){bd=d;b=e}}if(!b)return stalls.some(p=>dist2(p,me.p)<3.4)?{e:null,k:'shop'}:null;
- if(b.state=='carpet')return{e:b,k:free(home)<0?'full':pay(me,b)?'buy':'no'};if(b.owner==home)return bd<2.1?{e:b,k:'sell'}:null;return{e:b,k:free(home)<0?'full':'steal'}}
+ if(b.state=='carpet')return{e:b,k:free(home)<0?'full':pay(me,b)?'buy':'no'};if(b.owner==home)return bd<2.1?{e:b,k:'sell'}:null;return{e:b,k:isAway(agents[b.owner.id])?'away':free(home)<0?'full':'steal'}}
 /* mythic and better: ask before selling */
 let selling=null;const canSell=e=>e.state=='slot'&&e.owner==home&&seated&&ents.includes(e);
 function askSell(e){selling=e;const t=TYPES[e.ty],b=document.createElement('span'),v=document.createElement('b');b.textContent=T.rar[t.tier];b.style.color=TCOL[t.tier];v.textContent=money(val(e)/2);$('askT').textContent=T.sure;$('askP').replaceChildren(T.ask[0],b,T.ask[1]);$('askN').textContent=T.no;$('askY').replaceChildren(T.yes,v);$('ask').hidden=false;$('askN').focus({preventScroll:true})}
@@ -637,7 +639,7 @@ const income=b=>b.slots.reduce((t,e)=>t+(e?inc(e):0),0), at=b=>b.slots.filter(e=
 function think(a,b){a.t=.8+R()*1.4;
  const up=[4,0,2,3,1].find(i=>{const p=COST[i][a.up[i]];return p!==undefined&&a.cash>p*2.5});if(up!==undefined&&R()<.5)upgrade(a,up);
  /* rob: the richest base that is open or about to open; people first */
- if(time>40&&a.rob<=0){let best=null,bs=0;for(const q of bases){const own=agents[q.id],n=at(q);if(q==b||n.length<2||q.lock>18)continue;if(agents.filter(x=>x!=a&&!x.human&&(x.state=='steal'||x.carry)&&x.vic==q).length>=(own.human?2:1))continue;if(own.human&&(q.calm>0||!playing||own.idle>20))continue;const v=Math.log10(10+income(q))*(own.human&&R()<.8?6:1)*(.6+R()*.8);if(v>bs){bs=v;best=q}}
+ if(time>40&&a.rob<=0){let best=null,bs=0;for(const q of bases){const own=agents[q.id],n=at(q);if(q==b||n.length<2||q.lock>18)continue;if(agents.filter(x=>x!=a&&!x.human&&(x.state=='steal'||x.carry)&&x.vic==q).length>=(own.human?2:1))continue;if(own.human&&(q.calm>0||!playing||own.idle>20||gone[q.id]>.4))continue;const v=Math.log10(10+income(q))*(own.human&&R()<.8?6:1)*(.6+R()*.8);if(v>bs){bs=v;best=q}}
   if(best){a.vic=best;a.state='steal';a.e=null;a.t=26;a.rob=14+R()*12;return}}
  /* buy: only something that improves the base; when full, swap the worst one for it */
  /* robots stay at most one rarity ahead of the best person, so there is always something to chase */
@@ -716,19 +718,23 @@ function lead(self){role='host';hAt=Date.now();to=null;wait=lost=0;queue=[];
  if(!seated){const i=Math.max(0,[seat,...SEATS].find(i=>!pe[i]||pe[i]==self)??0);pe=SEATS.map(()=>null);agents.forEach((a,k)=>{if(k!=i&&a.human)bot(k)});seatFor(i,self,mine);seated=true;setSeat(i)}
  pe[seat]=self;agents.forEach((a,i)=>{a.net=a.human&&i!=seat;if(!a.human)a.state='idle'})}
 function follow(h){save();role='client';to=h;seated=false;fresh=true;lastB=null;evSeen=0;wait=lost=0;queue=[]}
-function net(dt){if(!room||!playing||(netT-=dt)>0)return;netT=.08;const D=.08,now=Date.now(),all=room.peers(),self=all.find(p=>p.sameTab)?.peer;if(!self)return;
+let left=false;
+function sayBye(){if(room&&playing)room.presence({bye:1,w:null,to:null,p:null,q:null}).catch(()=>{})}
+async function leave(){if(!playing||left)return;save();left=true;sfx.whoosh();msg(T.bye,'#fff',9);sayBye();const end=Date.now()+3000;while(cloud.busy&&Date.now()<end)await new Promise(q=>setTimeout(q,60));await Promise.race([push().catch(()=>{}),new Promise(q=>setTimeout(q,3000))]);await new Promise(q=>setTimeout(q,250));try{speechSynthesis.cancel()}catch{}location.reload()}
+$('leave').onclick=leave;addEventListener('pagehide',()=>{if(playing&&!left){save();sayBye()}});
+function net(dt){if(!room||!playing||left||(netT-=dt)>0)return;netT=.08;const D=.08,now=Date.now(),all=room.peers(),self=all.find(p=>p.sameTab)?.peer;if(!self)return;
  const P=all.filter(p=>!p.sameTab&&p.kind=='viewer'&&p.presence.v===srv),ok=p=>now-p.updatedAt<3500,hosts=P.filter(p=>p.presence.w&&Array.isArray(p.presence.w.pe)&&ok(p)),
  hum=h=>1+P.filter(p=>p.presence.to==h&&ok(p)).length;
  if(host()){if(!hAt)hAt=now;pe[seat]=self;const n=hum(self);
   /* two worlds open at once: the smaller or newer one joins the other, if everybody fits */
   const best=hosts.map(p=>({p:p.peer,n:hum(p.peer),h:num(p.presence.w.h)})).filter(q=>q.n+n<=SEATS.length&&(q.n>n||(q.n==n&&(q.h<hAt||(q.h==hAt&&q.p<self))))).sort((a,b)=>b.n-a.n||a.h-b.h)[0];
   if(best){follow(best.p)}
-  else{for(const p of P)if(p.presence.to==self&&ok(p)&&!pe.includes(p.peer)){const i=SEATS.find(i=>i!=seat&&!pe[i]);if(i!==undefined&&Array.isArray(p.presence.sv?.s))seatFor(i,p.peer,p.presence.sv)}
+  else{for(const p of P)if(p.presence.to==self&&ok(p)&&!p.presence.bye&&!pe.includes(p.peer)){const i=SEATS.find(i=>i!=seat&&!pe[i]);if(i!==undefined&&Array.isArray(p.presence.sv?.s))seatFor(i,p.peer,p.presence.sv)}
    pe.forEach((id,i)=>{if(!id||i==seat)return;const p=P.find(p=>p.peer==id),a=agents[i],q=p?.presence;gone[i]=p&&ok(p)&&q.to==self?0:gone[i]+D;
-    if(gone[i]>(p&&q.to==self?40:q?.to?.5:4)){pe[i]=null;bot(i);return}if(!p)return;
+    if(gone[i]>(q?.bye||q?.to&&q.to!=self?.1:p&&q.to==self?6:4)){pe[i]=null;bot(i);return}if(!p)return;
     const c=q.p;if(Array.isArray(c)&&c[3]===i){a.tx=clamp(num(c[0]),-46,46);a.tz=clamp(num(c[1]),-21,21);a.tf=num(c[2]);a.fc=clamp(num(q.fc)|0,0,NB);a.lk=String(q.lk||'').slice(0,9)}
     if(Array.isArray(q.q)&&c?.[3]===i)for(const k of q.q.slice(0,12))if(k[0]>ack[i]){ack[i]=k[0];exec(a,k[1],k[1]=='u'||k[1]=='m'||k[1]=='x'?{id:k[2]}:ents.find(e=>e.id===k[2]))}})
-   room.presence({k:prof,v:srv,w:pack(),to:null,p:null,q:null,sv:null}).catch(()=>{});return}}
+   room.presence({k:prof,v:srv,w:pack(),to:null,p:null,q:null,sv:null,bye:null}).catch(()=>{});return}}
  const H=P.find(p=>p.peer==to);
  if(H&&ok(H)&&H.presence.w){lost=0;try{unpack(H.presence.w)}catch{}
   const i=pe.indexOf(self);if(i<0)seated=false;else if(!seated||i!=seat){seated=true;queue=[];setSeat(i)}
@@ -736,7 +742,7 @@ function net(dt){if(!room||!playing||(netT-=dt)>0)return;netT=.08;const D=.08,no
  else{const h=H?.presence.to&&H.presence.to!=self?H.presence.to:hosts.find(p=>p.presence.w.pe.includes(self))?.peer;
   if(h){const keep=!!hosts.find(p=>p.peer==h&&p.presence.w.pe.includes(self));if(keep&&seated){to=h;lastB=null;lost=0}else follow(h)}
   else{lost+=D;const c=P.filter(p=>p.presence.to==to&&ok(p)).map(p=>p.peer);if((lost>.4&&c.every(q=>self<q))||lost>5)lead(self)}}
- if(!host())room.presence({k:prof,v:srv,w:null,to,p:[r2(me.p.x),r2(me.p.z),r2(me.face),seated?seat:-1,++tick],q:queue,sv:mine,fc:me.fc||0,lk:me.lk||''}).catch(()=>{})}
+ if(!host())room.presence({k:prof,v:srv,w:null,to,p:[r2(me.p.x),r2(me.p.z),r2(me.face),seated?seat:-1,++tick],q:queue,sv:mine,fc:me.fc||0,lk:me.lk||'',bye:null}).catch(()=>{})}
 $('who').innerHTML=BC.map(c=>`<svg viewBox="0 0 26 30"><path d="M2 28c0-9 4-12 11-12s11 3 11 12z" fill="#${c.toString(16).padStart(6,'0')}" stroke="#1d1230" stroke-width="2.5"/><circle cx="13" cy="9" r="6.5" fill="#ffd9b0" stroke="#1d1230" stroke-width="2.5"/></svg>`).join('');
 
 /* ---------- more: sky that changes, gems, missions, looks and the mixing machine ---------- */
@@ -843,12 +849,12 @@ function update(dt){time+=dt;net(dt);
  const f=playing?me.p:look3;sun.target.position.set(Math.round(f.x),0,Math.round(f.z));sun.position.copy(sun.target.position).addScaledVector(sunDir,55);
  if(msgT>0&&(msgT-=dt)<=0)$('msg').classList.remove('on');
  if(playing&&(hudT-=dt)<0){hudT=.1;$('mv').textContent=money(me.cash);[...$('who').children].forEach((c,i)=>c.setAttribute('class',(agents[i].human?'on':'')+(i==seat?' me':'')));if(seated)for(const e of home.slots)if(e&&(e.state=='slot'||e.state=='walk'))found(e.ty);goods();const ps=home.slots.reduce((s,e)=>s+(e?inc(e):0),0)*mulOf(me);$('ps').textContent=ps?'+'+money(ps)+'/s':'';giveCroc();giveOwed();if(selling&&!canSell(selling))closeAsk(false);const l=home.lock;$('dash').classList.toggle('wait',dashC>0);$('evt').hidden=!wev.k;if(wev.k){$('evt').textContent=T.evs[wev.k]+' '+Math.max(0,Math.ceil(wev.t));$('evt').style.background=ECOL[wev.k]}$('lockT').hidden=l<=0;$('lt').textContent=Math.ceil(l);
-  act=findAct();const k=act?act.k:'',s=k?k+(act.e&&k!='full'?val(act.e):''):'';if(s!=lastAct){lastAct=s;const A=$('act');A.hidden=!k;if(k){A.className=k=='full'?'no':k;A.replaceChildren(k=='no'?T.buy:T[k]);if(k!='full'&&k!='steal'&&k!='shop'){const b=document.createElement('b');b.textContent=money(k=='sell'?val(act.e)/2:val(act.e));A.append(b)}}}}
+  act=findAct();const k=act?act.k:'',s=k?k+(act.e&&k!='full'?val(act.e):''):'';if(s!=lastAct){lastAct=s;const A=$('act');A.hidden=!k;if(k){A.className=k=='full'||k=='away'?'no':k;A.replaceChildren(k=='no'?T.buy:T[k]);if(!['full','away','steal','shop'].includes(k)){const b=document.createElement('b');b.textContent=money(k=='sell'?val(act.e)/2:val(act.e));A.append(b)}}}}
  music()}
 window.heist={X,update,render:()=>renderer.render(scene,cam),get me(){return me},get home(){return home},agents,bases,get ents(){return ents},wev,TYPES,st,spawn,place,byTier,exec,cmd,mis,moreUI,gemsG,sky:k=>{skyF=k},cam,get playing(){return playing},yaw:v=>{yaw=v},pitch:v=>{pitch=v},look3,scene,get role(){return role},step:n=>{for(let i=0;i<n;i++)update(1/30)}};
-function frame(t){requestAnimationFrame(frame);if(window.__hold)return;const raw=(t-last)/1000;last=t;if(document.hidden)return;update(Math.min(raw,.1));if(playing&&(saveT-=raw)<0){saveT=2;save()}if(!$('book').hidden){thumbs();return}if(bookSize){bookSize=false;size()}if(!$('shop').hidden)return;renderer.render(scene,cam);
+function frame(t){requestAnimationFrame(frame);if(window.__hold)return;const raw=(t-last)/1000;last=t;if(document.hidden||left)return;update(Math.min(raw,.1));if(playing&&(saveT-=raw)<0){saveT=2;save()}if(!$('book').hidden){thumbs();return}if(bookSize){bookSize=false;size()}if(!$('shop').hidden)return;renderer.render(scene,cam);
  if(raw<.5){slow+=raw;if(++frames==60){if(slow>2&&dpr>.8){dpr=Math.max(.8,dpr*.8);size()}frames=slow=0}}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(playing&&seated)push();if(room&&playing&&host())room.presence({w:null}).catch(()=>{});ac?.suspend();hush?.pause()}else{if(host())hAt=Date.now();resume()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){save();if(playing&&seated)push();sayBye();ac?.suspend();hush?.pause()}else{if(host())hAt=Date.now();resume()}});
 
 /* ---------- collection pictures ---------- */
 await document.fonts?.load('40px "Lilita One"').catch(()=>{});
@@ -882,6 +888,8 @@ function giveOwed(){if(!meta.o.length||!host()||!seated)return;let n=0;while(met
 function rescue(){if(prof!=1||!cloud.owner||meta.g.rescue1)return;meta.g.rescue1=1;for(const q of GK)meta.g[q]=1;
  const have=home.slots.filter(Boolean).map(e=>e.ty+'/'+e.mut);for(const q of[[194,5],[155,5],[161,5],[183,4],[172,3],[197,1],[167,1],[163,1]]){const i=have.indexOf(q.join('/'));if(i>=0)have.splice(i,1);else meta.o.push(q)}
  me.cash=Math.max(num(me.cash),7034640475113);me.up=me.up.map((v,i)=>Math.max(v,[3,2,2,2,3,0,1,1,2,1][i]));save(1)}
+/* 28 December: the galaxy Lupino Discotecino that was stolen from the owner, once */
+function wolf(){if(prof!=1||!cloud.owner||meta.g.wolf1)return;meta.g.wolf1=1;meta.o.push([TYPES.findIndex(t=>t.n=='Lupino Discotecino'),5]);save(1)}
 /* several people can share one Claude account: each picks their own player, with their own base, money and book */
 function useProfile(n){prof=n;KEY=keyOf(n);cloud.done=false;cloud.last='';adopt({});try{adopt(JSON.parse(localStorage[KEY]))}catch{}if(n==1)try{for(const q of GK)if(localStorage[q])meta.g[q]=1}catch{}
  clearBase(bases[0]);fill(bases[0],mine.s);me.cash=mine.m;me.up=cleanUp(mine.u)}
@@ -890,7 +898,7 @@ function choosePlayer(){return new Promise(done=>{const w=$('peopleW'),box=w.que
   const b=document.createElement('button'),sm=document.createElement('small'),num=d&&d.f?Object.keys(d.f).length:0;b.id='player'+n;b.innerHTML=$('who').children[n-1].outerHTML;b.append(T.pl+' '+n,sm);sm.textContent=d&&(num||d.s?.some(Boolean))?money(+d.m||0)+'  '+num+'/'+NB:T.nw;if(live.has(n)){const e=document.createElement('em');e.textContent=T.now;b.append(e)}
   b.onclick=()=>{w.hidden=true;done(n)};return b}));w.hidden=false})}
 async function enter(l){if(enter.on)return;enter.on=true;T=TX[l];audio();$('langs').hidden=true;$('load').hidden=false;$('load').textContent=T.wait;
- await Promise.race([cloud.ready,new Promise(q=>setTimeout(q,9000))]);$('load').hidden=true;useProfile(await choosePlayer());merge();rescue();giveOwed();
+ await Promise.race([cloud.ready,new Promise(q=>setTimeout(q,9000))]);$('load').hidden=true;useProfile(await choosePlayer());merge();rescue();wolf();giveOwed();
  for(const[id,w]of[['pub',T.pub],['prv',T.prv]]){$(id).querySelector('span').textContent=w[0];$(id).querySelector('small').textContent=w[1]}$('mode').hidden=false;
  const go=v=>{srv=v;$('mode').hidden=$('pinW').hidden=true;if(!robots()){agents.forEach((a,i)=>{if(!a.human)bot(i)});$('room').textContent=T.code+' '+room.code;$('room').hidden=false}begin(l)};
  $('pub').onclick=()=>go('pub');$('prv').onclick=async()=>{const f=await window.claude.use('room').catch(()=>null);if(!f)return;room=f;return go('p0000');$('mode').hidden=true;$('pinW').hidden=false;$('mk').textContent=T.mk;$('pin').querySelector('p').textContent=T.cd;let n='';const show=()=>$('pinO').textContent=n.padEnd(4,'·');show();
