@@ -60,7 +60,7 @@ You are the cat. Now in real 3D: wreck a house, a city, Japan and Mars!¦Eres el
 Escape from giant Mom! 3 ways out, a noisy cat and 12 golden cookies.¦¡Escapa de mamá gigante! 3 salidas, una gata ruidosa y 12 galletas de oro.
 You are a poo on a crazy 3D water slide. 10 worlds, 2 bosses and a wardrobe!¦Eres una caca en un tobogán 3D muy loco. ¡10 mundos, 2 jefes y un armario!
 Buy funny creatures, lock your base and steal from the others!¦¡Compra criaturas locas, cierra tu base y róbales a los demás!
-Ride your snowboard, jump, do flips and run from the avalanche!¦¡Baja en tu tabla, salta, haz piruetas y huye de la avalancha!
+Snowboard away from an avalanche! Slide on rails, ride ice caves and meet a yeti.¦¡Huye de una avalancha en tabla! Deslízate por barras, cruza cuevas de hielo y conoce a un yeti.
 Fly the little plane, play in the snow and sleep in your mountain house.¦Pilota la avioneta, juega en la nieve y duerme en tu casa de la montaña.
 Hide in a big house, or look for everybody else!¦¡Escóndete en una casa grande o busca a todos los demás!
 Wake up in a strange place, free your friends and escape. Scary!¦Despiertas en un sitio raro. ¡Libera a tus amigos y escapa! ¡Da miedo!
