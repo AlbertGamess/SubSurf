@@ -87,7 +87,7 @@ Charge your aura, dodge and win the duel!¦¡Carga tu aura, esquiva y gana el du
 Roll the dice and collect 27 auras! Now with a shop, potions and missions.¦¡Tira el dado y colecciona 27 auras! Ahora con tienda, pociones y misiones.
 Drag, let go, and land it standing up. Real physics!¦Arrastra, suelta y haz que caiga de pie. ¡Con física de verdad!
 Fly with whales through 6 magic skies. 8 whales, power bubbles and a giant.¦Vuela con ballenas por 6 cielos mágicos. 8 ballenas, burbujas de poder y una gigante.
-Dive deep, leap high and collect pearls!¦¡Bucea hondo, salta alto y coge perlas!
+Dive deep and leap high! 8 sea animals, turtles, boats and treasure.¦¡Bucea y salta muy alto! 8 animales del mar, tortugas, barcos y tesoros.
 Somebody turns the guests into ghosts. Find the clues and catch the right one!¦Alguien convierte a los invitados en fantasmas. ¡Encuentra las pistas y atrápalo!
 Somebody stole grandma's purse! Find the thief and throw a pie.¦¡Han robado el bolso de la abuela! Busca al ladrón y tírale una tarta.
 Prank the whole town, hide in a box and run home before Mum gets you!¦¡Haz travesuras por el pueblo, escóndete en una caja y corre antes de que llegue mamá!
