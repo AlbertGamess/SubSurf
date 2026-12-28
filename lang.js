@@ -9,7 +9,7 @@ The sea is rising! 20 people, one island, geysers, gliders and 5 skies.¦¡El ma
 Go into the dark house with your flashlight. Now in spooky 3D! A little scary.¦Entra en la casa oscura con tu linterna. ¡Ahora en 3D! Da un poco de miedo.
 Ride the Christmas train with Pip the bear and bring back the lost bell chimes.¦Sube al tren de Navidad con el osito Pip y recupera las campanitas perdidas.
 Get the right toys and bring them to every house before midnight!¦¡Consigue los juguetes y llévalos a cada casa antes de medianoche!
-Buy the gifts, fly the sleigh and find the right chimneys.¦Compra los regalos, vuela en el trineo y busca las chimeneas buenas.
+Buy the gifts, fly the sleigh and find the right chimneys. New: lost elves, stars in the sky, snowstorms, fog and Santa's closet.¦Compra los regalos, vuela en el trineo y busca las chimeneas. Nuevo: elfos perdidos, estrellas, tormentas de nieve, niebla y el armario de Papá Noel.
 Ski down, jump and collect presents, alone or with a friend!¦¡Baja esquiando, salta y recoge regalos, solo o con un amigo!
 Do what Susi says, but only when she says: Susi says!¦¡Haz lo que Susi dice, pero solo si dice: Susi dice!
 Swim, ride and run! Be one of the first three.¦¡Nada, pedalea y corre! Llega entre los tres primeros.
