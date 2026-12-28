@@ -70,7 +70,7 @@ Jet ski races with giant waves, 6 seas, a kraken and a dragon jet ski.¦Carreras
 A snowy trip to Hawaii! Fly a helicopter, fish in the ice, save baby penguins and meet the yeti.¦¡Un viaje a Hawái con nieve! Vuela en helicóptero, pesca en el hielo, salva pingüinitos y conoce al yeti.
 Ride giant waves, fly through a sea serpent and race past icebergs and a volcano.¦Surfea olas gigantes, pasa por dentro de una serpiente marina y corre entre icebergs y un volcán.
 Pirate ship battles with a kraken, a sea serpent, whirlpools and 6 ships.¦Batallas de barcos pirata con un kraken, una serpiente marina, remolinos y 6 barcos.
-Climb the pyramid, find the gems and escape, alone or with friends.¦Sube a la pirámide, busca las gemas y escapa, solo o con amigos.
+Find 3 gems and escape! Now you can ride a giant bird, find golden cats, and play by day, by night or in a storm. 1 to 4 players.¦¡Busca 3 gemas y escapa! Ahora puedes montar un pájaro gigante, buscar gatos dorados y jugar de día, de noche o con tormenta. De 1 a 4 jugadores.
 Cut wood, build a house and survive the night, alone or with a friend.¦Corta madera, construye una casa y sobrevive a la noche, solo o con un amigo.
 Clone into 24 funny things and hide from 4 monsters in a big city.¦Clónate en 24 cosas divertidas y escóndete de 4 monstruos en una gran ciudad.
 Find 5 keys in the dark! Now with 4 places, blue moths to catch, 7 lamps and jars of fireflies. For 1 to 4 players.¦¡Busca 5 llaves a oscuras! Ahora con 4 sitios, polillas azules, 7 lámparas y tarros de luciérnagas. De 1 a 4 jugadores.
