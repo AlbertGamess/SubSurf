@@ -52,7 +52,8 @@ const AU=(()=>{
     try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
     const A=window.AudioContext||window.webkitAudioContext;if(!A)return;c=new A();
     const cp=c.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=5;out=c.createGain();out.gain.value=on?vol:0;out.connect(cp).connect(c.destination);
-    mus=c.createGain();mus.gain.value=.5;mus.connect(out);sfxG=c.createGain();sfxG.gain.value=.75;sfxG.connect(out);
+    const ir=c.createBuffer(2,c.sampleRate*1.6,c.sampleRate);for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3.2}const rv=c.createConvolver(),rg=c.createGain();rv.buffer=ir;rg.gain.value=.2;rv.connect(rg).connect(out);// a big room around everything
+    mus=c.createGain();mus.gain.value=.5;mus.connect(out);sfxG=c.createGain();sfxG.gain.value=.75;sfxG.connect(out);mus.connect(rv);sfxG.connect(rv);
     nb=c.createBuffer(1,c.sampleRate,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     // A silent looping clip keeps older iPhones playing sound with the ring switch off.
     try{const n=2000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>[...s].forEach((x,i)=>b[o+i]=x.charCodeAt(0));w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);el=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));el.loop=true}catch(e){}
@@ -65,6 +66,10 @@ const AU=(()=>{
     star(k=0){const t=N(),n=79+[0,2,4,7,9,12,14,16][Math.min(7,k)];osc('sine',f(n),t,.12,.16,sfxG);osc('sine',f(n+7),t+.05,.16,.12,sfxG)},
     ring(k=0){const t=N();[0,4,7,12].forEach((n,i)=>osc('triangle',f(67+n+Math.min(k,6)*2),t+i*.045,.2,.2,sfxG))},
     power(){const t=N();for(let i=0;i<8;i++)osc('square',f(55+i*4),t+i*.045,.11,.1,sfxG)},
+    roll(){noise(N(),.4,.34,700,'bandpass',sfxG,3200);osc('sine',240,N(),.3,.1,sfxG,720)},
+    ping(big){const t=N();osc('sine',1760,t,.35,.2,sfxG);osc('triangle',2640,t,.22,.12,sfxG);if(big){osc('sine',880,t,.5,.25,sfxG);noise(t,.2,.3,3000,'bandpass',sfxG,600)}},
+    zap(){const t=N();noise(t,.11,.16,3800,'bandpass',sfxG,900,3);osc('sawtooth',900+Math.random()*500,t,.07,.05,sfxG,180)},
+    rocket(){noise(N(),.32,.2,500,'bandpass',sfxG,1500);osc('sine',170,N(),.16,.2,sfxG,60)},
     hurt(){noise(N(),.3,.6,700,'lowpass',sfxG,120);osc('sawtooth',260,N(),.35,.3,sfxG,60)},
     warn(){const t=N();for(let i=0;i<3;i++)osc('sawtooth',300,t+i*.42,.36,.16,sfxG,610)},
     throw(){noise(N(),.3,.2,500,'bandpass',sfxG,2600)},

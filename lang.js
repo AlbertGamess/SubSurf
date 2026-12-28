@@ -39,7 +39,7 @@ Fight ninjas, dragons and the Oni King in 3D. New: 5 places, a shop and a dash!�
 Wake up as somebody else every day! Now a 3D town with 14 lives, bikes and pets.¦¡Cada día eres otra persona! Ahora con un pueblo en 3D, 14 vidas, bicis y mascotas.
 Hatch eight dragons, breathe fire and beat five giant bosses.¦Consigue ocho dragones, echa fuego y vence a cinco jefes gigantes.
 Roll down four mountains, swallow everything and eat the moon!¦Rueda por cuatro montañas, trágatelo todo ¡y cómete la Luna!
-49 games in one! Fly through all of them and beat the giant bosses.¦¡49 juegos en uno! Vuela por todos y vence a los jefes gigantes.
+49 games in one! Now it looks much more real. Fly, roll, beat the giant bosses, and buy 8 costumes.¦¡49 juegos en uno! Ahora se ve mucho más real. Vuela, gira, gana a los jefes gigantes y compra 8 trajes.
 The cat plays, you repeat! Learn 20 famous songs.¦¡El gato toca y tú repites! Aprende 20 canciones famosas.
 Call cats, robots, ghosts and pirates in 3D. Everybody is weird!¦¡Llama a gatos, robots, fantasmas y piratas en 3D! ¡Todos son raros!
 They woke him up with Christmas. Chew the lights and dodge the hugs!¦Le han despertado con la Navidad. ¡Muerde las luces y esquiva los abrazos!
