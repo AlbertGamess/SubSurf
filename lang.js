@@ -65,7 +65,7 @@ Fly to the Alps! Meet a dragon, ski, light fireworks and do barrel rolls. 7 plan
 Hide in a real-looking house or look for everybody. With a ghost, a toy mouse and funny hats.¦Escóndete en una casa muy real o busca a todos. Con un fantasma, un ratón de juguete y gorros divertidos.
 Escape the warehouse! 6 nights, security cameras, a radar watch, night goggles and cans to throw. Scary!¦¡Escapa del almacén! 6 noches, cámaras de seguridad, reloj con radar, gafas de noche y latas para lanzar. ¡Da miedo!
 Find three keys by candlelight. A furry monster keeps you safe from ghosts! 4 nights and 9 monster outfits.¦Busca tres llaves con una vela. ¡Un monstruo peludo te protege de los fantasmas! 4 noches y 9 trajes de monstruo.
-Race by the sea, alone or with friends on other devices.¦Haz carreras junto al mar, solo o con amigos en otros aparatos.
+Fast cars by the sea! 2 tracks, sunset, night and storm, a cup, time trials, and a garage for your car. Race alone or with friends.¦¡Coches rápidos junto al mar! 2 circuitos, atardecer, noche y tormenta, una copa, contrarreloj y un garaje para tu coche. Solo o con amigos.
 Jet ski races with giant waves, 6 seas, a kraken and a dragon jet ski.¦Carreras de motos de agua con olas gigantes, 6 mares, un kraken y una moto dragón.
 A snowy trip to Hawaii! Fly a helicopter, fish in the ice, save baby penguins and meet the yeti.¦¡Un viaje a Hawái con nieve! Vuela en helicóptero, pesca en el hielo, salva pingüinitos y conoce al yeti.
 Ride giant waves, fly through a sea serpent and race past icebergs and a volcano.¦Surfea olas gigantes, pasa por dentro de una serpiente marina y corre entre icebergs y un volcán.
