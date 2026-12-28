@@ -1,4 +1,48 @@
-LANG('en',String.raw`Mom's house¦La casa de mamá
+LANG('en',String.raw`Mom's clothes¦Ropa de mamá
+Find golden cookies in the house to get funny clothes for Mom.¦Busca galletas de oro en la casa para conseguir ropa graciosa para mamá.
+Santa¦Navidad
+Chicken¦Gallina
+Robot¦Robot
+Queen¦Reina
+Gold¦Oro
+§ cookies¦§ galletas
+Golden cookies: § of §¦Galletas de oro: § de §
+Ways out found: § of 3. Golden cookies: § of §¦Salidas encontradas: § de 3. Galletas de oro: § de §
+Ways out found: § of 3¦Salidas encontradas: § de 3
+Golden cookie § of §¦Galleta de oro § de §
+Golden cookie § of §. New clothes for Mom!¦Galleta de oro § de §. ¡Ropa nueva para mamá!
+Take the golden cookie¦Coger la galleta de oro
+Give milk to the cat¦Dar leche a la gata
+Turn off the robot vacuum¦Apagar el robot aspirador
+The window is too high. Sheets: § of 3¦La ventana está muy alta. Sábanas: § de 3
+Climb out of the window with the sheets¦Salir por la ventana con las sábanas
+The car needs its key¦El coche necesita su llave
+The car needs gasoline¦El coche necesita gasolina
+The garage door has no power¦La puerta del garaje no tiene luz
+Drive away in the car¦Escapar en el coche
+The cat wants milk. Her meow is loud!¦La gata quiere leche. ¡Maúlla muy fuerte!
+The robot vacuum bumped into you! Beep!¦¡El robot aspirador chocó contigo! ¡Pip!
+Squeak! You stepped on a rubber duck.¦¡Cuic! Has pisado un patito de goma.
+The cat drinks the milk and falls asleep. No more meows!¦La gata bebe la leche y se duerme. ¡Ya no maúlla!
+The robot vacuum sleeps for a while.¦El robot aspirador duerme un rato.
+It is too high to jump. Find 3 bed sheets to make a rope.¦Está muy alta para saltar. Busca 3 sábanas para hacer una cuerda.
+The car is locked. Find the car key.¦El coche está cerrado. Busca su llave.
+The car has no gasoline. Find a can.¦El coche no tiene gasolina. Busca una lata.
+The garage door needs power. Fix the fuse box.¦La puerta del garaje necesita luz. Arregla la caja de fusibles.
+You ran out of the front door.¦Saliste corriendo por la puerta de la calle.
+You climbed down the bed sheets like a hero.¦Bajaste por las sábanas como un héroe.
+You drove away in Mom's own car!¦¡Te fuiste en el coche de mamá!
+Or the playroom window: § of 3 sheets¦O la ventana del cuarto de juegos: § de 3 sábanas
+Or the car: § of 2 things¦O el coche: § de 2 cosas
+Bed sheet x§¦Sábana x§
+Car key¦Llave del coche
+Gasoline¦Gasolina
+Milk¦Leche
+A bed sheet. With 3 you can climb out of the playroom window.¦Una sábana. Con 3 puedes salir por la ventana del cuarto de juegos.
+The car key! The car is in the garage.¦¡La llave del coche! El coche está en el garaje.
+A can of gasoline for the car.¦Una lata de gasolina para el coche.
+Milk! The cat will love it.¦¡Leche! A la gata le encantará.
+Mom's house¦La casa de mamá
 Lives¦Vidas
 Pause¦Pausa
 Run¦Correr
