@@ -66,7 +66,7 @@ Hide in a real-looking house or look for everybody. With a ghost, a toy mouse an
 Wake up in a strange place, free your friends and escape. Scary!¦Despiertas en un sitio raro. ¡Libera a tus amigos y escapa! ¡Da miedo!
 Look for keys in a dark house with candles. A little scary!¦Busca llaves en una casa oscura con velas. ¡Da un poco de miedo!
 Race by the sea, alone or with friends on other devices.¦Haz carreras junto al mar, solo o con amigos en otros aparatos.
-Race jet skis over big waves and unlock new ones.¦Haz carreras de motos de agua sobre olas grandes y consigue motos nuevas.
+Jet ski races with giant waves, 6 seas, a kraken and a dragon jet ski.¦Carreras de motos de agua con olas gigantes, 6 mares, un kraken y una moto dragón.
 Pack the bags, fly to Hawaii and have fun on the beach!¦¡Haz las maletas, vuela a Hawái y diviértete en la playa!
 Ride giant waves, fly through a sea serpent and race past icebergs and a volcano.¦Surfea olas gigantes, pasa por dentro de una serpiente marina y corre entre icebergs y un volcán.
 Sail your pirate ship, fire the cannons and fight the kraken!¦¡Navega en tu barco pirata, dispara los cañones y lucha contra el kraken!
