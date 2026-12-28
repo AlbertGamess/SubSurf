@@ -46,7 +46,7 @@ They woke him up with Christmas. Chew the lights and dodge the hugs!¦Le han des
 Shoot your plunger and run from the giant poop toy, alone or with a friend. Now 18 floors, little poops and a shop! Scary.¦Dispara tu desatascador y huye del juguete caca gigante, solo o con un amigo. ¡Ahora 18 pisos, caquitas y tienda! Da miedo.
 Search a dark house for five nights, alone or with a friend. Very scary!¦Busca en una casa a oscuras durante cinco noches, solo o con un amigo. ¡Da mucho miedo!
 Tidy up before Mum opens the door! With a mess monster, a robot vacuum and 8 outfits.¦¡Ordena antes de que mamá abra la puerta! Con un monstruo del desorden, un robot aspirador y 8 trajes.
-Find the keys and hide from him in a dark old house. Scary!¦Busca las llaves y escóndete de él en una casa vieja y oscura. ¡Da miedo!
+Find the keys and hide! Now with 4 places and 4 monsters: house, hospital, school and mine. Very scary!¦¡Busca las llaves y escóndete! Ahora con 4 sitios y 4 monstruos: casa, hospital, colegio y mina. ¡Da mucho miedo!
 You are a little fox. Find the glowing seeds and wake six giant trees!¦Eres un pequeño zorro. ¡Busca las semillas que brillan y despierta seis árboles gigantes!
 Play 20 famous songs in front of a dancing crowd!¦¡Toca 20 canciones famosas delante de un público que baila!
 All games¦Todos los juegos
