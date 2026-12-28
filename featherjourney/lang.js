@@ -168,4 +168,20 @@ Done: §¦Hecho: §
 Missed: §¦Fallado: §
 Done:¦Hecho:
 Missed:¦Fallado:
+Hats¦Gorros
+No hat¦Sin gorro
+Cap¦Gorra
+Flower¦Flor
+Scarf¦Bufanda
+Party hat¦Gorro de fiesta
+Glasses¦Gafas
+Top hat¦Sombrero
+Pirate¦Pirata
+Wizard¦Mago
+Unicorn¦Unicornio
+Halo¦Aureola
+Crown¦Corona
+Wear¦Poner
+§ seeds¦§ semillas
+Fly through the golden rings for seeds and turbo. Red lines and red stripes mean danger: move away!¦Pasa por los anillos de oro: dan semillas y turbo. Las líneas y franjas rojas son peligro: ¡apártate!
 `);

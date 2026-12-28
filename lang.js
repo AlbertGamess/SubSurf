@@ -26,7 +26,7 @@ Hold to fly on farts, eat 6 beans and go completely crazy!¦¡Mantén pulsado pa
 Hippos, robots and dragons are ill! Poke their bums and cure them.¦¡Hipopótamos, robots y dragones están malitos! Pínchales el culete y cúralos.
 A fluffy 3D cloud that talks! Feed her, dress her, dance and catch stars.¦¡Una nube esponjosa en 3D que habla! Dale galletas, vístela, baila y coge estrellas.
 A funny 3D cloud that talks! Make it storm, dress him and grow flowers.¦¡Una nube graciosa en 3D que habla! Haz tormentas, vístelo y cultiva flores.
-You are a bird. Fly far and bring food to your baby.¦Eres un pájaro. Vuela lejos y trae comida a tu bebé.
+Fly across 10 beautiful 3D lands, bring food home and buy funny hats!¦Vuela por 10 paisajes 3D preciosos, lleva comida a casa ¡y compra gorros graciosos!
 Cook ramen for ghosts, dragons and grandmas on a rainy night.¦Cocina ramen para fantasmas, dragones y abuelas una noche de lluvia.
 It rains pizza! Run and jump with your hungry dino and catch them all.¦¡Llueven pizzas! Corre y salta con tu dino hambriento y píllalas todas.
 Drive through a 3D city by the sea and bring every package on time.¦Conduce por una ciudad 3D junto al mar y lleva cada paquete a tiempo.
