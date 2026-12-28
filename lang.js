@@ -68,7 +68,7 @@ Look for keys in a dark house with candles. A little scary!¦Busca llaves en una
 Race by the sea, alone or with friends on other devices.¦Haz carreras junto al mar, solo o con amigos en otros aparatos.
 Race jet skis over big waves and unlock new ones.¦Haz carreras de motos de agua sobre olas grandes y consigue motos nuevas.
 Pack the bags, fly to Hawaii and have fun on the beach!¦¡Haz las maletas, vuela a Hawái y diviértete en la playa!
-Jump the giant waves and get away from the sea monster!¦¡Salta las olas gigantes y escapa del monstruo marino!
+Ride giant waves, fly through a sea serpent and race past icebergs and a volcano.¦Surfea olas gigantes, pasa por dentro de una serpiente marina y corre entre icebergs y un volcán.
 Sail your pirate ship, fire the cannons and fight the kraken!¦¡Navega en tu barco pirata, dispara los cañones y lucha contra el kraken!
 Climb the pyramid, find the gems and escape, alone or with friends.¦Sube a la pirámide, busca las gemas y escapa, solo o con amigos.
 Cut wood, build a house and survive the night, alone or with a friend.¦Corta madera, construye una casa y sobrevive a la noche, solo o con un amigo.
