@@ -69,7 +69,7 @@ Race by the sea, alone or with friends on other devices.¦Haz carreras junto al 
 Jet ski races with giant waves, 6 seas, a kraken and a dragon jet ski.¦Carreras de motos de agua con olas gigantes, 6 mares, un kraken y una moto dragón.
 Pack the bags, fly to Hawaii and have fun on the beach!¦¡Haz las maletas, vuela a Hawái y diviértete en la playa!
 Ride giant waves, fly through a sea serpent and race past icebergs and a volcano.¦Surfea olas gigantes, pasa por dentro de una serpiente marina y corre entre icebergs y un volcán.
-Sail your pirate ship, fire the cannons and fight the kraken!¦¡Navega en tu barco pirata, dispara los cañones y lucha contra el kraken!
+Pirate ship battles with a kraken, a sea serpent, whirlpools and 6 ships.¦Batallas de barcos pirata con un kraken, una serpiente marina, remolinos y 6 barcos.
 Climb the pyramid, find the gems and escape, alone or with friends.¦Sube a la pirámide, busca las gemas y escapa, solo o con amigos.
 Cut wood, build a house and survive the night, alone or with a friend.¦Corta madera, construye una casa y sobrevive a la noche, solo o con un amigo.
 Clone into 24 funny things and hide from 4 monsters in a big city.¦Clónate en 24 cosas divertidas y escóndete de 4 monstruos en una gran ciudad.
