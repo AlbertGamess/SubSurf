@@ -21,7 +21,7 @@ Baby bears, lions and pigs have stinky diapers! Be quick!¦¡Bebés osos, leones
 Learn to drive and pass the test! Now with night, rain and snow, a taxi job and 8 cars.¦¡Aprende a conducir y aprueba! Ahora con noche, lluvia y nieve, trabajo de taxista y 8 coches.
 Run on the floor and the ceiling of a very crazy school!¦¡Corre por el suelo y por el techo de una escuela muy loca!
 Run in the tunnel and don't bump into your own echoes!¦¡Corre por el túnel y no choques con tus propios ecos!
-Build in the sky and beat the cloud dragon, alone or with friends.¦Construye en el cielo y vence al dragón de nubes, solo o con amigos.
+Build in the sky with a friend! 9 islands, 7 secret chests and a cloud dragon.¦¡Construye en el cielo con un amigo! 9 islas, 7 cofres secretos y un dragón de nubes.
 Hold to fly on farts, eat 6 beans and go completely crazy!¦¡Mantén pulsado para volar a pedos, come 6 alubias y vuélvete loco!
 Hippos, robots and dragons are ill! Poke their bums and cure them.¦¡Hipopótamos, robots y dragones están malitos! Pínchales el culete y cúralos.
 A fluffy 3D cloud that talks! Feed her, dress her, dance and catch stars.¦¡Una nube esponjosa en 3D que habla! Dale galletas, vístela, baila y coge estrellas.

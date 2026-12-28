@@ -107,4 +107,21 @@ Your friend has left. You can make another code.¦Tu compañero se ha ido. Podé
 Nobody has that code. Check it, and don't close the game.¦No hay nadie con ese código. Míralo bien y no cerréis el juego.
 That game is full.¦Esa partida está llena.
 Could not connect. Check your internet.¦No se ha podido conectar. Mira tu internet.
+Chests¦Cofres
+Your hats¦Tus gorros
+(find the 7 chests)¦(busca los 7 cofres)
+Pink block with dots:¦Bloque rosa con puntos:
+it makes you jump very high.¦te hace saltar muy alto.
+Roof tiles¦Tejas
+Ice¦Hielo
+Bouncy¦Salto
+No hat¦Sin gorro
+Red cap¦Gorra roja
+Witch hat¦Gorro de bruja
+Pirate hat¦Sombrero pirata
+Flower crown¦Corona de flores
+Snow hat¦Gorro de nieve
+Candy crown¦Corona de caramelo
+Crystal crown¦Corona de cristal
+Chest! +25 blocks, +3 golden ones and a new hat¦¡Cofre! +25 bloques, +3 dorados y un gorro nuevo
 `);
