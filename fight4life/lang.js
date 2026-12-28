@@ -110,4 +110,28 @@ Your punch is now a laser! Hide behind neon walls and blast your rival.¦¡Tu go
 One of you holds a ticking bomb.¦Uno tiene una bomba que hace tictac.
 Stand alone in the golden zone to charge your crown.¦Quédate tú solo en la zona dorada para cargar tu corona.
 Meteors rain from the sky — dodge the red shadows! Punch your rival into the blast zones.¦Caen meteoritos: ¡esquiva las sombras rojas! Empuja a tu rival hacia ellas.
+Your fighter¦Tu luchador
+Win rounds to unlock more fighters!¦¡Gana rondas para conseguir más luchadores!
+Ninja¦Ninja
+Cat¦Gato
+Panda¦Panda
+Frog¦Rana
+Fox¦Zorro
+Robot¦Robot
+Shark¦Tiburón
+Alien¦Alien
+Dragon¦Dragón
+King¦Rey
+COIN RUSH¦FIEBRE DEL ORO
+PUNCH BALL¦FÚTBOL A PUÑETAZOS
+Treasure island! Grab the gold coins. A big coin counts as 3. Punch your rival and they drop coins. First to 20 wins.¦¡La isla del tesoro! Coge las monedas de oro. La grande vale 3. Golpea a tu rival y soltará monedas. Gana quien llegue a 20.
+Football with fists! Push or punch the ball into the goal of your rival. Cyan shoots right, pink shoots left. First to 3 goals wins.¦¡Fútbol con puños! Empuja o golpea el balón hasta la portería de tu rival. El azul tira a la derecha y el rosa a la izquierda. Gana quien meta 3 goles.
+Treasure island! Grab the gold coins.¦¡La isla del tesoro! Coge las monedas de oro.
+Treasure island!.¦¡La isla del tesoro!
+Football with fists! Push or punch the ball into the goal of your rival.¦¡Fútbol con puños! Mete el balón en la portería de tu rival.
+GOAL!¦¡GOL!
+COINS §/20¦MONEDAS §/20
+GOALS §/3¦GOLES §/3
+Nine crazy minigames · win one, score a point¦Minijuegos locos · gana uno y suma un punto
+3D arena showdown · win a minigame, score a point¦Peleas locas en 3D · gana un minijuego y suma un punto
 `);
