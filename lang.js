@@ -73,7 +73,7 @@ Pirate ship battles with a kraken, a sea serpent, whirlpools and 6 ships.¦Batal
 Climb the pyramid, find the gems and escape, alone or with friends.¦Sube a la pirámide, busca las gemas y escapa, solo o con amigos.
 Cut wood, build a house and survive the night, alone or with a friend.¦Corta madera, construye una casa y sobrevive a la noche, solo o con un amigo.
 Clone into 24 funny things and hide from 4 monsters in a big city.¦Clónate en 24 cosas divertidas y escóndete de 4 monstruos en una gran ciudad.
-Find the keys with your lamp and hide from the moth. Scary!¦Busca las llaves con tu lámpara y escóndete de la polilla. ¡Da miedo!
+Find 5 keys in the dark! Now with 4 places, blue moths to catch, 7 lamps and jars of fireflies. For 1 to 4 players.¦¡Busca 5 llaves a oscuras! Ahora con 4 sitios, polillas azules, 7 lámparas y tarros de luciérnagas. De 1 a 4 jugadores.
 Make friends with a strange lantern, or build your own island. Now with a real story, brave nights and 20 fireflies! A little scary.¦Hazte amigo de un farolillo raro, o construye tu isla. ¡Ahora con historia, noches valientes y 20 luciérnagas! Da un poco de miedo.
 Escape from school, drive the bus, find your friends and stop a giant. A little scary!¦Escapa del cole, conduce el autobús, busca a tus amigos y para a un gigante. ¡Da un poco de miedo!
 Grab the keys, hide from the doll and get out. Now 4 houses, 20 nights and costumes! A little scary.¦Coge las llaves, escóndete de la muñeca y sal. ¡Ahora 4 casas, 20 noches y disfraces! Da un poco de miedo.
