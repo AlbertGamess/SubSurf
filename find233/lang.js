@@ -209,4 +209,87 @@ it was fake. like your confidence¦era falso. como tu confianza
 hahaha NO¦jajaja NO
 trust issues unlocked¦ya no te fías de nadie
 so close! just kidding¦¡casi! es broma
+Heat¦Calor
+Time¦Tiempo
+Fry¦Freír
+More heat¦Más calor
+Less heat¦Menos calor
+More time¦Más tiempo
+Less time¦Menos tiempo
+Inside the Pyramid¦Dentro de la Pirámide
+The Green Room¦La Sala Verde
+YOU DID IT. BYE.¦LO HAS CONSEGUIDO. ADIÓS.
+ALL OF THEM. GO OUTSIDE.¦TODOS. SAL A LA CALLE.
+checkpoint §! saved¦¡punto §! guardado
+GOT IT: §¦CONSEGUIDO: §
+a tiny cactus¦un cactus pequeñito
+a knife¦un cuchillo
+a cutting board¦una tabla de cortar
+fried goose¦ganso frito
+A WHOLE GOOSE¦UN GANSO ENTERO
+a frozen spiky goose¦un ganso congelado con pinchos
+Take tiny cactus¦Coger cactus
+Take knife¦Coger cuchillo
+Take pan¦Coger sartén
+Take it¦Cogerlo
+Take the meat¦Coger la carne
+Shake box¦Agitar caja
+Chop!¦¡Cortar!
+Hit with cactus¦Golpear con el cactus
+Place everything¦Ponerlo todo
+Place meat¦Poner la carne
+Put in the pan¦Poner en la sartén
+Put on the table¦Poner en la mesa
+Set the stove¦Encender el fuego
+it opens!!¦¡¡se abre!!
+locked¦cerrado
+painted on. LOL¦está pintado. JAJA
+it is a wall¦es una pared
+stuck. forever¦atascado. para siempre
+crunchy. empty.¦crujiente. vacía.
+a plastic toy. no.¦un juguete de plástico. no.
+something is in there...¦hay algo dentro...
+you need: §¦necesitas: §
+HOLD THE GOOSE! TAP TAP TAP¦¡SUJETA EL GANSO! TOCA TOCA TOCA
+HOLD TIGHT!¦¡SUJETA FUERTE!
+it is on the board!¦¡está en la tabla!
+PERFECT¦PERFECTO
+IT ESCAPED!!! CATCH IT¦¡¡¡SE HA ESCAPADO!!! ATRÁPALO
+got it! hold it tighter¦¡lo tienes! sujétalo más fuerte
+DING! fried goose¦¡DING! ganso frito
+GOOSED §/9¦GANSO §/9
+goosed¦te ha pillado el ganso
+GOOSED 9/9... it is LEAVING¦GANSO 9/9... se VA
+IT IS COMING DOWN! CATCH IT¦¡ESTÁ CAYENDO! ATRÁPALO
+MISSED! 3 more goosings¦¡FALLASTE! 3 veces más
+now hold the cactus and HIT IT¦ahora coge el cactus y GOLPÉALO
+you need the tiny cactus¦necesitas el cactus pequeñito
+hold the cactus first! tap it¦¡primero coge el cactus! tócalo
+so spiky. now wait 3 minutes¦cuántos pinchos. ahora espera 3 minutos
+more spikes!¦¡más pinchos!
+the bear is looking at it...¦el oso lo está mirando...
+IT FROZE!!¦¡¡SE HA CONGELADO!!
+GULP. HE LOVES IT!¦GLUP. ¡LE ENCANTA!
+TOO HOT. it exploded¦DEMASIADO CALOR. ha explotado
+charcoal. try again¦carbón. otra vez
+still raw. yuck¦todavía está crudo. puaj
+too fast. try again¦muy rápido. otra vez
+red = dead¦rojo = muerto
+LOL. red.¦JAJA. rojo.
+that one was easy too¦y ese era fácil
+ouch¦ay
+The pyramid stairs have a hole you cannot see. Near the top. Fall in.¦Las escaleras de la pirámide tienen un agujero que no se ve. Cerca de la punta. Cáete dentro.
+After the pyramid parkour, one wall is not real.¦Después del parkour de la pirámide, una pared no es de verdad.
+Go to the pyramid in the desert. Find the green room. Check the corners.¦Ve a la pirámide del desierto. Encuentra la sala verde. Mira en las esquinas.
+Go to the moon. Get goosed 9 times. Then catch what falls.¦Ve a la Luna. Deja que el ganso te pille 9 veces. Luego atrapa lo que cae.
+In the kitchen, look §.¦En la cocina, mira §.
+behind the fridge¦detrás de la nevera
+in the only cupboard that opens¦en el único armario que se abre
+inside a cereal box¦dentro de una caja de cereales
+Cook the goose on the big table. The kitchen walls know the numbers.¦Cocina el ganso en la mesa grande. Las paredes de la cocina saben los números.
+Hold the cactus. Hit the meat with it.¦Coge el cactus. Golpea la carne con él.
+Take the meat to the top of the ice dome in Brrr Mountain.¦Lleva la carne arriba de la cúpula de hielo, en la Montaña Brrr.
+It is freezing on the ice dome. Wait.¦Se está congelando en la cúpula de hielo. Espera.
+It is frozen! Take it from the ice dome.¦¡Ya está congelado! Cógelo de la cúpula de hielo.
+Put it on the table in the igloo. The bear is hungry.¦Ponlo en la mesa del iglú. El oso tiene hambre.
 `);

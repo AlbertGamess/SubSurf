@@ -104,7 +104,7 @@ void main(){vec2 p=w.xz*.16;float q=fb(p+vec2(uT*.05,uT*.03)+fb(p*1.7-uT*.04)*1.
 }`});
 class World {
   constructor(w, renderer){
-    this.w=w; this.C=CFG[w]; this.scene=new THREE.Scene(); this.solids=[]; this.tick=[]; this.haz=[]; this.keep=[[0,0,5]]; this.spots={}; this.rnd=seedR(w*31+7); this.tops=[]; this.behinds=[]; this.portals=[]; this.cps=[];
+    this.w=w; this.C=CFG[w]; this.scene=new THREE.Scene(); this.solids=[]; this.tick=[]; this.haz=[]; this.keep=[[0,0,5]]; this.spots={}; this.rnd=seedR(w*31+7); this.tops=[]; this.behinds=[]; this.portals=[]; this.cps=[]; this.acts=[]; this.lateActs=[];
     const C=this.C,S=this.scene; this.R=C.R; this.kill=C.void?-24:C.water!=null?C.water-1.25:C.lava!=null?C.lava-.15:-20;
     this.grav=C.grav||1; const u=skyMat.uniforms; [u.top,u.hor,u.gr].forEach((a,i)=>a.value.set(C.sky[i])); u.sun.value.set(...C.sun).normalize(); u.sc.value.set(C.sc); u.cl.value=C.cl; u.st.value=C.st||0;
     this.sky=new THREE.Mesh(new THREE.SphereGeometry(400,32,20),skyMat); this.sky.frustumCulled=false; this.sky.renderOrder=-10;
@@ -112,7 +112,7 @@ class World {
     S.environment=this.env.texture; if(C.fog)S.fog=new THREE.FogExp2(new THREE.Color(C.sky[1]).lerp(new THREE.Color(C.sky[0]),.18),C.fog);
     this.envI=C.env; this.sun=new THREE.DirectionalLight(C.sc,C.si); this.sdir=V3(...C.sun).normalize(); const L=this.sun; L.castShadow=true; L.shadow.mapSize.set(2048,2048); const c=L.shadow.camera; c.left=c.bottom=-34;c.right=c.top=34;c.near=1;c.far=170; L.shadow.bias=-.0004; L.shadow.normalBias=.05; S.add(L,L.target);
     S.add(new THREE.HemisphereLight(C.hc||C.sky[0],C.hc||C.sky[2],C.indoor?1.2:C.hemi||.55));
-    if(!C.indoor&&w!==6)this.terrain(); else {const m=new THREE.Mesh(new THREE.PlaneGeometry(C.R*2.2,C.R*2.2),this.gm=mat(C.g,{roughness:C.gr||.95}).clone());const uv=m.geometry.attributes.uv,q=C.R*2.2/(C.ts||4);for(let i=0;i<4;i++)uv.setXY(i,uv.getX(i)*q,uv.getY(i)*q);m.rotation.x=-Math.PI/2;m.receiveShadow=true;S.add(m)}
+    if(C.bare);else if(!C.indoor&&w!==6)this.terrain(); else {const m=new THREE.Mesh(new THREE.PlaneGeometry(C.R*2.2,C.R*2.2),this.gm=mat(C.g,{roughness:C.gr||.95}).clone());const uv=m.geometry.attributes.uv,q=C.R*2.2/(C.ts||4);for(let i=0;i<4;i++)uv.setXY(i,uv.getX(i)*q,uv.getY(i)*q);m.rotation.x=-Math.PI/2;m.receiveShadow=true;S.add(m)}
     if(C.water!=null||C.lava!=null)this.sea();
     BUILD[w](this); this.place(); if(C.grass)this.grassInit(); if(C.snow)this.flakes('#fff',900,.12,-1.6); if(w===5)this.flakes('#ff8a3a',500,.09,1.2); if(w===4)this.flakes('#8fa8d8',900,.05,-16);
   }
@@ -184,7 +184,7 @@ class World {
     const r=this.rnd,used=[],far=p=>used.every(u=>Math.hypot(u[0]-p[0],u[2]-p[2])>3.4&&true),pick=f=>{let p;for(let i=0;i<60;i++){p=f();if(p&&far(p))break}used.push(p);return p};
     const gr=(a,b)=>pick(()=>this.ground(a,b,{r:1})),deck=this.decks; this.ents=[];
     const mats=this.pm||mat('rock');let hi=0;
-    for(const d of BR){ if(d.w!==this.w)continue; const S=this.spots[d.how]; let p;
+    for(const d of BR){ if((d.loc??d.w)!==this.w)continue; const S=this.spots[d.how]; let p;
       if(S&&S.length)p=S.shift();
       else switch(d.how){
         case'behind': p=pick(()=>{const b=this.behinds[(r()*this.behinds.length)|0];if(!b)return null;for(let i=0;i<8;i++){const a=r()*6.28,x=b[0]+Math.cos(a)*b[2],z=b[1]+Math.sin(a)*b[2];if(this.ok(x,z,.8)&&!this.inSolid(x,this.H(x,z)+.2,z,.35)&&Math.hypot(x,z)>9)return[x,this.H(x,z),z]}return null})||gr(10); break;

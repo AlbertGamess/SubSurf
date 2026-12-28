@@ -52,12 +52,13 @@ h1,h2,.d{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
 #tr button{width:50px;height:50px;border-radius:15px;background:#12161ccc;display:grid;place-items:center;position:relative;overflow:hidden}#tr svg{width:27px;height:27px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;position:relative}
 #bS::before{content:"";position:absolute;inset:0;background:#ffd21f55;transform-origin:bottom;transform:scaleY(var(--cd,0))}
 #bJ{right:calc(26px + var(--sr));bottom:calc(38px + var(--sb));width:92px;height:92px;border-radius:50%;background:#ffffff2e;border:3px solid #ffffffb0;align-items:center;justify-content:center;font-size:21px;text-shadow:0 2px 4px #000a;touch-action:none}#bJ:active{background:#ffffff70}
-#bA{right:calc(30px + var(--sr));bottom:calc(150px + var(--sb));min-width:84px;height:62px;padding:0 18px;border-radius:20px;background:#ffd21f;color:#22160a;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 0 #b98a00;touch-action:none}
-#hold{position:fixed;width:124px;height:124px;margin:-62px;border-radius:50%;background:#ff3a24;border:5px solid #fff;font-size:27px;z-index:5;touch-action:none;box-shadow:0 0 0 10px #ff3a2455}#hold.on{background:#2fbf55;box-shadow:0 0 0 22px #2fbf5555;transform:scale(.93)}
-#inv{position:fixed;left:calc(12px + var(--sl));top:calc(92px + var(--st));z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:5px}#inv div{width:46px;height:46px;border-radius:12px;background:#12161ccc;border:2px solid #ffd21f;padding:2px}#inv canvas{width:100%;display:block}
-#veil{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .28s;z-index:6}#veil.on{opacity:1}
 #jb{position:fixed;width:112px;height:112px;margin:-56px;border-radius:50%;background:#ffffff24;border:3px solid #ffffff90;opacity:0;pointer-events:none;z-index:3}#jb.on{opacity:1}#jk{position:absolute;left:27px;top:27px;width:52px;height:52px;border-radius:50%;background:#ffffffc8}
 #already{position:fixed;left:calc(14px + var(--sl));bottom:calc(12px + var(--sb));font-size:13px;opacity:0;transition:opacity .2s;z-index:4;text-shadow:0 1px 3px #000;pointer-events:none}#already.on{opacity:.9}
+#inv{position:fixed;left:50%;bottom:calc(10px + var(--sb));transform:translateX(-50%);display:flex;gap:6px;z-index:4}.slot{width:54px;height:54px;padding:2px;border-radius:13px;background:#12161ccc;border:3px solid #ffffff40}.slot.on{border-color:#ffd21f;background:#4a3f1ce0}.slot canvas{width:100%;display:block}
+.hasinv #bJ{bottom:calc(84px + var(--sb))}.hasinv #already{bottom:calc(76px + var(--sb))}
+#bA{position:fixed;right:calc(20px + var(--sr));bottom:calc(200px + var(--sb));z-index:4;background:#ffd21f;color:#22160a;border-radius:16px;padding:16px 20px;font-size:21px;box-shadow:0 5px 0 #b98a00;touch-action:none;max-width:60vw}#bA:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a00}
+@media(max-height:480px){#bA{bottom:calc(38px + var(--sb));right:calc(140px + var(--sr))}.hasinv #bJ{bottom:calc(38px + var(--sb))}}
+#stove{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;background:#2b2f36;border:4px solid #c9ced4;border-radius:24px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(320px,90vw);text-align:center}.dl{display:grid;gap:7px;justify-items:center;font-size:24px}.dl button{width:74px;height:46px;border-radius:12px;background:#4a505a;font-size:28px;line-height:1}.dl b{font-size:62px;color:#ff6a3a;font-weight:400}#stove .big{grid-column:1/3}
 #toast{position:fixed;left:50%;top:63%;transform:translate(-50%,0) scale(.6);opacity:0;font:400 clamp(24px,6.5vw,38px)/1.05 "Lilita One",Impact,sans-serif;text-align:center;width:min(92vw,680px);pointer-events:none;z-index:4;-webkit-text-stroke:5px #16110d;paint-order:stroke}#toast.on{opacity:1;transform:translate(-50%,0) scale(1) rotate(-2deg);transition:transform .22s cubic-bezier(.2,2.2,.4,1),opacity .1s}
 #bar{position:fixed;left:50%;top:58%;width:210px;margin-left:-105px;height:16px;border-radius:9px;background:#000a;border:2px solid #fff;overflow:hidden;z-index:4;pointer-events:none}#bar i{display:block;height:100%;background:#ffd21f}
 #sniffer{position:fixed;left:50%;top:calc(84px + var(--st));margin-left:-34px;width:68px;text-align:center;z-index:3;pointer-events:none;text-shadow:0 2px 4px #000}#arr{width:60px;height:60px;display:block;margin:auto;filter:drop-shadow(0 2px 4px #0009)}#dst{font-size:20px}
@@ -70,7 +71,8 @@ h1,h2,.d{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
 <button id="bW" aria-label="Worlds"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9z"/></svg></button>
 <button id="bP" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
 <button class="hud d" id="bJ">Jump</button><div id="jb"><div id="jk"></div></div>
-<button class="hud d" id="bA" hidden>Grab</button><button id="hold" class="d" hidden>HOLD!</button><div id="inv"></div><div id="veil"></div>
+<div id="inv"></div><button id="bA" class="d" hidden></button>
+<div id="stove" hidden><div class="dl"><span class="d">Heat</span><button data-d="h,1" aria-label="More heat">+</button><b class="d" id="hV">0</b><button data-d="h,-1" aria-label="Less heat">−</button></div><div class="dl"><span class="d">Time</span><button data-d="t,1" aria-label="More time">+</button><b class="d" id="tV">0</b><button data-d="t,-1" aria-label="Less time">−</button></div><button class="big" id="sGo">Fry</button></div>
 <div id="already" role="status"></div><div id="toast" role="status"></div><div id="bar" hidden><i></i></div>
 <div id="sniffer" hidden><svg id="arr" viewBox="0 0 60 60"><path d="M30 5 48 34H37v20H23V34H12z" fill="#ffd21f" stroke="#22160a" stroke-width="4" stroke-linejoin="round"/></svg><span class="d" id="dst"></span></div>
 <button id="trick" hidden><b>Are you still there?</b><span>YES</span></button>
@@ -104,5 +106,5 @@ h1,h2,.d{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
 <div id="load"><div id="lP"></div><div class="t"><h1 id="lN">Find the 233 brainrots</h1><p id="lM">loading</p></div></div>
 <script src="lib/three.min.js"></script>
 <script src="shine.js" data-post="off"></script>
-<script src="js/data.js"></script><script src="js/creature.js"></script><script src="js/world.js"></script><script src="js/build.js"></script><script src="js/audio.js"></script><script src="js/quest.js"></script><script src="js/main.js"></script>
+<script src="js/data.js"></script><script src="js/creature.js"></script><script src="js/world.js"></script><script src="js/build.js"></script><script src="js/quest.js"></script><script src="js/audio.js"></script><script src="js/main.js"></script>
 </body></html>
