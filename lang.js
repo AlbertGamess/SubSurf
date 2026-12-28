@@ -75,7 +75,7 @@ Cut wood, build a house and survive the night, alone or with a friend.¦Corta ma
 Clone into 24 funny things and hide from 4 monsters in a big city.¦Clónate en 24 cosas divertidas y escóndete de 4 monstruos en una gran ciudad.
 Find the keys with your lamp and hide from the moth. Scary!¦Busca las llaves con tu lámpara y escóndete de la polilla. ¡Da miedo!
 Make friends with a strange lantern, or build your own island. Now with a real story, brave nights and 20 fireflies! A little scary.¦Hazte amigo de un farolillo raro, o construye tu isla. ¡Ahora con historia, noches valientes y 20 luciérnagas! Da un poco de miedo.
-Zombies at school! Help Timmy, who is very scared. A little scary!¦¡Zombis en el cole! Ayuda a Timmy, que tiene mucho miedo. ¡Da un poco de miedo!
+Escape from school, drive the bus, find your friends and stop a giant. A little scary!¦Escapa del cole, conduce el autobús, busca a tus amigos y para a un gigante. ¡Da un poco de miedo!
 Grab the keys, hide from the doll and get out. Now 4 houses, 20 nights and costumes! A little scary.¦Coge las llaves, escóndete de la muñeca y sal. ¡Ahora 4 casas, 20 noches y disfraces! Da un poco de miedo.
 Be a twister! Eat cows, cars and houses in 6 worlds, from the farm to the Moon.¦¡Sé un tornado! Come vacas, coches y casas en 6 mundos, de la granja a la Luna.
 You are a tiny mouse in a giant house. Steal the cheese! Now with real fur, a big cat, magic stars and costumes.¦Eres un ratoncito en una casa gigante. ¡Roba el queso! Ahora con pelo de verdad, un gato enorme, estrellas mágicas y disfraces.

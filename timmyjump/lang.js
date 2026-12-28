@@ -58,4 +58,40 @@ Timmy, you were so brave!¦¡Timmy, qué valiente has sido!
 This phone cannot show 3D.¦Este teléfono no puede mostrar 3D.
 It did not load. Try again.¦No se ha cargado. Prueba otra vez.
 SCHOOL BUS¦AUTOBÚS ESCOLAR
+Star § of 15!¦¡Estrella § de 15!
+No hat¦Sin gorro
+Red cap¦Gorra roja
+Party hat¦Gorro de fiesta
+Beanie¦Gorro de lana
+Helmet¦Casco
+Pirate¦Pirata
+Wizard¦Mago
+Gold crown¦Corona de oro
+★ §: Red cap¦★ §: Gorra roja
+★ §: Party hat¦★ §: Gorro de fiesta
+★ §: Beanie¦★ §: Gorro de lana
+★ §: Helmet¦★ §: Casco
+★ §: Pirate¦★ §: Pirata
+★ §: Wizard¦★ §: Mago
+★ §: Gold crown¦★ §: Corona de oro
+Three friends are lost. Find them!¦Tres amigos se han perdido. ¡Búscalos!
+A giant! Use the rockets!¦¡Un gigante! ¡Usa los cohetes!
+All three! Go to the camp gate!¦¡Los tres! ¡Ve a la puerta del campamento!
+One friend more!¦¡Un amigo más!
+Two friends more!¦¡Dos amigos más!
+But something BIG is coming...¦Pero viene algo GRANDE...
+You found them all!¦¡Los has encontrado a todos!
+Firecracker! It is very loud!¦¡Petardo! ¡Hace mucho ruido!
+Wheee! The bus can fly!¦¡Yujuuu! ¡El autobús vuela!
+But three friends are lost in the forest!¦¡Pero tres amigos se han perdido en el bosque!
+You reached the camp!¦¡Has llegado al campamento!
+He is going to run! Jump away!¦¡Va a correr! ¡Apártate!
+He hit something! Use a rocket!¦¡Se ha chocado! ¡Usa un cohete!
+The giant got you!¦¡Te pilló el gigante!
+Too far away! Let him come closer.¦¡Está muy lejos! Deja que se acerque.
+Timmy: I am not scared any more!¦Timmy: ¡Ya no tengo miedo!
+Hit! Three more!¦¡Le diste! ¡Tres más!
+Hit! Two more!¦¡Le diste! ¡Dos más!
+He is falling!¦¡Se está cayendo!
+Go, Timmy!¦¡Vamos, Timmy!
 `);
