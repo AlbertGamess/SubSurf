@@ -37,4 +37,33 @@ Change hat¦Cambiar de sombrero
 Sound on or off¦Sonido sí o no
 Loading¦Cargando
 A little fox in a deep forest¦Un pequeño zorro en un bosque profundo
+Backpack¦Mochila
+Close¦Cerrar
+Forests¦Bosques
+Furs¦Pelajes
+Sky¦Cielo
+Guardians¦Guardianes
+Fur §¦Pelaje §
+Green forest¦Bosque verde
+Autumn forest¦Bosque de otoño
+Mushroom forest¦Bosque de setas
+Snow forest¦Bosque de nieve
+Fire forest¦Bosque de fuego
+Star forest¦Bosque de estrellas
+Day¦Día
+Sunset¦Atardecer
+Night¦Noche
+Fight all 6 guardians, one after another. How fast are you?¦Lucha contra los 6 guardianes, uno tras otro. ¿Cómo de rápido eres?
+Best time¦Mejor tiempo
+Start the challenge¦Empezar el reto
+Stop¦Parar
+Beat the first guardian to open this.¦Gana al primer guardián para abrir esto.
+Guardian § of 6¦Guardián § de 6
+New record! §¦¡Nuevo récord! §
+You beat them all! §¦¡Has ganado a todos! §
++10 golden acorns¦+10 bellotas de oro
++5 golden acorns¦+5 bellotas de oro
+All the acorns of this forest! +10¦¡Todas las bellotas de este bosque! +10
+§ of 12¦§ de 12
+Golden acorns buy new furs¦Las bellotas de oro compran pelajes nuevos
 `);

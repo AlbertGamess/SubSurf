@@ -47,7 +47,7 @@ Shoot your plunger and run from the giant poop toy, alone or with a friend. Now 
 Five scary nights in a dark house! Now with a camera flash, moving ghosts, thunder, hidden teddy bears and a secret night 6. Very scary!¦¡Cinco noches de miedo en una casa a oscuras! Ahora con flash, fantasmas que se mueven, truenos, ositos escondidos y una noche 6 secreta. ¡Da mucho miedo!
 Tidy up before Mum opens the door! With a mess monster, a robot vacuum and 8 outfits.¦¡Ordena antes de que mamá abra la puerta! Con un monstruo del desorden, un robot aspirador y 8 trajes.
 Find the keys and hide! Now with 4 places and 4 monsters: house, hospital, school and mine. Very scary!¦¡Busca las llaves y escóndete! Ahora con 4 sitios y 4 monstruos: casa, hospital, colegio y mina. ¡Da mucho miedo!
-You are a little fox. Find the glowing seeds and wake six giant trees!¦Eres un pequeño zorro. ¡Busca las semillas que brillan y despierta seis árboles gigantes!
+You are a little fox. Wake six magic forests! New: golden acorns, 10 furs, sunset and night, and a fight with all 6 guardians.¦Eres un pequeño zorro. ¡Despierta seis bosques mágicos! Nuevo: bellotas de oro, 10 pelajes, atardecer y noche, y un reto con los 6 guardianes.
 Play 20 famous songs in front of a dancing crowd!¦¡Toca 20 canciones famosas delante de un público que baila!
 All games¦Todos los juegos
 Close¦Cerrar
