@@ -27,7 +27,7 @@ Hippos, robots and dragons are ill! Poke their bums and cure them.¦¡Hipopótam
 A fluffy 3D cloud that talks! Feed her, dress her, dance and catch stars.¦¡Una nube esponjosa en 3D que habla! Dale galletas, vístela, baila y coge estrellas.
 A funny 3D cloud that talks! Make it storm, dress him and grow flowers.¦¡Una nube graciosa en 3D que habla! Haz tormentas, vístelo y cultiva flores.
 Fly across 10 beautiful 3D lands, bring food home and buy funny hats!¦Vuela por 10 paisajes 3D preciosos, lleva comida a casa ¡y compra gorros graciosos!
-Cook ramen for ghosts, dragons and grandmas on a rainy night.¦Cocina ramen para fantasmas, dragones y abuelas una noche de lluvia.
+Cook ramen in a 3D night market! Feed people, ghosts, a yeti and a little dragon.¦¡Cocina ramen en un mercado nocturno 3D! Da de comer a gente, fantasmas, un yeti y un dragón pequeño.
 It rains pizza! Run and jump with your hungry dino and catch them all.¦¡Llueven pizzas! Corre y salta con tu dino hambriento y píllalas todas.
 Drive through a 3D city by the sea and bring every package on time.¦Conduce por una ciudad 3D junto al mar y lleva cada paquete a tiempo.
 Eight crazy fights in 3D! New: 10 fighters, a treasure island and football with fists.¦¡Ocho peleas locas en 3D! Nuevo: 10 luchadores, isla del tesoro y fútbol a puñetazos.

@@ -138,4 +138,16 @@ Closed early¦Cerrado antes de hora
 Start night §¦Empezar la noche §
 Try again¦Otra vez
 Owned¦Ya lo tienes
+Seaweed¦Alga
+Bamboo¦Bambú
+Tricky Fox¦Zorro travieso
+Changes its mind once. Look at the bubble again! Pays double.¦Cambia de idea una vez. ¡Mira otra vez su globo! Paga el doble.
+Shy Yeti¦Yeti tímido
+Never eats Fire broth. Very patient and pays well.¦Nunca come caldo de fuego. Tiene mucha paciencia y paga bien.
+Food King¦Rey de la comida
+Wants four toppings. Pays triple!¦Quiere cuatro ingredientes. ¡Paga el triple!
+I changed my mind!¦¡He cambiado de idea!
+Go on: night §¦Seguir: noche §
+New game¦Juego nuevo
+§, no noodles¦§, sin fideos
 `);
