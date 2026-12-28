@@ -59,7 +59,7 @@ Run, jump and surf over the trains! Now with 12 worlds: Neon City, Pyramid Deser
 You are the cat. Now in real 3D: wreck a house, a city, Japan and Mars!¦Eres el gato. Ahora en 3D de verdad: ¡destroza una casa, una ciudad, Japón y Marte!
 Escape from giant Mom! 3 ways out, a noisy cat and 12 golden cookies.¦¡Escapa de mamá gigante! 3 salidas, una gata ruidosa y 12 galletas de oro.
 You are a poo on a crazy 3D water slide. 10 worlds, 2 bosses and a wardrobe!¦Eres una caca en un tobogán 3D muy loco. ¡10 mundos, 2 jefes y un armario!
-Buy funny creatures, lock your base and steal from the others!¦¡Compra criaturas locas, cierra tu base y róbales a los demás!
+Buy funny creatures and steal from the others! New: day, night and rain, missions, pink gems, hats, and a machine that mixes 2 into 1 rarer.¦¡Compra criaturas locas y róbales a los demás! Nuevo: día, noche y lluvia, misiones, gemas rosas, gorros y una máquina que mezcla 2 en 1 más raro.
 Snowboard away from an avalanche! Slide on rails, ride ice caves and meet a yeti.¦¡Huye de una avalancha en tabla! Deslízate por barras, cruza cuevas de hielo y conoce a un yeti.
 Fly to the Alps! Meet a dragon, ski, light fireworks and do barrel rolls. 7 planes and 8 outfits.¦¡Vuela a los Alpes! Conoce a un dragón, esquía, lanza fuegos artificiales y haz volteretas. 7 aviones y 8 trajes.
 Hide in a real-looking house or look for everybody. With a ghost, a toy mouse and funny hats.¦Escóndete en una casa muy real o busca a todos. Con un fantasma, un ratón de juguete y gorros divertidos.
