@@ -121,4 +121,51 @@ AIM¦APUNTAR
 WASD move · mouse aim · click or space shoot · 1-4 powers · P pause¦WASD mover · ratón apuntar · clic o espacio disparar · 1-4 poderes · P pausa
 PAUSED¦PAUSA
 Press P or click to resume¦Pulsa P o haz clic para seguir
+SHOP¦TIENDA
+Make me stronger¦Hazme más fuerte
+Suits¦Trajes
+Hats¦Gorros
+Dojo powers to keep¦Poderes del Dojo para siempre
+Wear¦Poner
+Close¦Cerrar
+Back¦Atrás
+Next¦Siguiente
+Health¦Vida
+Damage¦Daño
+Speed¦Velocidad
+Luck¦Suerte
++10 health¦+10 de vida
++8% damage¦+8 % de daño
++4% speed¦+4 % de velocidad
+More guns drop¦Salen más armas
+Teal¦Turquesa
+Red¦Rojo
+Snow¦Nieve
+Night¦Noche
+Gold¦Oro
+Panda¦Panda
+Robot¦Robot
+Rainbow¦Arcoíris
+Headband¦Cinta
+Straw hat¦Sombrero de paja
+Crown¦Corona
+Samurai helmet¦Casco samurái
+Fox mask¦Máscara de zorro
+Halo¦Aureola
+Dragon horns¦Cuernos de dragón
+Party hat¦Gorro de fiesta
+DASH¦RODAR
+RESUME¦SEGUIR
+MENU¦MENÚ
+Pause¦Pausa
+RAPID FIRE¦TIRO RÁPIDO
+BOMB¦BOMBA
+RAPID FIRE!¦¡TIRO RÁPIDO!
+BOOM!¦¡BUM!
+WASD move · mouse aim · click or space shoot · Shift dash · 1-4 powers · P pause¦WASD mover · ratón apuntar · clic o espacio disparar · Shift rodar · 1-4 poderes · P pausa
+THE DOJO¦EL DOJO
+BAMBOO GARDEN¦JARDÍN DE BAMBÚ
+SNOW TEMPLE¦TEMPLO DE NIEVE
+FIRE FORGE¦FORJA DE FUEGO
+SKY PALACE¦PALACIO DEL CIELO
 `);

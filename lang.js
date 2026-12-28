@@ -35,7 +35,7 @@ Pull, aim and let gravity bend your comet around the planets!¦¡Tira, apunta y 
 Fly your rocket from planet to planet and beat the giant UFO!¦¡Vuela con tu cohete de planeta en planeta y vence al ovni gigante!
 You are a very hungry frog! Catch every bug with your tongue. Now in real 3D, with 7 ponds, 3 giant bosses, glowing bombs and funny hats.¦¡Eres una rana con muchísima hambre! Atrapa bichos con la lengua. Ahora en 3D, con 7 charcas, 3 jefes gigantes, bombas brillantes y gorros.
 Build a raft, scare the sharks and sail home.¦Construye una balsa, espanta tiburones y vuelve a casa.
-Clear every room, find bigger guns and beat the Oni King.¦Limpia cada sala, busca armas mejores y vence al Rey Oni.
+Fight ninjas, dragons and the Oni King in 3D. New: 5 places, a shop and a dash!¦Lucha en 3D contra ninjas, dragones y el Rey Oni. Nuevo: ¡5 lugares, tienda y voltereta!
 Every day you wake up as somebody else.¦Cada día te despiertas siendo otra persona.
 Hatch eight dragons, breathe fire and beat five giant bosses.¦Consigue ocho dragones, echa fuego y vence a cinco jefes gigantes.
 Roll down four mountains, swallow everything and eat the moon!¦Rueda por cuatro montañas, trágatelo todo ¡y cómete la Luna!
