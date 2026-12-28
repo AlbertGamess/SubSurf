@@ -63,7 +63,7 @@ Buy funny creatures, lock your base and steal from the others!¦¡Compra criatur
 Snowboard away from an avalanche! Slide on rails, ride ice caves and meet a yeti.¦¡Huye de una avalancha en tabla! Deslízate por barras, cruza cuevas de hielo y conoce a un yeti.
 Fly to the Alps! Meet a dragon, ski, light fireworks and do barrel rolls. 7 planes and 8 outfits.¦¡Vuela a los Alpes! Conoce a un dragón, esquía, lanza fuegos artificiales y haz volteretas. 7 aviones y 8 trajes.
 Hide in a real-looking house or look for everybody. With a ghost, a toy mouse and funny hats.¦Escóndete en una casa muy real o busca a todos. Con un fantasma, un ratón de juguete y gorros divertidos.
-Wake up in a strange place, free your friends and escape. Scary!¦Despiertas en un sitio raro. ¡Libera a tus amigos y escapa! ¡Da miedo!
+Escape the warehouse! 6 nights, security cameras, a radar watch, night goggles and cans to throw. Scary!¦¡Escapa del almacén! 6 noches, cámaras de seguridad, reloj con radar, gafas de noche y latas para lanzar. ¡Da miedo!
 Look for keys in a dark house with candles. A little scary!¦Busca llaves en una casa oscura con velas. ¡Da un poco de miedo!
 Race by the sea, alone or with friends on other devices.¦Haz carreras junto al mar, solo o con amigos en otros aparatos.
 Jet ski races with giant waves, 6 seas, a kraken and a dragon jet ski.¦Carreras de motos de agua con olas gigantes, 6 mares, un kraken y una moto dragón.

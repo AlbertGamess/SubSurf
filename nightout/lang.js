@@ -84,4 +84,38 @@ Another guard! Stay low.¦¡Otro guardia! Agáchate.
 Guys? I am in here! They chained the door!¦¿Chicos? ¡Estoy aquí! ¡Han puesto una cadena en la puerta!
 Find something to cut chains¦Busca algo para cortar cadenas
 The gate! Get over there!¦¡La puerta! ¡Id allí!
+Night §¦Noche §
+Find your friends and get out¦Encuentra a tus amigos y sal
+Stay out of the red light¦No entres en la luz roja
+One more guard walks around¦Hay un guardia más dando vueltas
+No red lights, and cameras all night¦Sin luces rojas, y cámaras toda la noche
+They walk and run faster¦Andan y corren más rápido
+The biggest guard is here¦Aquí está el guardia más grande
+Escape the night before to open it¦Escapa en la noche anterior para abrirla
+Can bag¦Bolsa de latas
+Start with 4 cans to throw¦Empiezas con 4 latas para lanzar
+Soft shoes¦Zapatos blandos
+Guards do not hear you run¦Los guardias no te oyen correr
+Flash camera¦Cámara con flash
+Blinds a guard. 3 times each night¦Ciega a un guardia. 3 veces cada noche
+Energy drink¦Bebida energética
+Run twice as long¦Corres el doble de tiempo
+Radar watch¦Reloj con radar
+Shows guards and tokens¦Enseña guardias y fichas
+Night goggles¦Gafas de noche
+See in the dark¦Ves en la oscuridad
+Find tokens to buy gadgets¦Encuentra fichas para comprar inventos
+Throw a can¦Lanzar una lata
+Skip¦Saltar
+What was that noise?¦¿Qué ha sido ese ruido?
+My eyes! I cannot see!¦¡Mis ojos! ¡No veo nada!
+You found all the tokens!¦¡Has encontrado todas las fichas!
+A can! Throw it far away and the guard will go and look.¦¡Una lata! Lánzala lejos y el guardia irá a mirar.
+A camera! Get out of the red light!¦¡Una cámara! ¡Sal de la luz roja!
+The cameras are on. Stay out of the red light.¦Las cámaras están encendidas. No entres en la luz roja.
+Escape¦Escapar
+Nobody caught you¦Nadie te ha pillado
+All tokens¦Todas las fichas
+Previous¦Anterior
+Next¦Siguiente
 `);
