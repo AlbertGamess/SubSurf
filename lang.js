@@ -56,6 +56,7 @@ Next¦Próximo
 game¦juego
 Choose a game¦Elige un juego
 Run, jump and surf over the trains! Now with 12 worlds: Neon City, Pyramid Desert and Coral Reef are new, with a giant robot, a sand worm and a jellyfish.¦¡Corre, salta y surfea sobre los trenes! Ahora con 12 mundos: Ciudad Neón, Desierto de las Pirámides y Arrecife de Coral son nuevos, con un robot gigante, un gusano de arena y una medusa.
+Swing on lightning between giant towers! Beat 8 giant bosses in 8 worlds.¦¡Balancéate con rayos entre torres gigantes! Gana a 8 jefes gigantes en 8 mundos.
 You are the cat. Now in real 3D: wreck a house, a city, Japan and Mars!¦Eres el gato. Ahora en 3D de verdad: ¡destroza una casa, una ciudad, Japón y Marte!
 Escape from giant Mom! 3 ways out, a noisy cat and 12 golden cookies.¦¡Escapa de mamá gigante! 3 salidas, una gata ruidosa y 12 galletas de oro.
 You are a poo on a crazy 3D water slide. 10 worlds, 2 bosses and a wardrobe!¦Eres una caca en un tobogán 3D muy loco. ¡10 mundos, 2 jefes y un armario!
