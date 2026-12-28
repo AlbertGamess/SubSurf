@@ -46,8 +46,17 @@ svg{display:block;width:100%;height:100%}
 #langs button{min-width:158px;height:66px;border-radius:33px;background:var(--yel);color:var(--ink);font-size:22px;font-weight:900;box-shadow:0 6px 0 #b98f00}
 #langs button:active{transform:translateY(4px);box-shadow:0 2px 0 #b98f00}
 #load{font-size:20px;min-height:66px;display:grid;place-items:center;text-shadow:0 1px 6px #0a2540}
+
+#shop{display:grid;gap:8px;margin:0 auto 12px;width:max-content}.srow{display:flex;align-items:center;gap:6px;background:#0a2540d9;border-radius:28px;padding:5px;min-width:300px}.srow>button{width:46px;height:46px;border-radius:50%;background:#ffffff26;padding:11px}.srow>button:active{background:var(--blue)}.srow>i{width:26px;height:26px;color:var(--yel)}.srow>div{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;line-height:1.1;text-align:center;white-space:nowrap}.srow>div button{display:flex;align-items:center;gap:4px;height:38px;padding:0 13px 0 7px;border-radius:19px;background:var(--yel);color:var(--ink);font-weight:900}.srow button.no{opacity:.55}.srow>div svg,#coin2 svg{width:24px;height:24px}#coin2{display:flex;align-items:center;gap:6px;justify-self:center;background:#fff;color:var(--ink);border-radius:20px;height:38px;padding:0 14px 0 8px;font-size:20px;font-weight:900}#coin2 svg{color:#7a4a00}#langs button#en,#langs button#es{height:60px}
+#coin{position:absolute;left:0;top:58px;display:flex;align-items:center;gap:6px;height:42px;padding:0 14px 0 8px;border-radius:21px;background:#0a2540b8;font-size:20px;font-weight:900}#coin svg,#goal svg{width:26px;height:26px;color:#7a4a00}
+#goal{position:absolute;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 122px);transform:translateX(-50%);display:flex;align-items:center;gap:7px;width:max-content;max-width:min(92vw,480px);background:#0a2540a8;border-radius:19px;padding:6px 14px;font-size:16px}#goal svg{width:22px;height:22px;flex:none}#goal b{color:var(--yel)}
+#hud #bR{right:max(28px,env(safe-area-inset-right));bottom:max(250px,calc(env(safe-area-inset-bottom) + 240px));width:62px;height:62px}
+#pop{position:absolute;left:0;right:0;top:38%;text-align:center;font-size:clamp(34px,9vmin,60px);font-weight:900;color:var(--yel);text-shadow:0 3px 10px #0a2540;opacity:0}#pop.on{animation:pp 1.1s ease-out}@keyframes pp{0%{opacity:0;transform:scale(.5)}20%{opacity:1;transform:scale(1.1)}70%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+@media(max-width:520px){#hud #say{top:calc(max(12px,env(safe-area-inset-top)) + 112px);font-size:17px}#goal{top:calc(max(12px,env(safe-area-inset-top)) + 61px);left:auto;right:0;transform:none;max-width:calc(100vw - 118px);font-size:14px;padding:5px 11px}#goal svg{width:20px;height:20px}}
+@media(max-height:600px) and (max-width:520px){#menu h1{font-size:40px}#menu{padding-bottom:14px!important}#shop{margin-bottom:8px;gap:6px}.srow{padding:3px}}
+@media(max-height:480px){#menu{justify-content:space-between;padding-top:12px!important}#menu h1{font-size:34px}#menu h1 br{display:none}#menu>div:last-child{display:flex;align-items:flex-end;gap:16px}#shop{grid-template-columns:auto auto;margin:0}#coin2{grid-column:1/3;justify-self:start}.srow{min-width:236px}.srow>div{font-size:16px}#goal{top:auto;bottom:max(12px,env(safe-area-inset-bottom));font-size:14px}#hud #bR{right:calc(max(22px,env(safe-area-inset-right)) + 180px);bottom:max(28px,env(safe-area-inset-bottom));width:62px;height:62px}#prog{bottom:58px}}
 </style>
-<div id="menu"><div class="ag agt"><a href="../">All games</a><div data-langs></div></div><h1>Fly to<br>Switzerland</h1><div><div id="load">…</div><div id="langs" hidden><button id="es">Español</button><button id="en">English</button></div></div></div>
+<div id="menu"><div class="ag agt"><a href="../">All games</a><div data-langs></div></div><h1>Fly to <br>Switzerland</h1><div><div id="load">…</div><div id="shop"><div id="coin2" data-same></div><div class="srow"><button id="spl" aria-label="Previous"></button><i id="spi"></i><div><span id="spn" data-same></span><button id="spb" data-same></button></div><button id="spr" aria-label="Next"></button></div><div class="srow"><button id="sol" aria-label="Previous"></button><i id="soi"></i><div><span id="son" data-same></span><button id="sob" data-same></button></div><button id="sor" aria-label="Next"></button></div></div><div id="langs" hidden><button id="es">Español</button><button id="en">English</button></div></div></div>
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;z-index:3}
 #hud button{pointer-events:auto;position:absolute;border-radius:50%;background:#0a2540a6;border:3px solid #ffffffd9;display:grid;place-items:center}
@@ -83,8 +92,8 @@ svg{display:block;width:100%;height:100%}
 <div id="hud" hidden>
  <div id="stick"><div id="knob"></div></div>
  <button id="mark"><b></b><span></span><em></em></button>
- <div id="top"><div id="stars"></div><button class="sm" id="bHome"></button><button class="sm" id="bWho"></button><button class="sm" id="bSun"></button><button class="sm" id="bCam"></button><button class="sm" id="bMute"></button></div>
- <div id="say" role="status"></div><div id="prog"></div>
+ <div id="top"><div id="stars"></div><div id="coin" data-same></div><button class="sm" id="bHome"></button><button class="sm" id="bWho"></button><button class="sm" id="bSun"></button><button class="sm" id="bCam"></button><button class="sm" id="bMute"></button></div>
+ <div id="say" role="status"></div><div id="prog"></div><div id="goal" data-same></div><div id="pop" data-same></div><button id="bR" aria-label="Barrel roll" hidden></button>
  <div id="bar" hidden><div id="zone"></div><div id="pin"></div></div>
  <div id="rm" hidden></div><button id="bA" hidden></button><button id="bB" hidden></button><button id="bGas"></button><button id="bBrk"></button><div id="thr"><i></i></div>
 </div><div id="flash"></div>

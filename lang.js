@@ -61,7 +61,7 @@ Escape from giant Mom! 3 ways out, a noisy cat and 12 golden cookies.¦¡Escapa 
 You are a poo on a crazy 3D water slide. 10 worlds, 2 bosses and a wardrobe!¦Eres una caca en un tobogán 3D muy loco. ¡10 mundos, 2 jefes y un armario!
 Buy funny creatures, lock your base and steal from the others!¦¡Compra criaturas locas, cierra tu base y róbales a los demás!
 Snowboard away from an avalanche! Slide on rails, ride ice caves and meet a yeti.¦¡Huye de una avalancha en tabla! Deslízate por barras, cruza cuevas de hielo y conoce a un yeti.
-Fly the little plane, play in the snow and sleep in your mountain house.¦Pilota la avioneta, juega en la nieve y duerme en tu casa de la montaña.
+Fly to the Alps! Meet a dragon, ski, light fireworks and do barrel rolls. 7 planes and 8 outfits.¦¡Vuela a los Alpes! Conoce a un dragón, esquía, lanza fuegos artificiales y haz volteretas. 7 aviones y 8 trajes.
 Hide in a real-looking house or look for everybody. With a ghost, a toy mouse and funny hats.¦Escóndete en una casa muy real o busca a todos. Con un fantasma, un ratón de juguete y gorros divertidos.
 Wake up in a strange place, free your friends and escape. Scary!¦Despiertas en un sitio raro. ¡Libera a tus amigos y escapa! ¡Da miedo!
 Look for keys in a dark house with candles. A little scary!¦Busca llaves en una casa oscura con velas. ¡Da un poco de miedo!
