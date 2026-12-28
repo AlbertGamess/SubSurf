@@ -22,6 +22,7 @@ const S={
   swish(p){const g=at(p),t=C.currentTime;noise(g,t,.42,1500,.7,.35,'bandpass',4200);for(let i=0;i<6;i++)tone(g,t+i*.05,.05,2600+Math.random()*900,.02)},
   rustle(p){const g=at(p),t=C.currentTime;for(let i=0;i<3;i++)noise(g,t+i*.16,.14,2600+Math.random()*1500,.8,.3)},
   giggle(p,hi=1,v=1){const g=at(p),t=C.currentTime,n=5+Math.random()*3|0;for(let i=0;i<n;i++){const T=t+i*.135,f=(hi?330:175)*(1.16-i*.035)*(1+Math.random()*.05),o=C.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f*1.12,T);o.frequency.exponentialRampToValueAtTime(f*.86,T+.09);const e=N();e.gain.setValueAtTime(0,T);e.gain.linearRampToValueAtTime(.5*v*(1-i*.07),T+.015);e.gain.exponentialRampToValueAtTime(.001,T+.1);for(const[q,k,w]of hi?[[420,7,1],[2300,9,.55],[3100,10,.3]]:[[560,6,1],[1500,8,.5],[2500,9,.2]]){const b=C.createBiquadFilter();b.type='bandpass';b.frequency.value=q;b.Q.value=k;const z=N();z.gain.value=w;o.connect(b).connect(z).connect(e)}e.connect(g);o.start(T);o.stop(T+.12);noise(g,T-.02,.05,1800,.8,.1*v)}},
+  squeak(p){const g=at(p),t=C.currentTime;for(let i=0;i<3;i++)tone(g,t+i*.11,.08,1900+Math.random()*500,.16,'triangle',2700)},
   tick(){tone(at(),C.currentTime,.05,1250,.12)},
   no(){const g=at(),t=C.currentTime;tone(g,t,.16,260,.22,'triangle',200);tone(g,t+.14,.24,190,.22,'triangle',140)},
   found(){const g=at(),t=C.currentTime;[523,659,784,1047].forEach((f,i)=>{tone(g,t+i*.08,.45,f,.16,'triangle');tone(g,t+i*.08,.6,f*2,.05)})},
